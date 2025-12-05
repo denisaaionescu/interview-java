@@ -13,7 +13,8 @@ Tema aleasă:
 
 
 Membrii echipei:
-- Nume Prenume 1
-- Nume Prenume 2
-- Nume Prenume 3
-- Nume Prenume 4
+- Hrituleac Emanuel
+- Ionescu Denisa
+- Ivan Raoul
+- Popa Alexandra
+
