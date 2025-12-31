@@ -1,0 +1,148 @@
+
+    /* Resetare de bază și fonturi */
+body {
+    background-color: #000000; /* Fundal negru complet */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Containerul principal - stil "Card" */
+.login-wrapper {
+    display: flex;
+    width: 1000px;
+    max-width: 95%;
+    height: 600px;
+    background-color: #121212; /* Un gri foarte închis pentru card */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.05);
+}
+
+/* Partea stângă - Formularul */
+.login-left {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Partea dreaptă - Imaginea */
+.login-right {
+    flex: 1;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Imaginea abstractă (Placeholder - înlocuiește url-ul cu imaginea ta locală) */
+.login-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Dacă vrei doar imaginea blob pe negru: */
+    object-fit: contain;
+    filter: grayscale(100%); /* Opțional, pentru a se potrivi cu tema alb-negru */
+}
+
+/* Tipografie */
+h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.subtext {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+label {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 5px;
+    display: block;
+    margin-top: 15px;
+}
+
+/* Input-uri stilizate */
+.custom-input {
+    width: 100%;
+    padding: 15px;
+    background-color: #2c2c2c;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box; /* Important pentru padding */
+    outline: none;
+    transition: border 0.3s;
+}
+
+.custom-input:focus {
+    border-color: #555;
+}
+
+/* Butonul Sign In (Alb) */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 30px; /* Formă de pilulă */
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #e0e0e0;
+}
+
+/* Secțiunea "Company" */
+.company-section {
+    margin-top: 40px;
+    text-align: center; /* Sau left, depinde de preferință */
+}
+
+.company-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Butonul Create Account (Dark) */
+.btn-secondary {
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #222;
+}
+
+/* Responsive pentru mobil */
+@media (max-width: 768px) {
+    .login-wrapper { flex-direction: column; height: auto; }
+    .login-right { display: none; } /* Ascundem imaginea pe mobil sau o mutăm sus */
+    .login-left { padding: 30px; }
+}
