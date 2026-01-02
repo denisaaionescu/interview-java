@@ -4,28 +4,29 @@
 
 <t:pageTemplate pageTitle="Login">
 
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/login-style.css">
 
     <div class="split-screen-container">
 
         <div class="left-panel">
-            <span class="subtext">Let’s explore with zikuya for discover</span>
+            <span class="subtext">Let's explore some internships </span>
             <h1>LOGIN TO YOUR ACCOUNT </h1>
             <form class="form-signin" method="POST" action="j_security_check">
-
+                <div style="display: flex; flex-direction: column;gap:5px ">
                 <label for="username" style="color: white;">Email</label>
                 <input type="text" id="username" name="j_username" class="custom-input" placeholder="Enter your email" required autofocus />
-
-                <label for="password" style="color: white;">Password</label>
+                </div>
+                <div style="display: flex; flex-direction: column;gap:5px ">
+                <label for="password" style="color: white; margin-bottom: 4px">Password</label>
                 <input type="password" id="password" name="j_password" class="custom-input" placeholder="Enter your password" required />
-
-                <button class="btn-submit" type="submit" style="border: 1px solid #fff;">Sign in</button>
+                </div>
+                <button class="btn-submit" type="submit" style="border: 1px solid #fff;">Log In</button>
             </form>
 
             <div class="company-section">
-                <span style="color: #ccc;">Don't have an account?</span>
-                <a href="register.jsp">
-                    <button class="btn-link" type="button" style="color: white;">Sign up for free</button>
+                <span style="color: #ccc; font-size: 24px">Are you a company?</span>
+                <a href="${pageContext.request.contextPath}/SignUp">
+                    <button class="btn-link" type="button" style="color: white;">Sign up</button>
                 </a>
             </div>
         </div>

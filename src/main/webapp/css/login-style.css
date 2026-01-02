@@ -9,13 +9,12 @@
 }
 
 @font-face {
-    font-family: 'Surgena';
-    src: url('../assets/Surgena-Bold.ttf') format('truetype');
+    font-family: 'Ibrand';
+    /*src: url('../assets/Surgena-Bold.ttf') format('truetype');*/
+    src: url('../assets/Ibrand.ttf') format('truetype');
     font-weight: bold;
     font-style: normal;
 }
-
-
 body {
     background-color: #000000;
     margin: 0;
@@ -85,9 +84,9 @@ label {
     font-weight: 600;
     font-size: 0.9rem;
     color: #333;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     display: block;
-    margin-top: 20px;
+    margin-top: 23px;
 }
 
 
@@ -114,10 +113,10 @@ label {
     width: 100%;
     padding: 15px;
     margin-top: 40px;
-    background-color: #000000;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #000000;
     border: none;
-    border-radius: 8px;
+    border-radius: 20px;
     font-weight: bold;
     font-size: 1rem;
     cursor: pointer;

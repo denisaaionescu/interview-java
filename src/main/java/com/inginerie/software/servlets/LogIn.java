@@ -1,4 +1,4 @@
-package com.inginerie.software.servlet.servlets;
+package com.inginerie.software.servlets;
 
 
 import jakarta.servlet.ServletException;
