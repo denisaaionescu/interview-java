@@ -131,6 +131,9 @@ label {
 .company-section {
     margin-top: 30px;
     text-align: left;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px;
 }
 
 .btn-link {

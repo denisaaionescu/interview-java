@@ -42,7 +42,7 @@
       </form>
 
       <div class="company-section">
-        <span style="color: #ccc; font-size: 18px">Already have an account?</span>
+        <span style="color: #ccc; font-size: 24px">Already have an account?</span>
         <a href="${pageContext.request.contextPath}/Login">
           <button class="btn-link" type="button" style="color: white;">Log In</button>
         </a>
