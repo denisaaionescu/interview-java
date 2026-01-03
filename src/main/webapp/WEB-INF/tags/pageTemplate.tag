@@ -16,6 +16,3 @@
 <script src="${pageContext.request.contextPath}/scripts/form-validation.js"></script>
 
 </html>
-<%--CE FACE jsp:doBODY--%>
-<%--Avantajul arhitectural: Acest lucru îți permite să ai "un singur loc pentru a modifica structura de bază a unei pagini" (template-ul), lăsând paginile --%>
-<%--individuale (index.jsp, about.jsp) să descrie doar conținutul lor propriu, fără să repeți codul HTML de bază. Este o formă a Decorator Pattern--%>
