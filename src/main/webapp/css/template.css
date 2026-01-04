@@ -1,0 +1,16 @@
+@font-face {
+    font-family: 'Ibrand';
+    /*src: url('../assets/Surgena-Bold.ttf') format('truetype');*/
+    src: url('../assets/Ibrand.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+body {
+    background-color: #000000 !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-family: 'Ibrand', sans-serif;
+}
