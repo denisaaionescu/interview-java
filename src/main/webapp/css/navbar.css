@@ -2,13 +2,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 20px auto;
+    margin: 40px auto;
     padding: 15px 40px;
     max-width: 1000px;
     border-radius: 100px;
     border: 1px solid #FFFFFF8C;
     background-color: #FFFFFF1A;
     opacity: 100%;
+    font-family: inherit;
 }
 
 .nav-links {

@@ -2,6 +2,6 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<t:pageTemplate pageTitle="Students">
+<t:pageTemplateWithMenu pageTitle="Students">
     <div>Work in progress...</div>
-</t:pageTemplate>
+</t:pageTemplateWithMenu>
