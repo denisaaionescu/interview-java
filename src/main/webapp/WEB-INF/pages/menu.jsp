@@ -18,5 +18,8 @@
         <li class="nav-item">
             <a href="${pageContext.request.contextPath}/Companies">Companies</a>
         </li>
+        <li class="nav-item">
+            <a href="${pageContext.request.contextPath}/Logout">Logout</a>
+        </li>
     </ul>
 </nav>
