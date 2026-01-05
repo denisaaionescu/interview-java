@@ -6,8 +6,10 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import javax.sql.rowset.serial.SerialException;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import com.inginerie.software.common.Student;
 
 @WebServlet(name = "Students", value = "/Students")
 public class Students extends HttpServlet {
@@ -16,7 +18,11 @@ public class Students extends HttpServlet {
         throws ServletException, IOException {
 //        TODO
 //        students should be a list with data for all students
-//        request.setAttribute(students, "students");
+        List<Student> students = new ArrayList<>();
+        students.add(new Student(1, "John", "Marcel", "johnutz@gmail.com", "Computer Science"));
+        students.add(new Student(2, "Alice", "Johnson", "johnsonAlice23@gmail.com", "Mathematics"));
+        students.add(new Student(3, "Bob", "Smith", "bobbobobobo@gmail.com", "Physics"));
+        request.setAttribute("students", students);
         request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
     }
 

@@ -1,0 +1,45 @@
+.table-wrapper {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.table-header, .table-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1.5fr;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+.table-header {
+    color: #888888;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+}
+
+.table-body {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-row {
+    height: 60px;
+    align-items: center;
+    border-bottom: 1px solid #252525;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-row:hover {
+    background-color: #222222;
+    cursor: default;
+}
+
+.student-name {
+    font-weight: 500;
+}
