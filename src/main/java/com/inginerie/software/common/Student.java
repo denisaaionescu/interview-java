@@ -6,13 +6,19 @@ public class Student {
     public String lastname;
     public String email;
     public String major;
+    public Boolean hasInternship;
 
-    public Student(Integer id, String name, String lastName, String email, String major) {
+    public Student(Integer id, String firstname, String lastname, String email, String major, Boolean hasInternship) {
         this.id = id;
-        this.firstname = name;
-        this.lastname = lastName;
+        this.firstname = firstname;
+        this.lastname = lastname;
         this.email = email;
         this.major = major;
+        this.hasInternship = hasInternship;
+    }
+
+    public Boolean getHasInternship() {
+        return hasInternship;
     }
 
     public Integer getId() {
