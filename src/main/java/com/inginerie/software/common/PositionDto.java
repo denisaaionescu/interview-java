@@ -1,14 +1,22 @@
 package com.inginerie.software.common;
 
+import java.util.Date;
+
 public class PositionDto {
     public Long id;
     public String title;
+    public String description;
+    public String requirements;
+    public Date applicationDeadline;
     public int availableSlots;
     public String status;
 
-    public PositionDto(Long id, String title, int availableSlots, String status) {
+    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, int availableSlots, String status) {
         this.id = id;
         this.title = title;
+        this.description = description;
+        this.requirements = requirements;
+        this.applicationDeadline = applicationDeadline;
         this.availableSlots = availableSlots;
         this.status = status;
     }
@@ -27,6 +35,30 @@ public class PositionDto {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getRequirements() {
+        return requirements;
+    }
+
+    public void setRequirements(String requirements) {
+        this.requirements = requirements;
+    }
+
+    public Date getApplicationDeadline() {
+        return applicationDeadline;
+    }
+
+    public void setApplicationDeadline(Date applicationDeadline) {
+        this.applicationDeadline = applicationDeadline;
     }
 
     public int getAvailableSlots() {

@@ -13,14 +13,11 @@ public class CompanyProfile {
     @Column(name = "id", nullable = false)
     private Long id;
 
+//    @OneToMany(mappedBy = "companyProfile", orphanRemoval = true)
+//    private List<Position> positions = new ArrayList<>();
+
     @OneToMany(mappedBy = "companyProfile", orphanRemoval = true)
-    private List<Position> positions = new ArrayList<>();
-
-    @Column(name = "contact_person")
-    private String contactPerson;
-
-    @Column(name = "status")
-    private String status;
+    private List<User> users = new ArrayList<>();
 
     @Column(name = "website")
     private String website;
@@ -31,28 +28,12 @@ public class CompanyProfile {
     @Column(name = "name")
     private String name;
 
-    public List<Position> getPositions() {
-        return positions;
+    public List<User> getUsers() {
+        return users;
     }
 
-    public void setPositions(List<Position> positions) {
-        this.positions = positions;
-    }
-
-    public String getContactPerson() {
-        return contactPerson;
-    }
-
-    public void setContactPerson(String contactPerson) {
-        this.contactPerson = contactPerson;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
+    public void setUsers(List<User> users) {
+        this.users = users;
     }
 
     public String getWebsite() {

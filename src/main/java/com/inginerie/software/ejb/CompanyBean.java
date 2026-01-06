@@ -19,51 +19,66 @@ public class CompanyBean {
     @PersistenceContext
     EntityManager entityManager;
 
-    public List<CompanyProfileDto> findAllCompanies() {
+    public List<CompanyProfile> findAllCompanyProfiles() {
         try {
-            TypedQuery<CompanyProfile> query = entityManager.createQuery(
-                    "SELECT c FROM CompanyProfile c", CompanyProfile.class);
-            List<CompanyProfile> companies = query.getResultList();
-            List<CompanyProfileDto> dtos = new ArrayList<>();
-            for (CompanyProfile c : companies) {
-                dtos.add(new CompanyProfileDto(
-                        c.getId(),
-                        c.getName(),
-                        c.getDomain(),
-                        c.getStatus()
-                ));
-            }
-            return dtos;
+            TypedQuery<CompanyProfile> query = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
+            return query.getResultList();
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public CompanyProfileDto findCompanyById(Long id) {
-        try {
-            CompanyProfile c = entityManager.find(CompanyProfile.class, id);
-            if (c == null) return null;
-            return new CompanyProfileDto(
-                    c.getId(),
-                    c.getName(),
-                    c.getDomain(),
-                    c.getStatus()
-            );
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
+    public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
+        return new CompanyProfileDto(
+                cp.getId(),
+                cp.getName(),
+                cp.getDomain(),
+                cp.getWebsite()
+        );
     }
 
-    private List<CompanyProfileDto> copyCompaniesToDto(List<CompanyProfile> companies) {
+    public List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
         List<CompanyProfileDto> dtos = new ArrayList<>();
-        for (CompanyProfile c : companies) {
-            dtos.add(new CompanyProfileDto(
-                    c.getId(),
-                    c.getName(),
-                    c.getDomain(),
-                    c.getStatus()
-            ));
+        for (CompanyProfile cp : companies) {
+            dtos.add(copyCompanyProfileToDto(cp));
         }
         return dtos;
     }
+
+    public void createCompanyProfile(CompanyProfile companyProfile) {
+        try {
+            entityManager.persist(companyProfile);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public void updateCompanyProfile(CompanyProfile companyProfile) {
+        try {
+            entityManager.merge(companyProfile);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public void deleteCompanyProfile(Long id) {
+        try {
+            CompanyProfile cp = entityManager.find(CompanyProfile.class, id);
+            if (cp != null) {
+                entityManager.remove(cp);
+            }
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public CompanyProfile findCompanyProfileById(Long id) {
+        try {
+            return entityManager.find(CompanyProfile.class, id);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+
 }
