@@ -19,11 +19,20 @@ public class User {
     @Column(name = "email")
     private String email;
 
-    @Column(name = "username")
-    private String username;
+    @Column(name = "firstname")
+    private String firstname;
 
     @ManyToOne
+    @JoinColumn(name = "role_id", nullable = false)
     private Role role;
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
 
     @OneToOne(orphanRemoval = true)
     @JoinColumn(name = "student_id")
@@ -61,14 +70,24 @@ public class User {
         this.email = email;
     }
 
-    public String getUsername() {
-        return username;
+    @Column(name = "lastname")
+    private String lastname;
+
+    public String getLastname() {
+        return lastname;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
     }
 
+    public String getFirstname() {
+        return firstname;
+    }
+
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
+    }
     public Long getId() {
         return id;
     }
