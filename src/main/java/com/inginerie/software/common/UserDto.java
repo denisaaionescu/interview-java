@@ -2,16 +2,14 @@ package com.inginerie.software.common;
 
 public class UserDto {
     public Long id;
-    public String firstname;
-    public String lastname;
+    public String username;
     public String email;
     public boolean isActive;
     public String roleName;
 
-    public UserDto(Long id, String firstname, String lastname, String email, boolean isActive, String roleName) {
+    public UserDto(Long id, String username, String email, boolean isActive, String roleName) {
         this.id = id;
-        this.firstname = firstname;
-        this.lastname = lastname;
+        this.username = username;
         this.email = email;
         this.isActive = isActive;
         this.roleName = roleName;
@@ -25,20 +23,12 @@ public class UserDto {
         this.id = id;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getUsername() {
+        return username;
     }
 
-    public void setFirstname(String username) {
-        this.firstname = firstname;
-    }
-
-    public String getLastname() {
-        return lastname;
-    }
-
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getEmail() {

@@ -2,10 +2,6 @@ package com.inginerie.software.entities;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-
 @Entity
 @Table(name = "positions")
 public class Position {
@@ -14,8 +10,15 @@ public class Position {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "company_profile_id")
+    private CompanyProfile companyProfile;
+
     @Column(name = "status")
     private String status;
+
+    @Column(name = "target_year", nullable = false)
+    private int targetYear;
 
     @Column(name = "available_slots", nullable = false)
     private int availableSlots;
@@ -29,28 +32,12 @@ public class Position {
     @Column(name = "title")
     private String title;
 
-    @Column(name = "application_deadline")
-    @Temporal(TemporalType.DATE)
-    private Date applicationDeadline;
-
-    @Column(name = "company_name")
-    private String companyName;
-
-    @Column(name = "company_domain")
-    private String companyDomain;
-
-    @Column(name = "company_website")
-    private String companyWebsite;
-
-    @OneToMany(mappedBy = "position", orphanRemoval = true)
-    private List<Application> applications = new ArrayList<>();
-
-    public List<Application> getApplications() {
-        return applications;
+    public CompanyProfile getCompanyProfile() {
+        return companyProfile;
     }
 
-    public void setApplications(List<Application> applications) {
-        this.applications = applications;
+    public void setCompanyProfile(CompanyProfile companyProfile) {
+        this.companyProfile = companyProfile;
     }
 
     public String getStatus() {
@@ -59,6 +46,14 @@ public class Position {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public int getTargetYear() {
+        return targetYear;
+    }
+
+    public void setTargetYear(int targetYear) {
+        this.targetYear = targetYear;
     }
 
     public int getAvailableSlots() {
