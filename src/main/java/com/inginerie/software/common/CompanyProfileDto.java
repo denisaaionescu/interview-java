@@ -4,13 +4,13 @@ public class CompanyProfileDto {
     public Long id;
     public String name;
     public String domain;
-    public String status;
+    public String website;
 
-    public CompanyProfileDto(Long id, String name, String domain, String status) {
+    public CompanyProfileDto(Long id, String name, String website, String domain) {
         this.id = id;
         this.name = name;
+        this.website = website;
         this.domain = domain;
-        this.status = status;
     }
 
     public Long getId() {
@@ -37,11 +37,11 @@ public class CompanyProfileDto {
         this.domain = domain;
     }
 
-    public String getStatus() {
-        return status;
+    public String getWebsite() {
+        return website;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setWebsite(String website) {
+        this.website = website;
     }
 }
