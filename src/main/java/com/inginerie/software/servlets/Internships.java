@@ -22,9 +22,13 @@ public class Internships extends HttpServlet {
     protected void doGet(HttpServletRequest request,  HttpServletResponse response)
             throws ServletException, IOException {
 //        TODO
-//        internships should come in a list with InternshipDto objects
-//        InternshipDto contains: id (Long), title (String), Company (String), Deadline (Date), Status
+//        internships shall be a list with InternshipDto objects
+//        InternshipDto contains: id (Long), title (String), company (String), deadline (Date), status(Status enum)
 //        Internships with pending status should be first in the list
+//        After list is created, it should be filtered based on user role
+//        If user is department representative (all internships are shown)
+//        If user is student (only approved internships are shown)
+//        If user is company representative (only their internships are shown)
 
         List<PositionDto> internships = new ArrayList<>();
         List<ApplicationDto> noApplications = new ArrayList<>();
