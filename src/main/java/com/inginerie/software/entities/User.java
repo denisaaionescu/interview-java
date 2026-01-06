@@ -26,6 +26,10 @@ public class User {
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
 
+    @ManyToOne
+    @JoinColumn(name = "company_profile_id")
+    private CompanyProfile companyProfile;
+
     public Role getRole() {
         return role;
     }
@@ -72,6 +76,14 @@ public class User {
 
     @Column(name = "lastname")
     private String lastname;
+
+    public CompanyProfile getCompanyProfile() {
+        return companyProfile;
+    }
+
+    public void setCompanyProfile(CompanyProfile companyProfile) {
+        this.companyProfile = companyProfile;
+    }
 
     public String getLastname() {
         return lastname;
