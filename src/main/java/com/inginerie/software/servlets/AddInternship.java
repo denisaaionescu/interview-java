@@ -23,7 +23,6 @@ public class AddInternship extends HttpServlet {
             throws ServletException, IOException {
 //        TODO
 //        call the function for creating the position
-
         response.sendRedirect(request.getContextPath() + "/Internships");
     }
 }
