@@ -18,11 +18,7 @@ public class Students extends HttpServlet {
         throws ServletException, IOException {
 //        TODO
 //        students should be a list with data for all students
-        List<Student> students = new ArrayList<>();
-        students.add(new Student(1, "John", "Marcel", "johnutz@gmail.com", "Computer Science", true));
-        students.add(new Student(2, "Alice", "Johnson", "johnsonAlice23@gmail.com", "Mathematics", false));
-        students.add(new Student(3, "Bob", "Smith", "bobbobobobo@gmail.com", "Physics", false));
-        request.setAttribute("students", students);
+//        request.setAttribute("students", students);
         request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
     }
 
