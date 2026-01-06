@@ -7,10 +7,13 @@ document.addEventListener("DOMContentLoaded", function() {
             const query = searchInput.value.toLowerCase().trim();
 
             rows.forEach(row => {
-                const title = row.querySelector('.internship-title').textContent.toLowerCase();
-                const reqs = row.querySelector('.internship-reqs').textContent.toLowerCase();
+                const titleEl = row.querySelector('.internship-title');
+                const companyEl = row.querySelector('.internship-company');
 
-                if (title.includes(query) || reqs.includes(query)) {
+                const title = titleEl ? titleEl.textContent.toLowerCase() : "";
+                const company = companyEl ? companyEl.textContent.toLowerCase() : "";
+
+                if (title.includes(query) || company.includes(query)) {
                     row.style.display = "grid";
                 } else {
                     row.style.display = "none";
