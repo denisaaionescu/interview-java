@@ -2,9 +2,6 @@ package com.inginerie.software.entities;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
 @Table(name = "roles")
 public class Role {
@@ -18,17 +15,6 @@ public class Role {
 
     @Column(name = "role_name")
     private String roleName;
-
-    @OneToMany(mappedBy = "role", orphanRemoval = true)
-    private List<User> users = new ArrayList<>();
-
-    public List<User> getUsers() {
-        return users;
-    }
-
-    public void setUsers(List<User> users) {
-        this.users = users;
-    }
 
     public String getPermissions() {
         return permissions;

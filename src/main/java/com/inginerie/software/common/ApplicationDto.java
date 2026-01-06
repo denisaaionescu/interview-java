@@ -1,32 +1,16 @@
 package com.inginerie.software.common;
 
-import java.util.Date;
-
 public class ApplicationDto {
-    private Long id;
-    private String studentName;
-    private String positionTitle;
-    private String status;
-    private String interviewSummary;
-    private String finalGrade;
-    private Date applicationDate;
+    public Long id;
+    public String studentName;
+    public String positionTitle;
+    public String status;
 
-    public ApplicationDto(Long id, String studentName, String positionTitle, String status, String interviewSummary, String finalGrade, Date applicationDate) {
+    public ApplicationDto(Long id, String studentName, String positionTitle, String status) {
         this.id = id;
         this.studentName = studentName;
         this.positionTitle = positionTitle;
         this.status = status;
-        this.interviewSummary = interviewSummary;
-        this.finalGrade = finalGrade;
-        this.applicationDate = applicationDate;
-    }
-
-    public Date getApplicationDate() {
-        return applicationDate;
-    }
-
-    public void setApplicationDate(Date applicationDate) {
-        this.applicationDate = applicationDate;
     }
 
     public Long getId() {
@@ -59,21 +43,5 @@ public class ApplicationDto {
 
     public void setStatus(String status) {
         this.status = status;
-    }
-
-    public String getInterviewSummary() {
-        return interviewSummary;
-    }
-
-    public void setInterviewSummary(String interviewSummary) {
-        this.interviewSummary = interviewSummary;
-    }
-
-    public String getFinalGrade() {
-        return finalGrade;
-    }
-
-    public void setFinalGrade(String finalGrade) {
-        this.finalGrade = finalGrade;
     }
 }
