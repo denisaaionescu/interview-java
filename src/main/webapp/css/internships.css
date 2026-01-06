@@ -1,0 +1,72 @@
+.table-wrapper {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.table-header, .table-row {
+    display: grid;
+    grid-template-columns: 2.5fr 2fr 1fr;
+    padding: 0 25px;
+    align-items: center;
+}
+
+.table-header {
+    color: #888888;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.table-body {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-row {
+    height: 70px;
+    border-bottom: 1px solid #252525;
+    color: #ffffff;
+    transition: background-color 0.2s;
+}
+
+.table-row:last-child { border-bottom: none; }
+
+.table-row:hover { background-color: #222222; }
+
+a:hover {
+    text-decoration: none;
+    color: #4facfe;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.approved { background: rgba(40, 167, 69, 0.15); color: #2ecc71; }
+.pending { background: rgba(241, 196, 15, 0.15); color: #f1c40f; }
+.rejected { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+
+/* Detalii text */
+.internship-title {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Stil Search Bar */
+.search-container { margin-bottom: 25px; }
+.search-box { position: relative; max-width: 400px; }
+#internship-search {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: white;
+}
+.search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #555; }
