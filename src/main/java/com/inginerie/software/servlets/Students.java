@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import com.inginerie.software.common.Student;
 
 @WebServlet(name = "Students", value = "/Students")
 public class Students extends HttpServlet {
