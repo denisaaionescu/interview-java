@@ -29,8 +29,8 @@
             </div>
 
             <div class="form-group">
-                <label for="description">Company Description</label>
-                <textarea id="description" name="description" rows="3" placeholder="Tell students about the company..." required></textarea>
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3" placeholder="Tell students about the position..." required></textarea>
             </div>
 
             <div class="form-group">
