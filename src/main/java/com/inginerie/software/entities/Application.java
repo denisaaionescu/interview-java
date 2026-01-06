@@ -3,6 +3,7 @@ package com.inginerie.software.entities;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -13,15 +14,15 @@ public class Application {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @OneToMany(mappedBy = "application", orphanRemoval = true)
+    @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Message> messages = new ArrayList<>();
 
     @ManyToOne
-    @JoinColumn(name = "position_id")
+    @JoinColumn(name = "position_id", nullable = false)
     private Position position;
 
     @ManyToOne
-    @JoinColumn(name = "student_user_id")
+    @JoinColumn(name = "student_id", nullable = false)
     private Student student;
 
     @Column(name = "final_grade")
@@ -30,14 +31,28 @@ public class Application {
     @Column(name = "interview_summary")
     private String interviewSummary;
 
-    @Column(name = "interview_date")
-    private String interviewDate;
-
     @Column(name = "status")
     private String status;
 
     @Column(name = "application_date")
-    private String applicationDate;
+    @Temporal(TemporalType.DATE)
+    private Date applicationDate;
+
+    public Date getApplicationDate() {
+        return applicationDate;
+    }
+
+    public void setApplicationDate(Date applicationDate) {
+        this.applicationDate = applicationDate;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public List<Message> getMessages() {
         return messages;
@@ -79,36 +94,12 @@ public class Application {
         this.interviewSummary = interviewSummary;
     }
 
-    public String getInterviewDate() {
-        return interviewDate;
-    }
-
-    public void setInterviewDate(String interviewDate) {
-        this.interviewDate = interviewDate;
-    }
-
     public String getStatus() {
         return status;
     }
 
     public void setStatus(String status) {
         this.status = status;
-    }
-
-    public String getApplicationDate() {
-        return applicationDate;
-    }
-
-    public void setApplicationDate(String applicationDate) {
-        this.applicationDate = applicationDate;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
 }
