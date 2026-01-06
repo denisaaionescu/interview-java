@@ -22,7 +22,10 @@ public class Internships extends HttpServlet {
     protected void doGet(HttpServletRequest request,  HttpServletResponse response)
             throws ServletException, IOException {
 //        TODO
-//        Internships should be a list with data for all existing internships
+//        internships should come in a list with InternshipDto objects
+//        InternshipDto contains: id (Long), title (String), Company (String), Deadline (Date), Status
+//        Internships with pending status should be first in the list
+
         List<PositionDto> internships = new ArrayList<>();
         List<ApplicationDto> noApplications = new ArrayList<>();
 

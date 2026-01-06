@@ -1,11 +1,11 @@
 .table-wrapper {
     max-width: 1000px;
-    margin: 30px auto;
+    margin: 40px auto;
 }
 
 .table-header, .table-row {
     display: grid;
-    grid-template-columns: 2.5fr 2fr 1fr;
+    grid-template-columns: 2.5fr 2fr 1.2fr 1.2fr;
     padding: 0 25px;
     align-items: center;
 }
@@ -16,12 +16,14 @@
     margin-bottom: 12px;
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-weight: 600;
 }
 
 .table-body {
     background-color: #1a1a1a;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
 }
 
 .table-row {
@@ -32,12 +34,17 @@
 }
 
 .table-row:last-child { border-bottom: none; }
-
 .table-row:hover { background-color: #222222; }
 
-a:hover {
-    text-decoration: none;
-    color: #4facfe;
+.internship-title a { color: #ffffff; text-decoration: none; font-weight: 600; }
+.internship-title a:hover { color: #4facfe; }
+
+.internship-company {
+    color: #adadad;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .status-badge {
@@ -46,19 +53,15 @@ a:hover {
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
+    display: inline-block;
+    text-align: center;
+    min-width: 90px;
 }
 
-.approved { background: rgba(40, 167, 69, 0.15); color: #2ecc71; }
+.approved { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
 .pending { background: rgba(241, 196, 15, 0.15); color: #f1c40f; }
 .rejected { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
 
-/* Detalii text */
-.internship-title {
-    font-weight: 600;
-    color: #ffffff;
-}
-
-/* Stil Search Bar */
 .search-container { margin-bottom: 25px; }
 .search-box { position: relative; max-width: 400px; }
 #internship-search {
@@ -68,5 +71,7 @@ a:hover {
     border: 1px solid #333;
     border-radius: 10px;
     color: white;
+    transition: all 0.3s;
 }
+#internship-search:focus { border-color: #4facfe; outline: none; }
 .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #555; }

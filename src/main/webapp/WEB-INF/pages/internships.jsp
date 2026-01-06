@@ -17,6 +17,7 @@
 
         <div class="table-header">
             <div class="header-item">Position Title</div>
+            <div class="header-item">Company</div>
             <div class="header-item">Deadline</div>
             <div class="header-item">Status</div>
         </div>
@@ -27,6 +28,8 @@
                     <div class="internship-title">
                         <a href="${pageContext.request.contextPath}/ViewInternship?id=${internship.id}">${internship.title}</a>
                     </div>
+                    <%--TODO CHANGE WITH COMPANY--%>
+                    <div class="internship-company">${internship.description}</div>
                     <div class="internship-date">
                         <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd.MM.yyyy" />
                     </div>
