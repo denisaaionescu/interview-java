@@ -14,24 +14,22 @@ public class Student {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Column(nullable = false)
-    private double gpa;
-
     @Column(name = "specialization")
     private String specialization;
 
     @Column(name = "year", nullable = false)
     private int year;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "file_id", unique = true)
     private File cv;
 
-    public double getGpa() {
-        return gpa;
+    public File getCv() {
+        return cv;
     }
 
-    public void setGpa(double gpa) {
-        this.gpa = gpa;
+    public void setCv(File cv) {
+        this.cv = cv;
     }
 
     public String getSpecialization() {

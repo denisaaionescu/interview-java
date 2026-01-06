@@ -33,15 +33,6 @@ public class Position {
     @Temporal(TemporalType.DATE)
     private Date applicationDeadline;
 
-    @Column(name = "company_name")
-    private String companyName;
-
-    @Column(name = "company_domain")
-    private String companyDomain;
-
-    @Column(name = "company_website")
-    private String companyWebsite;
-
     @OneToMany(mappedBy = "position", orphanRemoval = true)
     private List<Application> applications = new ArrayList<>();
 
@@ -51,6 +42,14 @@ public class Position {
 
     public void setApplications(List<Application> applications) {
         this.applications = applications;
+    }
+
+    public Date getApplicationDeadline() {
+        return applicationDeadline;
+    }
+
+    public void setApplicationDeadline(Date applicationDeadline) {
+        this.applicationDeadline = applicationDeadline;
     }
 
     public String getStatus() {
