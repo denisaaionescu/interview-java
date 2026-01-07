@@ -1,20 +1,22 @@
 package com.inginerie.software.common;
 
 public class UserDto {
-    public Long id;
-    public String firstname;
-    public String lastname;
-    public String email;
-    public boolean isActive;
-    public String roleName;
+    private Long id;
+    private String firstname;
+    private String lastname;
+    private String email;
+    private String roleName;
+    private Status status;
+    private CompanyProfileDto companyProfile;
 
-    public UserDto(Long id, String firstname, String lastname, String email, boolean isActive, String roleName) {
+    public UserDto(Long id, String firstname, String lastname, String email, String roleName, Status status, CompanyProfileDto companyProfile) {
         this.id = id;
         this.firstname = firstname;
         this.lastname = lastname;
         this.email = email;
-        this.isActive = isActive;
         this.roleName = roleName;
+        this.status = status;
+        this.companyProfile = companyProfile;
     }
 
     public Long getId() {
@@ -29,7 +31,7 @@ public class UserDto {
         return firstname;
     }
 
-    public void setFirstname(String username) {
+    public void setFirstname(String firstname) {
         this.firstname = firstname;
     }
 
@@ -49,19 +51,27 @@ public class UserDto {
         this.email = email;
     }
 
-    public boolean isActive() {
-        return isActive;
-    }
-
-    public void setActive(boolean active) {
-        isActive = active;
-    }
-
     public String getRoleName() {
         return roleName;
     }
 
     public void setRoleName(String roleName) {
         this.roleName = roleName;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public CompanyProfileDto getCompanyProfile() {
+        return companyProfile;
+    }
+
+    public void setCompanyProfile(CompanyProfileDto companyProfile) {
+        this.companyProfile = companyProfile;
     }
 }

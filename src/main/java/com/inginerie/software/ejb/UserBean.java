@@ -42,8 +42,9 @@ public class UserBean {
                     u.getFirstname(),
                     u.getLastname(),
                     u.getEmail(),
-                    u.getIsActive(),
-                    u.getRole() != null ? u.getRole().getRoleName() : null
+                    u.getRole() != null ? u.getRole().getRoleName() : null,
+                    null,
+                    null
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -59,9 +60,10 @@ public class UserBean {
                     user.getFirstname(),
                     user.getLastname(),
                     user.getEmail(),
-                    user.getIsActive(),
-                    user.getRole().getRoleName()
-                    //user.getPassword()
+                    user.getRole().getRoleName(),
+                    //user.getPassword(),
+                    null,
+                    null
             );
             userDtos.add(userDto);
         }
