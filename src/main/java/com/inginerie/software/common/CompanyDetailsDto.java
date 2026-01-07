@@ -1,26 +1,26 @@
 package com.inginerie.software.common;
 
-public class CompanyDetails {
-    private Long id;
+public class CompanyDetailsDto {
+    private Long representativeId;
     private String name;
     private String domain;
     private String website;
     private Status status;
 
-    public CompanyDetails(Long id, String name, String domain, String website, Status status) {
-        this.id = id;
+    public CompanyDetailsDto(Long representativeId, String name, String domain, String website, Status status) {
+        this.representativeId = representativeId;
         this.name = name;
         this.domain = domain;
         this.website = website;
         this.status = status;
     }
 
-    public Long getId() {
-        return id;
+    public Long getRepresentativeId() {
+        return representativeId;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setRepresentativeId(Long representativeId) {
+        this.representativeId = representativeId;
     }
 
     public String getName() {

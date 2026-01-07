@@ -3,6 +3,7 @@ package com.inginerie.software.servlets;
 import com.inginerie.software.common.ApplicationDto;
 import com.inginerie.software.common.PositionDto;
 import com.inginerie.software.common.Status;
+import com.inginerie.software.ejb.PositionBean;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
