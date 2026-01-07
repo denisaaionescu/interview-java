@@ -22,7 +22,7 @@
         </div>
 
         <div class="table-body">
-            <c:forEach var="companyRepresentative" items="${companyRepresentatives}">
+            <c:forEach var="companyRepresentative" items="${companiesRepresentatives}">
                 <div class="table-row ${companyRepresentative.status == 'PENDING' ? 'row-pending' : ''}">
                     <div class="company-name">
                         <a href="${pageContext.request.contextPath}/Profile?id=${companyRepresentative.id}">
