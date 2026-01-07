@@ -5,31 +5,31 @@
 
 .table-header, .table-row {
     display: grid;
-    grid-template-columns: 2.5fr 2fr 2fr;
+    grid-template-columns: 2fr 1.5fr 1.5fr 2fr;
     padding: 0 25px;
     align-items: center;
+    gap: 15px;
+}
+
+.table-header {
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
 }
 
 .table-body {
-    background-color: #1a1a1a; /* Fundalul închis specific temei tale */
+    background-color: #1a1a1a;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     overflow: hidden;
 }
 
-.table-header {
-    color: #888888;
-    font-size: 0.85rem;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 600;
-}
-
 .table-row {
-    height: 70px;
+    min-height: 70px;
     border-bottom: 1px solid #252525;
-    color: #ffffff;
     transition: background-color 0.2s;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .table-row:hover {
-    background-color: #222222;
+    background-color: #222;
 }
 
 .company-name a {
@@ -50,6 +50,7 @@
 
 .company-name a:hover {
     color: #4facfe;
+    text-decoration: underline;
 }
 
 .domain-text {
@@ -57,26 +58,20 @@
     font-size: 0.9rem;
 }
 
-.external-link {
-    color: #4facfe;
-    text-decoration: none;
-    font-size: 0.85rem;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
+.representative-name span {
+    color: #ffffff;
+    font-weight: 500;
 }
 
-.external-link:hover {
-    text-decoration: underline;
+.representative-email span {
+    color: #ffffff;
+    font-size: 0.9rem;
 }
 
-/* Reutilizarea stilului Pending din Internship-uri */
 .table-row.row-pending {
     border-left: 4px solid #f1c40f;
     background-color: rgba(241, 196, 15, 0.03);
+    opacity: 0.9;
 }
 
 .pending-mini-tag {
@@ -88,8 +83,10 @@
     margin-left: 10px;
     text-transform: uppercase;
     font-weight: bold;
+    vertical-align: middle;
 }
 
+/* Bara de căutare */
 .search-container {
     margin-bottom: 25px;
 }
@@ -107,11 +104,6 @@
     border-radius: 10px;
     color: white;
     outline: none;
-    transition: border-color 0.3s;
-}
-
-#company-search:focus {
-    border-color: #4facfe;
 }
 
 .search-icon {
@@ -120,14 +112,4 @@
     top: 50%;
     transform: translateY(-50%);
     color: #555;
-}
-
-.table-row.row-pending {
-    border-left: 4px solid #f1c40f;
-    background-color: rgba(241, 196, 15, 0.03);
-    opacity: 0.85;
-}
-
-.table-row.row-pending:hover {
-    opacity: 1;
 }

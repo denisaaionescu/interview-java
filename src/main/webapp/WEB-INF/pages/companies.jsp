@@ -17,30 +17,32 @@
         <div class="table-header">
             <div class="header-item">Company Name</div>
             <div class="header-item">Industry Domain</div>
-            <div class="header-item">Official Website</div>
+            <div class="header-item">Representative Name</div>
+            <div class="header-item">Representative Email</div>
         </div>
 
         <div class="table-body">
-            <c:forEach var="company" items="${companies}">
-                <div class="table-row ${company.status == 'PENDING' ? 'row-pending' : ''}">
+            <c:forEach var="companyRepresentative" items="${companyRepresentatives}">
+                <div class="table-row ${companyRepresentative.status == 'PENDING' ? 'row-pending' : ''}">
                     <div class="company-name">
-                        <a href="${pageContext.request.contextPath}/Profile?id=${company.representativeId}">
-                                ${company.name}
+                        <a href="${pageContext.request.contextPath}/Profile?id=${companyRepresentative.id}">
+                                ${companyRepresentative.companyProfile.name}
                         </a>
-                        <c:if test="${company.status == 'PENDING'}">
+                        <c:if test="${companyRepresentative.status == 'PENDING'}">
                             <span class="pending-mini-tag">Pending</span>
                         </c:if>
                     </div>
 
                     <div class="company-domain">
-                        <span class="domain-text">${company.domain}</span>
+                        <span class="domain-text">${companyRepresentative.companyProfile.domain}</span>
                     </div>
 
-                    <div class="company-website">
-                        <a href="${company.website}" target="_blank" class="external-link">
-                                ${company.website}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        </a>
+                    <div class="representative-name">
+                        <span>${companyRepresentative.firstname} ${companyRepresentative.lastname}</span>
+                    </div>
+
+                    <div class="representative-email">
+                        <span>${companyRepresentative.email}</span>
                     </div>
                 </div>
             </c:forEach>
