@@ -1,7 +1,9 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.CompanyDetailsDto;
+import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.common.Status;
+import com.inginerie.software.common.UserDto;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -18,17 +20,22 @@ public class Companies extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
         throws ServletException, IOException {
 //        TODO
-//        companies should be a list with CompanyDetails object
-//        CompanyDetails contains: id (Long, is the id of the user who created the company profile), name (String), domain (String), website (String), status (Status enum)
+//        This function should return a list of users that have company profiles
+//        List<UserDto> usersWithCompanies = UserBean.getUsersWithCompanyProfile();
 
-        List<CompanyDetailsDto> companies = new ArrayList<>();
-        companies.add(new CompanyDetailsDto(3L, "SoftVision", "Software Development", "https://www.softvision.com", Status.PENDING));
-        companies.add(new CompanyDetailsDto(1L, "Google", "Technology", "https://about.google", Status.APPROVED));
-        companies.add(new CompanyDetailsDto(2L, "Continental", "Automotive", "https://www.continental.com", Status.APPROVED));
-        companies.add(new CompanyDetailsDto(4L, "Startup Hub", "Incubator", "https://startuphub.ro", Status.REJECTED));
+        List<UserDto> usersWithCompanies = new ArrayList<>();
+//        Dummy data
+        CompanyProfileDto google = new CompanyProfileDto(101L, "Google", "https://google.com", "Technology");
+        usersWithCompanies.add(new UserDto(1L, "Andrei", "Ionescu", "andrei.i@google.com", "company_representative", Status.APPROVED, google));
+        CompanyProfileDto continental = new CompanyProfileDto(102L, "Continental", "https://continental.com", "Automotive");
+        usersWithCompanies.add(new UserDto(2L, "Elena", "Popescu", "elena.p@continental.ro", "company_representative", Status.APPROVED, continental));
+        CompanyProfileDto bitdefender = new CompanyProfileDto(103L, "Bitdefender", "https://bitdefender.ro", "Cybersecurity");
+        usersWithCompanies.add(new UserDto(3L, "Mihai", "Dumitru", "mihai.d@bitdefender.com", "company_representative", Status.PENDING, bitdefender));
+        CompanyProfileDto adobe = new CompanyProfileDto(104L, "Adobe", "https://adobe.com", "Design Software");
+        usersWithCompanies.add(new UserDto(4L, "Laura", "Georgescu", "laura.g@adobe.com", "company_representative", Status.APPROVED, adobe));
 
 
-        request.setAttribute("companies", companies);
+        request.setAttribute("companies", usersWithCompanies);
         request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);
     }
 
