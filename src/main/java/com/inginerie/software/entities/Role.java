@@ -13,29 +13,19 @@ public class Role {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "permissions")
-    private String permissions;
-
     @Column(name = "role_name")
     private String roleName;
 
-    @OneToMany(mappedBy = "role", orphanRemoval = true)
-    private List<User> users = new ArrayList<>();
+    @OneToOne(orphanRemoval = true)
+    @JoinColumn(name = "user_id")
+    private User user;
 
-    public List<User> getUsers() {
-        return users;
+    public User getUser() {
+        return user;
     }
 
-    public void setUsers(List<User> users) {
-        this.users = users;
-    }
-
-    public String getPermissions() {
-        return permissions;
-    }
-
-    public void setPermissions(String permissions) {
-        this.permissions = permissions;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String getRoleName() {

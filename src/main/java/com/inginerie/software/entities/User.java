@@ -1,6 +1,10 @@
 package com.inginerie.software.entities;
 
+import com.inginerie.software.common.Status;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -9,9 +13,6 @@ public class User {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
-
-    @Column(name = "is_active")
-    private Boolean isActive;
 
     @Column(name = "password_hash")
     private String passwordHash;
@@ -22,13 +23,33 @@ public class User {
     @Column(name = "firstname")
     private String firstname;
 
-    @ManyToOne
+    @OneToMany(mappedBy = "user", orphanRemoval = true)
+    private List<Position> positions = new ArrayList<>();
+
+    @Column(name = "lastname")
+    private String lastname;
+
+    @OneToOne
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
 
     @ManyToOne
     @JoinColumn(name = "company_profile_id")
     private CompanyProfile companyProfile;
+
+    private Status status;
+
+    @OneToOne(orphanRemoval = true)
+    @JoinColumn(name = "student_id")
+    private Student student;
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
 
     public Role getRole() {
         return role;
@@ -38,9 +59,13 @@ public class User {
         this.role = role;
     }
 
-    @OneToOne(orphanRemoval = true)
-    @JoinColumn(name = "student_id")
-    private Student student;
+    public List<Position> getPositions() {
+        return positions;
+    }
+
+    public void setPositions(List<Position> positions) {
+        this.positions = positions;
+    }
 
     public Student getStudent() {
         return student;
@@ -48,14 +73,6 @@ public class User {
 
     public void setStudent(Student student) {
         this.student = student;
-    }
-
-    public Boolean getIsActive() {
-        return isActive;
-    }
-
-    public void setIsActive(Boolean isActive) {
-        this.isActive = isActive;
     }
 
     public String getPasswordHash() {
@@ -73,9 +90,6 @@ public class User {
     public void setEmail(String email) {
         this.email = email;
     }
-
-    @Column(name = "lastname")
-    private String lastname;
 
     public CompanyProfile getCompanyProfile() {
         return companyProfile;
