@@ -32,8 +32,8 @@
             <c:forEach var="student" items="${students}">
                 <div class="table-row" data-status="${student.hasInternship}">
                     <div class="student-name">
-                        <a href="${pageContext.request.contextPath}/Profile?id=${student.id}">
-                            ${student.firstname} ${student.lastname}
+                        <a href="${pageContext.request.contextPath}/Profile?id=${student.userId}">
+                            ${student.firstName} ${student.lastName}
                         </a>
                     </div>
                     <div class="student-email">${student.email}</div>
