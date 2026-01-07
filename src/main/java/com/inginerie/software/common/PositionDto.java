@@ -3,6 +3,11 @@ package com.inginerie.software.common;
 import java.util.Date;
 import java.util.List;
 
+// Data needed for viewing a position
+// all here
+// user dto who posted this position
+// company dto from user profile
+
 public class PositionDto {
     private Long id;
     private String title;
