@@ -45,7 +45,7 @@ public class PositionBean {
                     p.getApplicationDeadline(),
                     p.getAvailableSlots(),
                     null,
-                    p.getStatus() != null ? Enum.valueOf(com.inginerie.software.common.Status.class, p.getStatus()) : null
+                    p.getStatus()
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -63,7 +63,7 @@ public class PositionBean {
                     p.getApplicationDeadline(),
                     p.getAvailableSlots(),
                     null,
-                    p.getStatus() != null ? Enum.valueOf(com.inginerie.software.common.Status.class, p.getStatus()) : null
+                    p.getStatus()
             ));
         }
         return dtos;
@@ -138,7 +138,7 @@ public class PositionBean {
                     p.getTitle(),
                     companyName,
                     p.getApplicationDeadline(),
-                    p.getStatus() != null ? Status.valueOf(p.getStatus()) : null
+                    p.getStatus()
             ));
         }
 

@@ -13,9 +13,6 @@ public class CompanyProfile {
     @Column(name = "id", nullable = false)
     private Long id;
 
-//    @OneToMany(mappedBy = "companyProfile", orphanRemoval = true)
-//    private List<Position> positions = new ArrayList<>();
-
     @OneToMany(mappedBy = "companyProfile", orphanRemoval = true)
     private List<User> users = new ArrayList<>();
 

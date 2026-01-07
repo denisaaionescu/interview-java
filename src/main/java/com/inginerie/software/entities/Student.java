@@ -2,9 +2,16 @@ package com.inginerie.software.entities;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "students")
 public class Student {
+
+    @OneToMany(mappedBy = "student", orphanRemoval = true)
+    private List<Application> applications = new ArrayList<>();
+
     @Id
     @Column(name = "id", nullable = false)
     private Long id;
@@ -23,6 +30,14 @@ public class Student {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "file_id", unique = true)
     private File cv;
+
+    public List<Application> getApplications() {
+        return applications;
+    }
+
+    public void setApplications(List<Application> applications) {
+        this.applications = applications;
+    }
 
     public File getCv() {
         return cv;

@@ -1,11 +1,13 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.CompanyProfileDto;
+import com.inginerie.software.common.PositionDto;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -33,18 +35,26 @@ public class UserBean {
 
     }
 
+    @Inject
+    private PositionBean positionBean;
+
     public UserDto findUserById(Long id) {
         try {
-            User u = entityManager.find(User.class, id);
-            if (u == null) return null;
+            User user = entityManager.find(User.class, id);
+            if (user == null) return null;
+
+            List<PositionDto> positionDtos =
+                    user.getPositions() != null
+                            ? positionBean.copyPositionsToDto(user.getPositions())
+                            : new ArrayList<>();
+
             return new UserDto(
-                    u.getId(),
-                    u.getFirstname(),
-                    u.getLastname(),
-                    u.getEmail(),
-                    u.getRole() != null ? u.getRole().getRoleName() : null,
-                    null,
-                    null
+                    user.getId(),
+                    user.getFirstname(),
+                    user.getLastname(),
+                    user.getEmail(),
+                    user.getRole() != null ? user.getRole().getRoleName() : null,
+                    positionDtos
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -55,19 +65,25 @@ public class UserBean {
         List<UserDto> userDtos = new ArrayList<>();
 
         for (User user : users) {
+
+            List<PositionDto> positionDtos =
+                    user.getPositions() != null
+                            ? positionBean.copyPositionsToDto(user.getPositions())
+                            : new ArrayList<>();
+
             UserDto userDto = new UserDto(
                     user.getId(),
                     user.getFirstname(),
                     user.getLastname(),
                     user.getEmail(),
-                    user.getRole().getRoleName(),
-                    //user.getPassword(),
-                    null,
-                    null
+                    user.getRole() != null ? user.getRole().getRoleName() : null,
+                    positionDtos
             );
+
             userDtos.add(userDto);
         }
 
         return userDtos;
     }
+
 }
