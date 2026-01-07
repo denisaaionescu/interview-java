@@ -21,7 +21,8 @@ public class PositionBean {
 
     public List<PositionDto> findAllPositions() {
         try {
-            TypedQuery<Position> query = entityManager.createQuery("SELECT p FROM Position p", Position.class);
+            TypedQuery<Position> query = entityManager.createQuery(
+                    "SELECT p FROM Position p", Position.class);
             List<Position> positions = query.getResultList();
             return copyPositionsToDto(positions);
         } catch (Exception ex) {
@@ -31,60 +32,39 @@ public class PositionBean {
 
     public PositionDto findPositionById(Long id) {
         try {
-            Position position = entityManager.find(Position.class, id);
-            if (position == null) return null;
-            return copyPositionToDto(position);
+            Position p = entityManager.find(Position.class, id);
+            if (p == null) return null;
+            return new PositionDto(
+                    p.getId(),
+                    p.getTitle(),
+                    p.getDescription(),
+                    p.getRequirements(),
+                    p.getApplicationDeadline(),
+                    p.getAvailableSlots(),
+                    null,
+                    p.getStatus() != null ? Enum.valueOf(com.inginerie.software.common.Status.class, p.getStatus()) : null
+            );
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
+
     private List<PositionDto> copyPositionsToDto(List<Position> positions) {
         List<PositionDto> dtos = new ArrayList<>();
-        for (Position position : positions) {
-            dtos.add(copyPositionToDto(position));
+        for (Position p : positions) {
+            dtos.add(new PositionDto(
+                    p.getId(),
+                    p.getTitle(),
+                    p.getDescription(),
+                    p.getRequirements(),
+                    p.getApplicationDeadline(),
+                    p.getAvailableSlots(),
+                    null,
+                    p.getStatus() != null ? Enum.valueOf(com.inginerie.software.common.Status.class, p.getStatus()) : null
+            ));
         }
         return dtos;
     }
-
-    private PositionDto copyPositionToDto(Position position) {
-        return new PositionDto(
-                position.getId(),
-                position.getTitle(),
-                position.getDescription(),
-                position.getRequirements(),
-                position.getApplicationDeadline(),
-                position.getAvailableSlots(),
-                position.getStatus()
-        );
-    }
-
-    public void createPosition(Position position) {
-        try {
-            entityManager.persist(position);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public void updatePosition(Position position) {
-        try {
-            entityManager.merge(position);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public void deletePosition(Long id) {
-        try {
-            Position position = entityManager.find(Position.class, id);
-            if (position != null) {
-                entityManager.remove(position);
-            }
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
 
 
 }

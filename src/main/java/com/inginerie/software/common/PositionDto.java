@@ -1,23 +1,26 @@
 package com.inginerie.software.common;
 
 import java.util.Date;
+import java.util.List;
 
 public class PositionDto {
-    public Long id;
-    public String title;
-    public String description;
-    public String requirements;
-    public Date applicationDeadline;
-    public int availableSlots;
-    public String status;
+    private Long id;
+    private String title;
+    private String description;
+    private String requirements;
+    private Date applicationDeadline;
+    private Integer numberOfSlots;
+    private List<ApplicationDto> applications;
+    private Status status;
 
-    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, int availableSlots, String status) {
+    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, Integer numberOfSlots, List<ApplicationDto> applications, Status status) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.requirements = requirements;
         this.applicationDeadline = applicationDeadline;
-        this.availableSlots = availableSlots;
+        this.numberOfSlots = numberOfSlots;
+        this.applications = applications;
         this.status = status;
     }
 
@@ -61,19 +64,27 @@ public class PositionDto {
         this.applicationDeadline = applicationDeadline;
     }
 
-    public int getAvailableSlots() {
-        return availableSlots;
+    public Integer getNumberOfSlots() {
+        return numberOfSlots;
     }
 
-    public void setAvailableSlots(int availableSlots) {
-        this.availableSlots = availableSlots;
+    public void setNumberOfSlots(Integer numberOfSlots) {
+        this.numberOfSlots = numberOfSlots;
     }
 
-    public String getStatus() {
+    public List<ApplicationDto> getApplications() {
+        return applications;
+    }
+
+    public void setApplications(List<ApplicationDto> applications) {
+        this.applications = applications;
+    }
+
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 }
