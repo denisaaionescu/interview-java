@@ -30,21 +30,7 @@ public class Internships extends HttpServlet {
 //        If user is student (only approved internships are shown)
 //        If user is company representative (only their internships are shown)
 
-        List<PositionDto> internships = new ArrayList<>();
-        List<ApplicationDto> noApplications = new ArrayList<>();
-
-        long oneDay = 24 * 60 * 60 * 1000;
-        Date today = new Date();
-
-        internships.add(new PositionDto(1L, "Java Developer", "Building scalable backends",
-                "Java, Spring Boot", new Date(today.getTime() + (7 * oneDay)), 3, noApplications, Status.APPROVED));
-        internships.add(new PositionDto(2L, "Frontend Intern", "Creating pixel-perfect UIs",
-                "React, CSS, HTML", new Date(today.getTime() + (5 * oneDay)), 2, noApplications, Status.PENDING));
-        internships.add(new PositionDto(3L, "QA Automation", "Testing for quality assurance",
-                "Selenium, JUnit", new Date(today.getTime() + (10 * oneDay)), 1, noApplications, Status.APPROVED));
-        internships.add(new PositionDto(4L, "DevOps Assistant", "CI/CD pipeline management",
-                "Docker, Jenkins", new Date(today.getTime() + (3 * oneDay)), 1, noApplications, Status.REJECTED));
-        request.setAttribute("internships", internships);
+//        request.setAttribute("internships", internships);
         request.getRequestDispatcher("WEB-INF/pages/internships.jsp").forward(request, response);
     }
 

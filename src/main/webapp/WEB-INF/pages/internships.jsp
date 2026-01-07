@@ -35,7 +35,7 @@
                             <span class="pending-mini-tag">Pending</span>
                         </c:if>
                     </div>
-                    <div class="internship-company">${internship.description}</div>
+                    <div class="internship-company">${internship.company}</div>
                     <div class="internship-date">
                         <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd.MM.yyyy" />
                     </div>
