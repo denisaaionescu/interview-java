@@ -31,8 +31,15 @@
     font-size: 0.95rem;
 }
 
+.table-row:first-child {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
 .table-row:last-child {
     border-bottom: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
 }
 
 .table-row:hover {
@@ -73,7 +80,7 @@
     padding: 12px 20px 12px 45px;
     background: #1a1a1a;
     border: 1px solid #333;
-    border-radius: 10px;
+    border-radius: 20px;
     color: white;
     transition: all 0.3s;
 }
