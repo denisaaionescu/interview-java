@@ -7,9 +7,11 @@
     <script src="${pageContext.request.contextPath}/scripts/search-students.js"></script>
 
     <div class="table-wrapper">
-        <div class="search-container">
-            <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
-            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <div class="actions-container">
+            <div class="search-box">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
+            </div>
         </div>
 
         <div class="filter-options">
@@ -32,8 +34,8 @@
             <c:forEach var="student" items="${students}">
                 <div class="table-row" data-status="${student.hasInternship}">
                     <div class="student-name">
-                        <a href="${pageContext.request.contextPath}/Profile?id=${student.id}">
-                            ${student.firstname} ${student.lastname}
+                        <a href="${pageContext.request.contextPath}/Profile?id=${student.userId}">
+                            ${student.firstName} ${student.lastName}
                         </a>
                     </div>
                     <div class="student-email">${student.email}</div>
