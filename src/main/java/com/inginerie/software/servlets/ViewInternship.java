@@ -27,7 +27,7 @@ public class ViewInternship extends HttpServlet {
         // 2. Create PositionDto with:
         //    - Basic position fields (id, title, description, requirements, deadline, slots, status)
         //    - List<ApplicationDetailsDto> - query all applications for this position
-        //      Each ApplicationDetailsDto needs: applicationId, studentFullName, applicationDate, status
+        //      Each ApplicationDetailsDto(id, studentFullName, applicationDate, status)
         // 3. Fetch User (company representative) for this position via Position.companyProfile.user
         // 4. Create UserDto with CompanyProfileDto nested inside
         // 5. Return new ViewInternshipDto(positionDto, userDto)
@@ -35,13 +35,13 @@ public class ViewInternship extends HttpServlet {
         Calendar cal = Calendar.getInstance();
 
         cal.set(2025, Calendar.NOVEMBER, 10);
-        ApplicationDetailsDto app1 = new ApplicationDetailsDto(1L, "Maria Popescu", cal.getTime(), "PENDING");
+        ApplicationDetailsDto app1 = new ApplicationDetailsDto(1L, "Maria Popescu",null,null, cal.getTime(), "PENDING");
 
         cal.set(2025, Calendar.NOVEMBER, 12);
-        ApplicationDetailsDto app2 = new ApplicationDetailsDto(2L, "Ion Ionescu", cal.getTime(), "APPROVED");
+        ApplicationDetailsDto app2 = new ApplicationDetailsDto(2L, "Ion Ionescu",null,null, cal.getTime(), "APPROVED");
 
         cal.set(2025, Calendar.NOVEMBER, 15);
-        ApplicationDetailsDto app3 = new ApplicationDetailsDto(3L, "Ana Georgescu", cal.getTime(), "REJECTED");
+        ApplicationDetailsDto app3 = new ApplicationDetailsDto(3L, "Ana Georgescu",null,null, cal.getTime(), "REJECTED");
 
         List<ApplicationDetailsDto> applications = new ArrayList<>();
         applications.add(app1);
