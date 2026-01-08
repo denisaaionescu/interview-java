@@ -4,16 +4,25 @@ import java.util.Date;
 
 public class ApplicationDto {
     private Long id;
-    private String studentName;
+//    private String studentName;
+    private StudentDto student;
     private String positionTitle;
     private String status;
     private String interviewSummary;
     private String finalGrade;
     private Date applicationDate;
 
-    public ApplicationDto(Long id, String studentName, String positionTitle, String status, String interviewSummary, String finalGrade, Date applicationDate) {
+    public StudentDto getStudent() {
+        return student;
+    }
+
+    public void setStudent(StudentDto student) {
+        this.student = student;
+    }
+
+    public ApplicationDto(Long id, StudentDto student, String positionTitle, String status, String interviewSummary, String finalGrade, Date applicationDate) {
         this.id = id;
-        this.studentName = studentName;
+        this.student = student;
         this.positionTitle = positionTitle;
         this.status = status;
         this.interviewSummary = interviewSummary;
@@ -37,13 +46,13 @@ public class ApplicationDto {
         this.id = id;
     }
 
-    public String getStudentName() {
-        return studentName;
-    }
-
-    public void setStudentName(String studentName) {
-        this.studentName = studentName;
-    }
+//    public String getStudentName() {
+//        return studentName;
+//    }
+//
+//    public void setStudentName(String studentName) {
+//        this.studentName = studentName;
+//    }
 
     public String getPositionTitle() {
         return positionTitle;

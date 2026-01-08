@@ -71,7 +71,6 @@
 .section-content p {
     margin-bottom: 15px;
 }
-
 .sidebar {
     position: sticky;
     top: 30px;
@@ -131,7 +130,7 @@
     font-size: 1rem;
     font-weight: 600;
     padding: 16px 30px;
-    border-radius: 8px;
+    border-radius: 12px;
     cursor: pointer;
     transition: all 0.3s ease;
     margin-top: 30px;
@@ -145,4 +144,134 @@
 
 .apply-btn:active {
     transform: translateY(0);
+}
+
+.website-link,
+.email-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    word-break: break-word;
+}
+
+.website-link:hover,
+.email-link:hover {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+}
+
+.no-applications {
+    color: #888888;
+    font-size: 1rem;
+    padding: 20px 0;
+    font-style: italic;
+}
+
+.applications-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.application-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.application-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.app-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.student-name-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.student-name-link:hover {
+    color: #d0d0d0;
+    text-decoration: underline;
+}
+
+.application-meta {
+    font-size: 0.9rem;
+    color: #888888;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-PENDING { color: #fbbf24; }
+.status-APPROVED { color: #4ade80; }
+.status-REJECTED { color: #f87171; }
+
+.view-app-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    margin-left: 20px;
+}
+
+.view-app-btn:hover {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #000000;
+}
+
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .application-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .view-app-btn {
+        width: 100%;
+        text-align: center;
+        margin-left: 0;
+    }
+
+    .internship-title {
+        font-size: 2rem;
+    }
 }
