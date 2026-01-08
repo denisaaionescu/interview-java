@@ -16,6 +16,11 @@ public class Students extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request,  HttpServletResponse response)
         throws ServletException, IOException {
+//        TODO
+//        This function should return a list of all students with their details
+//        List<StudentDetailsDto> students = StudentBean.getAllStudentsDetails();
+
+//        MOCK DATA
         List<StudentDetailsDto> students = new ArrayList<>();
 
         students.add(new StudentDetailsDto(1L, "John", "Doe", "john.doe@student.ulbsibiu.ro", "Computer Science", true));
