@@ -19,6 +19,23 @@ public class ViewInternship extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        // TODO: Replace mock data with real Bean call
+        // Long internshipId = Long.parseLong(request.getParameter("id"));
+        // ViewInternshipDto internship = positionBean.getViewInternshipDetails(internshipId);
+        //
+        // Bean method signature needed:
+        // public ViewInternshipDto getViewInternshipDetails(Long positionId)
+        //
+        // This method should:
+        // 1. Fetch Position entity by ID
+        // 2. Create PositionDto with:
+        //    - Basic position fields (id, title, description, requirements, deadline, slots, status)
+        //    - List<ApplicationDetailsDto> - query all applications for this position
+        //      Each ApplicationDetailsDto needs: applicationId, studentFullName, applicationDate, status
+        // 3. Fetch User (company representative) for this position via Position.companyProfile.user
+        // 4. Create UserDto with CompanyProfileDto nested inside
+        // 5. Return new ViewInternshipDto(positionDto, userDto)
+
         Calendar cal = Calendar.getInstance();
 
         cal.set(2025, Calendar.NOVEMBER, 10);
