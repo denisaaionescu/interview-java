@@ -3,12 +3,12 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
-<t:pageTemplateWithMenu pageTitle="${internship.title}">
+<t:pageTemplateWithMenu pageTitle="${internship.internshipDetails.title}">
     <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/viewInternship.css"/>
 
     <div class="container">
         <div class="internship-header">
-            <h1 class="internship-title">${internship.title}</h1>
+            <h1 class="internship-title">${internship.internshipDetails.title}</h1>
             <div class="company-name">at ${internship.companyRepresentative.companyProfile.name}</div>
         </div>
 
@@ -17,14 +17,14 @@
                 <div class="content-section">
                     <h2 class="section-title">Description</h2>
                     <div class="section-content">
-                        <p>${internship.description}</p>
+                        <p>${internship.internshipDetails.description}</p>
                     </div>
                 </div>
 
                 <div class="content-section">
                     <h2 class="section-title">Requirements</h2>
                     <div class="section-content">
-                        <p style="white-space: pre-line;">${internship.requirements}</p>
+                        <p style="white-space: pre-line;">${internship.internshipDetails.requirements}</p>
                     </div>
                 </div>
 
@@ -32,18 +32,18 @@
                     <h2 class="section-title">Applications</h2>
                     <div class="section-content">
                         <c:choose>
-                            <c:when test="${empty internship.applications}">
+                            <c:when test="${empty internship.internshipDetails.applications}">
                                 <p class="no-applications">No applications yet.</p>
                             </c:when>
                             <c:otherwise>
                                 <div class="applications-list">
-                                    <c:forEach var="app" items="${internship.applications}">
+                                    <c:forEach var="app" items="${internship.internshipDetails.applications}">
 
                                         <div class="application-card">
                                             <div class="app-info-group">
-                                                <a href="StudentProfile?id=${app.student.id}" class="student-name-link">
-                                                        ${app.student.fullName}
-                                                </a>
+                                                <span class="student-name-link">
+                                                    ${app.fullName}
+                                                </span>
                                                 <div class="application-meta">
                                                     <span class="app-date">
                                                         Applied on <fmt:formatDate value="${app.applicationDate}" pattern="dd MMM yyyy"/>
@@ -74,13 +74,13 @@
 
                     <div class="detail-item">
                         <span class="detail-label">Available Slots</span>
-                        <span class="detail-value">${internship.numberOfSlots}</span>
+                        <span class="detail-value">${internship.internshipDetails.numberOfSlots}</span>
                     </div>
 
                     <div class="detail-item">
                         <span class="detail-label">Application Deadline</span>
                         <span class="detail-value">
-                            <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd MMM yyyy"/>
+                            <fmt:formatDate value="${internship.internshipDetails.applicationDeadline}" pattern="dd MMM yyyy"/>
                         </span>
                     </div>
 
