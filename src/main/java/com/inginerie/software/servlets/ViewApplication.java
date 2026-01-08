@@ -22,7 +22,7 @@ public class ViewApplication extends HttpServlet {
 //        TODO
 //        Long applicationId = Long.parseLong(request.getParameter("id"));
 //        This method should retrieve application details based on the application ID
-//        ApplicationDto application = PositionBean.getApplicationDetails(applicationId);
+//        ApplicationDto application = ApplicationBean.getApplicationDetails(applicationId);
 
 //        MOCK DATA
         Date date = new Date();
@@ -37,10 +37,12 @@ public class ViewApplication extends HttpServlet {
         ApplicationDto application = new ApplicationDto(1L, "Software Engineer Intern", Status.PENDING, "Interview went well.", 10, date, student, messages);
 
         request.setAttribute("application", application);
-        request.getRequestDispatcher("/ViewApplication.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {}
+            throws ServletException, IOException {
+//        TODO
+    }
 }
