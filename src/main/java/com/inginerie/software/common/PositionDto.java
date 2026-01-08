@@ -1,15 +1,26 @@
 package com.inginerie.software.common;
 
-public class PositionDto {
-    public Long id;
-    public String title;
-    public int availableSlots;
-    public String status;
+import java.util.Date;
+import java.util.List;
 
-    public PositionDto(Long id, String title, int availableSlots, String status) {
+public class PositionDto {
+    private Long id;
+    private String title;
+    private String description;
+    private String requirements;
+    private Date applicationDeadline;
+    private Integer numberOfSlots;
+    private List<ApplicationDto> applications;
+    private Status status;
+
+    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, Integer numberOfSlots, List<ApplicationDto> applications, Status status) {
         this.id = id;
         this.title = title;
-        this.availableSlots = availableSlots;
+        this.description = description;
+        this.requirements = requirements;
+        this.applicationDeadline = applicationDeadline;
+        this.numberOfSlots = numberOfSlots;
+        this.applications = applications;
         this.status = status;
     }
 
@@ -29,19 +40,51 @@ public class PositionDto {
         this.title = title;
     }
 
-    public int getAvailableSlots() {
-        return availableSlots;
+    public String getDescription() {
+        return description;
     }
 
-    public void setAvailableSlots(int availableSlots) {
-        this.availableSlots = availableSlots;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public String getStatus() {
+    public String getRequirements() {
+        return requirements;
+    }
+
+    public void setRequirements(String requirements) {
+        this.requirements = requirements;
+    }
+
+    public Date getApplicationDeadline() {
+        return applicationDeadline;
+    }
+
+    public void setApplicationDeadline(Date applicationDeadline) {
+        this.applicationDeadline = applicationDeadline;
+    }
+
+    public Integer getNumberOfSlots() {
+        return numberOfSlots;
+    }
+
+    public void setNumberOfSlots(Integer numberOfSlots) {
+        this.numberOfSlots = numberOfSlots;
+    }
+
+    public List<ApplicationDto> getApplications() {
+        return applications;
+    }
+
+    public void setApplications(List<ApplicationDto> applications) {
+        this.applications = applications;
+    }
+
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 }

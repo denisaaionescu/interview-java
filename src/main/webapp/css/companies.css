@@ -1,0 +1,115 @@
+.table-wrapper {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.table-header, .table-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 2fr;
+    padding: 0 25px;
+    align-items: center;
+    gap: 15px;
+}
+
+.table-header {
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.table-body {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.table-row {
+    min-height: 70px;
+    border-bottom: 1px solid #252525;
+    transition: background-color 0.2s;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-row:hover {
+    background-color: #222;
+}
+
+.company-name a {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.company-name a:hover {
+    color: #4facfe;
+    text-decoration: underline;
+}
+
+.domain-text {
+    color: #adadad;
+    font-size: 0.9rem;
+}
+
+.representative-name span {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.representative-email span {
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.table-row.row-pending {
+    border-left: 4px solid #f1c40f;
+    background-color: rgba(241, 196, 15, 0.03);
+    opacity: 0.9;
+}
+
+.pending-mini-tag {
+    font-size: 0.65rem;
+    background: rgba(241, 196, 15, 0.2);
+    color: #f1c40f;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+/* Bara de căutare */
+.search-container {
+    margin-bottom: 25px;
+}
+
+.search-box {
+    position: relative;
+    max-width: 400px;
+}
+
+#company-search {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+}
