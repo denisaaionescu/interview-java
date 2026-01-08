@@ -1,32 +1,45 @@
 package com.inginerie.software.common;
 
 import java.util.Date;
+import java.util.List;
 
 public class ApplicationDto {
     private Long id;
-    private StudentDto student;
     private String positionTitle;
-    private String status;
+    private Status applicationStatus;
     private String interviewSummary;
-    private String finalGrade;
+    private Integer finalGrade;
     private Date applicationDate;
+    private StudentDetailsDto student;
+    private List<MessageDto> messages;
 
-    public ApplicationDto(Long id, StudentDto student, String positionTitle, String status, String interviewSummary, String finalGrade, Date applicationDate) {
+    public ApplicationDto(Long id, String positionTitle, Status applicationStatus, String interviewSummary, Integer finalGrade, Date applicationDate, StudentDetailsDto student, List<MessageDto> messages) {
         this.id = id;
-        this.student = student;
         this.positionTitle = positionTitle;
-        this.status = status;
+        this.applicationStatus = applicationStatus;
         this.interviewSummary = interviewSummary;
         this.finalGrade = finalGrade;
         this.applicationDate = applicationDate;
+        this.student = student;
+        this.messages = messages;
     }
-    public StudentDto getStudent() {
+
+    public List<MessageDto> getMessages() {
+        return messages;
+    }
+
+    public void setMessages(List<MessageDto> messages) {
+        this.messages = messages;
+    }
+
+    public StudentDetailsDto getStudent() {
         return student;
     }
 
-    public void setStudent(StudentDto student) {
+    public void setStudent(StudentDetailsDto student) {
         this.student = student;
     }
+
     public Date getApplicationDate() {
         return applicationDate;
     }
@@ -35,27 +48,12 @@ public class ApplicationDto {
         this.applicationDate = applicationDate;
     }
 
-    public Long getId() {
-        return id;
+    public Integer getFinalGrade() {
+        return finalGrade;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-    public String getPositionTitle() {
-        return positionTitle;
-    }
-
-    public void setPositionTitle(String positionTitle) {
-        this.positionTitle = positionTitle;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
+    public void setFinalGrade(Integer finalGrade) {
+        this.finalGrade = finalGrade;
     }
 
     public String getInterviewSummary() {
@@ -66,11 +64,27 @@ public class ApplicationDto {
         this.interviewSummary = interviewSummary;
     }
 
-    public String getFinalGrade() {
-        return finalGrade;
+    public Status getApplicationStatus() {
+        return applicationStatus;
     }
 
-    public void setFinalGrade(String finalGrade) {
-        this.finalGrade = finalGrade;
+    public void setApplicationStatus(Status applicationStatus) {
+        this.applicationStatus = applicationStatus;
+    }
+
+    public String getPositionTitle() {
+        return positionTitle;
+    }
+
+    public void setPositionTitle(String positionTitle) {
+        this.positionTitle = positionTitle;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 }

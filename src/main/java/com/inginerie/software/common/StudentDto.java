@@ -5,12 +5,12 @@ import java.util.List;
 public class StudentDto {
     private Long id;
     private int year;
-    private int description;
+    private String description;
     private String specialization;
     private FileDto file;
     public List<ApplicationDetailsDto> applications;
 
-    public StudentDto(Long id, int year, int description, String specialization, FileDto file, List<ApplicationDetailsDto> applications) {
+    public StudentDto(Long id, int year, String description, String specialization, FileDto file, List<ApplicationDetailsDto> applications) {
         this.id = id;
         this.year = year;
         this.description = description;
@@ -35,11 +35,11 @@ public class StudentDto {
         this.year = year;
     }
 
-    public int getDescription() {
+    public String getDescription() {
         return description;
     }
 
-    public void setDescription(int description) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
