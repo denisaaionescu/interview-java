@@ -17,7 +17,46 @@ public class Profile extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
+//TODO   În mod normal, într-o aplicație reală, ar arăta așa:
+//
+//  @Override
+//  protected void doGet(HttpServletRequest request, HttpServletResponse response)
+//          throws ServletException, IOException {
+//
+//      HttpSession session = request.getSession();
+//      User currentUser = (User) session.getAttribute("user"); // sau "loggedInUser"
+//
+//      if (currentUser == null) {
+//          // Redirect la login dacă nu e nimeni logat
+//          response.sendRedirect("Login");
+//          return;
+//      }
+//
+//      ProfileDto profile;
+//
+//      // Verifică rolul utilizatorului din sesiune
+//      if (currentUser.getRole() == Role.COMPANY) {
+//          // Încarcă profilul companiei bazat pe currentUser.getId()
+//          profile = companyBean.getCompanyProfile(currentUser.getId());
+//      } else if (currentUser.getRole() == Role.STUDENT) {
+//          // Încarcă profilul studentului bazat pe currentUser.getId()
+//          profile = studentBean.getStudentProfile(currentUser.getId());
+//      } else {
+//          // Department sau alt rol
+//          response.sendError(HttpServletResponse.SC_FORBIDDEN);
+//          return;
+//      }
+//
+//      request.setAttribute("profile", profile);
+//      request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
+//  }
+//
+//  Pașii:
+//  1. Obții sesiunea: request.getSession()
+//  2. Extragi utilizatorul logat din sesiune: session.getAttribute("user")
+//  3. Verifici rolul: currentUser.getRole()
+//  4. Încarci profilul corespunzător din baza de date folosind Bean-uri
+//
         String profileType = request.getParameter("type");
 
         ProfileDto profile;

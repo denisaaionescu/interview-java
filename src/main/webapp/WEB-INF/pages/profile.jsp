@@ -88,15 +88,13 @@
                                     <c:otherwise>
                                         <div class="items-list">
                                             <c:forEach var="position" items="${profile.positions}">
-                                                <jsp:useBean id="now" class="java.util.Date"/>
-                                                <c:set var="isOpen" value="${position.applicationDeadline.time >= now.time}"/>
                                                 <div class="item-card">
                                                     <div class="item-header">
                                                         <a href="ViewInternship?id=${position.id}" class="item-title">
                                                                 ${position.title}
                                                         </a>
-                                                        <span class="status-badge status-${isOpen ? 'OPEN' : 'CLOSED'}">
-                                                            ${isOpen ? 'OPEN' : 'CLOSED'}
+                                                        <span class="status-badge status-${position.status}">
+                                                            ${position.status}
                                                         </span>
                                                     </div>
                                                     <div class="item-meta">
