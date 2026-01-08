@@ -4,29 +4,17 @@ import java.util.List;
 
 public class ProfileDto {
     private UserDto user;
-    private StudentDto student;
-    private List<ApplicationDetailsDto> applications;
-    private CompanyProfileDto companyProfile;
     private List<PositionDetailsDto> positions;
+    private StudentDto student;
 
-    public ProfileDto(UserDto user, CompanyProfileDto companyProfile, List<PositionDetailsDto> positions) {
+    public ProfileDto(UserDto user, List<PositionDetailsDto> positions) {
         this.user = user;
-        this.companyProfile = companyProfile;
         this.positions = positions;
     }
 
     public ProfileDto(UserDto user, StudentDto student, List<ApplicationDetailsDto> applications) {
         this.user = user;
         this.student = student;
-        this.applications = applications;
-    }
-
-    public List<ApplicationDetailsDto> getApplications() {
-        return applications;
-    }
-
-    public void setApplications(List<ApplicationDetailsDto> applications) {
-        this.applications = applications;
     }
 
     public UserDto getUser() {
@@ -43,14 +31,6 @@ public class ProfileDto {
 
     public void setStudent(StudentDto student) {
         this.student = student;
-    }
-
-    public CompanyProfileDto getCompanyProfile() {
-        return companyProfile;
-    }
-
-    public void setCompanyProfile(CompanyProfileDto companyProfile) {
-        this.companyProfile = companyProfile;
     }
 
     public List<PositionDetailsDto> getPositions() {

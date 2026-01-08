@@ -5,16 +5,14 @@ public class UserDto {
     private String firstname;
     private String lastname;
     private String email;
-    private String roleName;
     private Status status;
     private CompanyProfileDto companyProfile;
 
-    public UserDto(Long id, String firstname, String lastname, String email, String roleName, Status status, CompanyProfileDto companyProfile) {
+    public UserDto(Long id, String firstname, String lastname, String email, Status status, CompanyProfileDto companyProfile) {
         this.id = id;
         this.firstname = firstname;
         this.lastname = lastname;
         this.email = email;
-        this.roleName = roleName;
         this.status = status;
         this.companyProfile = companyProfile;
     }
@@ -49,14 +47,6 @@ public class UserDto {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getRoleName() {
-        return roleName;
-    }
-
-    public void setRoleName(String roleName) {
-        this.roleName = roleName;
     }
 
     public Status getStatus() {

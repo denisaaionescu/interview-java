@@ -1,6 +1,6 @@
 package com.inginerie.software.common;
 
-public class CompanyProfileDto {
+public class  CompanyProfileDto {
     public Long id;
     public String name;
     public String domain;
