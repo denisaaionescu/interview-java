@@ -112,7 +112,8 @@ public class Profile extends HttpServlet {
                 1L,
                 "TechCorp Solutions",
                 "www.techcorp.com",
-                "Software Development"
+                "Software Development",
+                "TechCorp Solutions is a leading software development company specializing in enterprise solutions and innovative technologies. With over 15 years of experience, we deliver cutting-edge software products and services to clients worldwide. We are passionate about fostering the next generation of tech talent and providing exceptional internship opportunities for aspiring developers to grow their skills in a dynamic, collaborative environment."
         );
 
         UserDto user = new UserDto(
@@ -172,7 +173,9 @@ public class Profile extends HttpServlet {
         ));
 
         return new ProfileDto(user, positions);
+
     }
+
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)

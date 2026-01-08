@@ -69,24 +69,14 @@
                         </div>
                     </c:when>
                     <c:otherwise>
-                        <div class="content-section">
-                            <h2 class="section-title">About</h2>
-                            <div class="section-content">
-                                <p><strong>Company:</strong> ${profile.user.companyProfile.name}</p>
-                                <p><strong>Domain:</strong> ${profile.user.companyProfile.domain}</p>
-                                <p><strong>Website:</strong>
-                                    <a href="http://${profile.user.companyProfile.website}" target="_blank" class="website-link">
-                                            ${profile.user.companyProfile.website}
-                                    </a>
-                                </p>
-                                <p><strong>Contact:</strong> ${profile.user.firstname} ${profile.user.lastname}</p>
-                                <p><strong>Email:</strong>
-                                    <a href="mailto:${profile.user.email}" class="email-link">
-                                            ${profile.user.email}
-                                    </a>
-                                </p>
+                        <c:if test="${not empty profile.user.companyProfile.description}">
+                            <div class="content-section">
+                                <h2 class="section-title">About</h2>
+                                <div class="section-content">
+                                    <p>${profile.user.companyProfile.description}</p>
+                                </div>
                             </div>
-                        </div>
+                        </c:if>
 
                         <div class="content-section">
                             <h2 class="section-title">Posted Positions</h2>
@@ -98,12 +88,16 @@
                                     <c:otherwise>
                                         <div class="items-list">
                                             <c:forEach var="position" items="${profile.positions}">
+                                                <jsp:useBean id="now" class="java.util.Date"/>
+                                                <c:set var="isOpen" value="${position.applicationDeadline.time >= now.time}"/>
                                                 <div class="item-card">
                                                     <div class="item-header">
                                                         <a href="ViewInternship?id=${position.id}" class="item-title">
                                                                 ${position.title}
                                                         </a>
-                                                        <span class="status-badge status-${position.status}">${position.status}</span>
+                                                        <span class="status-badge status-${isOpen ? 'OPEN' : 'CLOSED'}">
+                                                            ${isOpen ? 'OPEN' : 'CLOSED'}
+                                                        </span>
                                                     </div>
                                                     <div class="item-meta">
                                                         <span class="item-deadline">

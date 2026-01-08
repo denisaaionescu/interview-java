@@ -60,7 +60,7 @@ public class ViewInternship extends HttpServlet {
                 Status.APPROVED
         );
 
-        CompanyProfileDto companyProfile = new CompanyProfileDto(1L, "TechCorp Solutions", "www.techcorp.com", "Software Development");
+        CompanyProfileDto companyProfile = new CompanyProfileDto(1L, "TechCorp Solutions", "www.techcorp.com", "Software Development","deniiiii");
         UserDto companyRep = new UserDto(1L, "Ana", "Ionescu", "ana.ionescu@techcorp.com", Status.APPROVED, companyProfile);
 
         ViewInternshipDto internship = new ViewInternshipDto(position, companyRep);
