@@ -5,12 +5,16 @@ import java.util.Date;
 public class ApplicationDetailsDto {
     private Long id;
     private String fullName;
+    private String positionTitle;
+    private String companyName;
     private Date applicationDate;
     private String status;
 
-    public ApplicationDetailsDto(Long id, String fullName, Date applicationDate, String status) {
+    public ApplicationDetailsDto(Long id, String fullName, String positionTitle, String companyName, Date applicationDate, String status) {
         this.id = id;
         this.fullName = fullName;
+        this.positionTitle = positionTitle;
+        this.companyName = companyName;
         this.applicationDate = applicationDate;
         this.status = status;
     }
@@ -45,6 +49,22 @@ public class ApplicationDetailsDto {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getPositionTitle() {
+        return positionTitle;
+    }
+
+    public void setPositionTitle(String positionTitle) {
+        this.positionTitle = positionTitle;
+    }
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
     }
 }
 

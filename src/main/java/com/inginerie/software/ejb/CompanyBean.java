@@ -29,12 +29,7 @@ public class CompanyBean {
     }
 
     public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
-        return new CompanyProfileDto(
-                cp.getId(),
-                cp.getName(),
-                cp.getDomain(),
-                cp.getWebsite()
-        );
+        return null;
     }
 
     public List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
