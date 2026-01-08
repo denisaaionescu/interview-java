@@ -1,6 +1,5 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.CompanyDetailsDto;
 import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
