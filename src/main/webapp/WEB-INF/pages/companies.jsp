@@ -2,8 +2,7 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<t:pageTemplateWithMenu pageTitle="Companies">
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/companies.css"/>
+<t:pageTemplateWithMenu cssFilename="companies">
     <script src="${pageContext.request.contextPath}/scripts/search-companies.js"></script>
 
     <div class="table-wrapper">

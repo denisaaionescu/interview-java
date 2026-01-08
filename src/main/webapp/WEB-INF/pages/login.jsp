@@ -2,14 +2,12 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<t:pageTemplate pageTitle="Login">
-
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/login-style.css">
+<t:pageTemplate cssFilename="login">
 
     <div class="split-screen-container">
 
         <div class="left-panel">
-            <span class="subtext">Let's explore some internships </span>
+            <span class="subtext">Let's </span>
             <h1>LOGIN TO YOUR ACCOUNT </h1>
             <form class="form-signin" method="POST" action="j_security_check">
                 <div style="display: flex; flex-direction: column;gap:5px ">

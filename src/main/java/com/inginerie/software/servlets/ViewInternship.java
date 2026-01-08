@@ -22,10 +22,6 @@ public class ViewInternship extends HttpServlet {
         // TODO: Replace mock data with real Bean call
         // Long internshipId = Long.parseLong(request.getParameter("id"));
         // ViewInternshipDto internship = positionBean.getViewInternshipDetails(internshipId);
-        //
-        // Bean method signature needed:
-        // public ViewInternshipDto getViewInternshipDetails(Long positionId)
-        //
         // This method should:
         // 1. Fetch Position entity by ID
         // 2. Create PositionDto with:
@@ -65,7 +61,7 @@ public class ViewInternship extends HttpServlet {
         );
 
         CompanyProfileDto companyProfile = new CompanyProfileDto(1L, "TechCorp Solutions", "www.techcorp.com", "Software Development");
-        UserDto companyRep = new UserDto(1L, "Ana", "Ionescu", "ana.ionescu@techcorp.com", "COMPANYREPRESENTATIVE", Status.APPROVED, companyProfile);
+        UserDto companyRep = new UserDto(1L, "Ana", "Ionescu", "ana.ionescu@techcorp.com", Status.APPROVED, companyProfile);
 
         ViewInternshipDto internship = new ViewInternshipDto(position, companyRep);
 

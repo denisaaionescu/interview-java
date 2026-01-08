@@ -37,15 +37,7 @@ public class UserBean {
         try {
             User u = entityManager.find(User.class, id);
             if (u == null) return null;
-            return new UserDto(
-                    u.getId(),
-                    u.getFirstname(),
-                    u.getLastname(),
-                    u.getEmail(),
-                    u.getRole() != null ? u.getRole().getRoleName() : null,
-                    null,
-                    null
-            );
+            return null;
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -55,17 +47,7 @@ public class UserBean {
         List<UserDto> userDtos = new ArrayList<>();
 
         for (User user : users) {
-            UserDto userDto = new UserDto(
-                    user.getId(),
-                    user.getFirstname(),
-                    user.getLastname(),
-                    user.getEmail(),
-                    user.getRole().getRoleName(),
-                    //user.getPassword(),
-                    null,
-                    null
-            );
-            userDtos.add(userDto);
+            UserDto userDto = null;
         }
 
         return userDtos;

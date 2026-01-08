@@ -47,13 +47,7 @@ public class ApplicationBean {
                     ? app.getStudent().getUser().getFirstname() + " " + app.getStudent().getUser().getLastname()
                     : null;
 
-            studentDto = new StudentDto(
-                    app.getStudent().getId(),
-                    fullName,
-                    app.getStudent().getYear(),
-                    app.getStudent().getSpecialization(),
-                    app.getStudent().getCv() != null ? app.getStudent().getCv().getFilename() : null
-            );
+            studentDto = null;
         }
 
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;

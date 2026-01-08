@@ -52,15 +52,7 @@ public class StudentBean {
     }
 
     private StudentDto copyStudentToDto(Student student) {
-        return new StudentDto(
-                student.getId(),
-                student.getUser() != null
-                        ? student.getUser().getFirstname() + " " + student.getUser().getLastname()
-                        : null,
-                student.getYear(),
-                student.getSpecialization(),
-                student.getCv() != null ? student.getCv().getFilename() : null
-        );
+        return null;
     }
 
     public void createStudent(Student student) {

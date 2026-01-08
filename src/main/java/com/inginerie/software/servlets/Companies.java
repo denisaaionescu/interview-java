@@ -1,6 +1,5 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.CompanyDetailsDto;
 import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
@@ -27,13 +26,13 @@ public class Companies extends HttpServlet {
         List<UserDto> companiesRepresentatives = new ArrayList<>();
 //        Dummy data
         CompanyProfileDto google = new CompanyProfileDto(101L, "Google", "https://google.com", "Technology");
-        companiesRepresentatives.add(new UserDto(1L, "Andrei", "Ionescu", "andrei.i@google.com", "company_representative", Status.APPROVED, google));
+        companiesRepresentatives.add(new UserDto(1L, "Andrei", "Ionescu", "andrei.i@google.com", Status.APPROVED, google));
         CompanyProfileDto continental = new CompanyProfileDto(102L, "Continental", "https://continental.com", "Automotive");
-        companiesRepresentatives.add(new UserDto(2L, "Elena", "Popescu", "elena.p@continental.ro", "company_representative", Status.APPROVED, continental));
+        companiesRepresentatives.add(new UserDto(2L, "Elena", "Popescu", "elena.p@continental.ro", Status.APPROVED, continental));
         CompanyProfileDto bitdefender = new CompanyProfileDto(103L, "Bitdefender", "https://bitdefender.ro", "Cybersecurity");
-        companiesRepresentatives.add(new UserDto(3L, "Mihai", "Dumitru", "mihai.d@bitdefender.com", "company_representative", Status.PENDING, bitdefender));
+        companiesRepresentatives.add(new UserDto(3L, "Mihai", "Dumitru", "mihai.d@bitdefender.com", Status.PENDING, bitdefender));
         CompanyProfileDto adobe = new CompanyProfileDto(104L, "Adobe", "https://adobe.com", "Design Software");
-        companiesRepresentatives.add(new UserDto(4L, "Laura", "Georgescu", "laura.g@adobe.com", "company_representative", Status.APPROVED, adobe));
+        companiesRepresentatives.add(new UserDto(4L, "Laura", "Georgescu", "laura.g@adobe.com", Status.APPROVED, adobe));
 
 
         request.setAttribute("companiesRepresentatives", companiesRepresentatives);
