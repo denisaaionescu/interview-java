@@ -2,7 +2,7 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<t:pageTemplateWithMenu pageTitle="Profile">
+<t:pageTemplateWithMenu cssFilename="profile">
     <div class="profile-container">
         <div class="profile-header">
             <div class="avatar">ID</div>

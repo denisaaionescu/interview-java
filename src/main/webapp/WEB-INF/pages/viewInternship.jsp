@@ -3,8 +3,7 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
-<t:pageTemplateWithMenu pageTitle="${internship.internshipDetails.title}">
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/viewInternship.css"/>
+<t:pageTemplateWithMenu cssFilename="viewInternship">
 
     <div class="container">
         <div class="internship-header">

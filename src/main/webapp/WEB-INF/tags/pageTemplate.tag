@@ -1,10 +1,10 @@
 <%@ tag description="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@attribute name="pageTitle"%>
+<%@attribute name="cssFilename"%>
 <!DOCTYPE html>
 <html>
     <head>
-        <title>${pageTitle}</title>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/${pageTitle}.css">
+        <title>${cssFilename}</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/${cssFilename}.css">
     </head>
     <body>
         <main class="container-fluid mt-5">

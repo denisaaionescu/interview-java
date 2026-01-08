@@ -2,9 +2,7 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<t:pageTemplate pageTitle="SignUp">
-
-  <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/signup-style.css">
+<t:pageTemplate cssFilename="signup">
 
   <div class="split-screen-container">
 

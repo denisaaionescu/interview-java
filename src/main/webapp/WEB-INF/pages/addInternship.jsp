@@ -2,8 +2,7 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<t:pageTemplateWithMenu pageTitle="Add New Internship">
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/add-internship.css"/>
+<t:pageTemplateWithMenu cssFilename="addInternship">
 
     <div class="form-wrapper">
         <div class="form-header">
