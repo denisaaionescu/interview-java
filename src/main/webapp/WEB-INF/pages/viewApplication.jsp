@@ -37,9 +37,9 @@
             </main>
 
             <c:choose>
-                <%--Application Sidebar--%>
+                <%--Application Sidebar (for companies)--%>
                 <%--TODO--%>
-                <c:when test="true">
+                <c:when test="false">
 
                     <aside class="sidebar">
                         <div class="sidebar-card">
@@ -126,7 +126,7 @@
 
                 </c:when>
 
-                <%--Company Details Sidebar--%>
+                <%--Company Details Sidebar (for students)--%>
                 <c:otherwise>
                     <aside class="sidebar">
                         <div class="sidebar-card">

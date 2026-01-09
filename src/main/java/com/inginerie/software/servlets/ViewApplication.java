@@ -24,7 +24,9 @@ public class ViewApplication extends HttpServlet {
 //        Long applicationId = Long.parseLong(request.getParameter("id"));
 //        This method should retrieve application details based on the application ID
 //        ApplicationDto application = ApplicationBean.getApplicationDetails(applicationId);
-//        This method should retrieve user information with company profile associated with the application
+//        This method should retrieve user information associated with the application
+//        If the user is a company representative viewing the application comany profile should be retrieved
+//        If the user is a student viewing their own application student profile should be retrieved
 //        UserDto userProfile = UserBean.getUserProfile();
 
 //        MOCK DATA

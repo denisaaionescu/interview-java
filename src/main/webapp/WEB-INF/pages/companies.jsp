@@ -37,7 +37,7 @@
                     </div>
 
                     <div class="representative-name">
-                        <span>${companyRepresentative.firstname} ${companyRepresentative.lastname}</span>
+                        <span>${companyRepresentative.firstName} ${companyRepresentative.lastName}</span>
                     </div>
 
                     <div class="representative-email">
