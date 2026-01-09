@@ -1,28 +1,22 @@
 package com.inginerie.software.common;
 
+import java.util.List;
+
 public class StudentDto {
     private Long id;
-    private String fullName;
     private int year;
-    private String specialization;
-    private String cvFileName;
     private String description;
+    private String specialization;
+    private FileDto file;
+    private List<ApplicationDetailsDto> applications;
 
-    public StudentDto(Long id, String fullName, int year, String specialization, String cvFileName, String description) {
+    public StudentDto(Long id, int year, String description, String specialization, FileDto file, List<ApplicationDetailsDto> applications) {
         this.id = id;
-        this.fullName = fullName;
         this.year = year;
+        this.description = description;
         this.specialization = specialization;
-        this.cvFileName = cvFileName;
-        this.description = description;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
+        this.file = file;
+        this.applications = applications;
     }
 
     public Long getId() {
@@ -33,14 +27,6 @@ public class StudentDto {
         this.id = id;
     }
 
-    public String getFullName() {
-        return fullName;
-    }
-
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
     public int getYear() {
         return year;
     }
@@ -49,12 +35,12 @@ public class StudentDto {
         this.year = year;
     }
 
-    public String getCvFileName() {
-        return cvFileName;
+    public String getDescription() {
+        return description;
     }
 
-    public void setCvFileName(String cvFileName) {
-        this.cvFileName = cvFileName;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getSpecialization() {
@@ -63,5 +49,21 @@ public class StudentDto {
 
     public void setSpecialization(String specialization) {
         this.specialization = specialization;
+    }
+
+    public FileDto getFile() {
+        return file;
+    }
+
+    public void setFile(FileDto file) {
+        this.file = file;
+    }
+
+    public List<ApplicationDetailsDto> getApplications() {
+        return applications;
+    }
+
+    public void setApplications(List<ApplicationDetailsDto> applications) {
+        this.applications = applications;
     }
 }

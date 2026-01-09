@@ -10,10 +10,10 @@ public class PositionDto {
     private String requirements;
     private Date applicationDeadline;
     private Integer numberOfSlots;
-    private List<ApplicationDto> applications;
+    private List<ApplicationDetailsDto> applications;
     private Status status;
 
-    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, Integer numberOfSlots, List<ApplicationDto> applications, Status status) {
+    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, Integer numberOfSlots, List<ApplicationDetailsDto> applications, Status status) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -72,11 +72,11 @@ public class PositionDto {
         this.numberOfSlots = numberOfSlots;
     }
 
-    public List<ApplicationDto> getApplications() {
+    public List<ApplicationDetailsDto> getApplications() {
         return applications;
     }
 
-    public void setApplications(List<ApplicationDto> applications) {
+    public void setApplications(List<ApplicationDetailsDto> applications) {
         this.applications = applications;
     }
 
