@@ -54,18 +54,18 @@
 }
 
 .domain-text {
-    color: #adadad;
-    font-size: 0.9rem;
+    color: #d0d0d0;
+    font-size: 0.95rem;
 }
 
 .representative-name span {
-    color: #ffffff;
-    font-weight: 500;
+    color: #d0d0d0;
+    font-size: 0.95rem;
 }
 
 .representative-email span {
-    color: #ffffff;
-    font-size: 0.9rem;
+    color: #d0d0d0;
+    font-size: 0.95rem;
 }
 
 .table-row.row-pending {
@@ -75,15 +75,19 @@
 }
 
 .pending-mini-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 16px;
     font-size: 0.65rem;
-    background: rgba(241, 196, 15, 0.2);
-    color: #f1c40f;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 10px;
+    font-weight: 700;
     text-transform: uppercase;
-    font-weight: bold;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    margin-left: 10px;
     vertical-align: middle;
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
 }
 
 /* Bara de căutare */
