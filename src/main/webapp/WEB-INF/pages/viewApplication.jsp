@@ -6,7 +6,7 @@
 <t:pageTemplateWithMenu cssFilename="viewApplication">
     <div class="view-wrapper">
         <header class="application-header">
-            <h1>${application.student.firstName} ${application.student.lastName}</h1>
+            <h1 class="student-name">${application.student.firstName} ${application.student.lastName}</h1>
             <p class="at-company">applying for <strong>${application.positionTitle}</strong></p>
         </header>
 
@@ -31,7 +31,7 @@
                     <form class="chat-input-area" method="POST" action="${pageContext.request.contextPath}/SendMessage">
                         <input type="hidden" name="applicationId" value="${application.id}">
                         <textarea name="messageContent" placeholder="Write a message..." required></textarea>
-                        <button type="submit" class="send-btn">Trimite</button>
+                        <button type="submit" class="send-btn">Send</button>
                     </form>
                 </section>
             </main>
@@ -41,24 +41,9 @@
                     <h3>Application Details</h3>
                     <div class="detail-item">
                         <label>STATUS</label>
-                        <span class="detail-value ${application.applicationStatus.toString().toLowerCase()}">
+                        <span class="detail-value status-text ${application.applicationStatus.toString().toUpperCase()}">
                                 ${application.applicationStatus}
                         </span>
-                    </div>
-
-                    <div class="detail-item">
-                        <label>APPLICATION DATE</label>
-                        <p class="detail-value"><fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/></p>
-                    </div>
-
-                    <div class="detail-item">
-                        <label>FINAL GRADE</label>
-                        <p class="detail-value">${application.finalGrade} / 10</p>
-                    </div>
-
-                    <div class="detail-item">
-                        <label>INTERVIEW SUMMARY</label>
-                        <p class="detail-value">${application.interviewSummary}</p>
                     </div>
 
                     <div class="detail-item">
@@ -66,10 +51,46 @@
                         <p class="detail-value">${application.student.email}</p>
                     </div>
 
+                    <div class="detail-item">
+                        <label>APPLICATION DATE</label>
+                        <p class="detail-value"><fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/></p>
+                    </div>
+
                     <form class="decision-actions" method="POST" action="${pageContext.request.contextPath}/ViewApplication">
                         <input type="hidden" name="applicationId" value="${application.id}">
-                        <button type="submit" name="action" value="APPROVE" class="btn-approve">Approve</button>
-                        <button type="submit" name="action" value="REJECT" class="btn-reject">Reject</button>
+
+                        <div class="detail-item">
+                            <label>INTERVIEW SUMMARY</label>
+                            <c:choose>
+                                <c:when test="${application.interviewSummary != null}">
+                                    <p class="summary-text">${application.interviewSummary}</p>
+                                    <input type="hidden" name="interviewSummary" value="${application.interviewSummary}">
+                                </c:when>
+                                <c:otherwise>
+                                    <textarea name="interviewSummary" class="dark-textarea"
+                                        placeholder="Type interview notes..." required></textarea>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>FINAL GRADE</label>
+                            <c:choose>
+                                <c:when test="${application.finalGrade != null}">
+                                    <p class="grade-text">${application.finalGrade} / 10</p>
+                                    <input type="hidden" name="finalGrade" value="${application.finalGrade}">
+                                </c:when>
+                                <c:otherwise>
+                                    <input type="number" name="finalGrade" class="dark-input"
+                                           placeholder="Enter grade (1-10)" min="1" max="10" required>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+
+                        <div class="action-buttons-container">
+                            <button type="submit" name="action" value="APPROVE" class="btn">Approve</button>
+                            <button type="submit" name="action" value="REJECT" class="btn">Reject</button>
+                        </div>
                     </form>
                 </div>
             </aside>

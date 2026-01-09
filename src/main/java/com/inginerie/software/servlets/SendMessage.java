@@ -18,7 +18,7 @@ public class SendMessage extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        TODO: implement message sending logic
-        Long applicationId = Long.parseLong(request.getParameter("id"));
+        Long applicationId = Long.parseLong(request.getParameter("applicationId"));
         response.sendRedirect(request.getContextPath() + "/ViewApplication?id=" + applicationId);
     }
 

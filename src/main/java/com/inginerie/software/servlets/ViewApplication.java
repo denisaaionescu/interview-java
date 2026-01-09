@@ -34,7 +34,7 @@ public class ViewApplication extends HttpServlet {
         messages.add(new MessageDto(1L, 2L, "Thank you for the information!", date));
 
         StudentDetailsDto student = new StudentDetailsDto(1L, "Patrickak", "SAnnebunescu", "patrickaksannebunescu@gmail.com", "Computer Science", false);
-        ApplicationDto application = new ApplicationDto(1L, "Software Engineer Intern", Status.PENDING, "Interview went well.", 10, date, student, messages);
+        ApplicationDto application = new ApplicationDto(1L, "Software Engineer Intern", Status.PENDING, null, null, date, student, messages);
 
         request.setAttribute("application", application);
         request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);

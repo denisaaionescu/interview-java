@@ -1,27 +1,28 @@
 .view-wrapper {
     max-width: 1200px;
-    margin: 50px auto;
-    padding: 0 20px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0 auto;
+    padding: 50px 20px;
+    font-family: 'Ibrand', sans-serif;
     color: #ffffff;
 }
 
 .application-header {
-    margin-bottom: 40px;
-    border-bottom: 1px solid #222;
-    padding-bottom: 20px;
+    margin-bottom: 50px;
 }
 
-.application-header h1 {
+.student-name {
     font-size: 2.8rem;
+    font-weight: 700;
     margin: 0;
     color: #ffffff;
+    line-height: 1.2;
 }
 
 .at-company {
     font-size: 1.3rem;
     color: rgba(255, 255, 255, 0.7);
     font-weight: 500;
+    margin-bottom: 25px;
 }
 
 strong {
@@ -29,16 +30,13 @@ strong {
     font-size: 1.8rem;
 }
 
-/* Layout-ul pe două coloane */
 .application-layout {
     display: grid;
-    /* Chat-ul ocupă restul spațiului, Sidebar-ul are fix 350px */
     grid-template-columns: 1fr 350px;
     gap: 40px;
     align-items: start;
 }
 
-/* --- Secțiunea de Chat (Stânga) --- */
 .messages-container {
     background: #0d0d0d;
     border: 1px solid #222;
@@ -66,7 +64,6 @@ strong {
     background: #0a0a0a;
 }
 
-/* Bulele de conversație */
 .message-wrapper {
     display: flex;
     width: 100%;
@@ -83,14 +80,12 @@ strong {
     line-height: 1.5;
 }
 
-/* Mesaj primit (Student) */
 .received .message-bubble {
     background: #222;
     color: #fff;
     border-bottom-left-radius: 4px;
 }
 
-/* Mesaj trimis (Tu/Firma) */
 .sent .message-bubble {
     background: #4facfe;
     color: #000;
@@ -181,6 +176,17 @@ strong {
     border-bottom: none;
 }
 
+.status-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.PENDING { color: #fbbf24; }
+.APPROVED { color: #4ade80; }
+.REJECTED { color: #f87171; }
+
 label {
     display: block;
     font-size: 0.8rem;
@@ -197,7 +203,7 @@ label {
     margin-top: 30px;
 }
 
-.btn-approve {
+.btn {
     background-color: #ffffff;
     color: #000000;
     border: none;
@@ -208,25 +214,38 @@ label {
     transition: opacity 0.2s;
 }
 
-.btn-approve:hover {
+.btn:hover {
     opacity: 0.9;
 }
 
-.btn-reject {
-    background-color: transparent;
-    color: #ff4d4d;
-    border: 1px solid #333;
-    padding: 12px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.btn-reject:hover {
-    background: rgba(255, 77, 77, 0.05);
-}
-
-/* Scrollbar stilizat pentru chat */
 .messages-list::-webkit-scrollbar { width: 6px; }
 .messages-list::-webkit-scrollbar-track { background: #0a0a0a; }
 .messages-list::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+
+.dark-input, .dark-textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid #222;
+    border-radius: 6px;
+    color: #fff;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 0.9rem;
+    outline: none;
+    font-family: inherit;
+}
+
+.dark-textarea {
+    min-height: 80px;
+    resize: none;
+}
+
+.dark-input:focus, .dark-textarea:focus {
+    border-color: #4facfe;
+}
+
+.action-buttons-container {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
