@@ -90,11 +90,6 @@ label {
     font-size: 0.95rem;
 }
 
-.file-status {
-    color: #888;
-    font-size: 0.85rem;
-}
-
 .file-input {
     background-color: #111;
     border: 1px dashed #333;
