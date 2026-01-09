@@ -25,13 +25,13 @@ public class Companies extends HttpServlet {
 
         List<UserDto> companiesRepresentatives = new ArrayList<>();
 //        Dummy data
-        CompanyProfileDto google = new CompanyProfileDto(101L, "Google", "https://google.com", "Technology");
+        CompanyProfileDto google = new CompanyProfileDto(101L, "Google", "https://google.com", "Technology",null);
         companiesRepresentatives.add(new UserDto(1L, "Andrei", "Ionescu", "andrei.i@google.com", Status.APPROVED, google));
-        CompanyProfileDto continental = new CompanyProfileDto(102L, "Continental", "https://continental.com", "Automotive");
+        CompanyProfileDto continental = new CompanyProfileDto(102L, "Continental", "https://continental.com", "Automotive",null);
         companiesRepresentatives.add(new UserDto(2L, "Elena", "Popescu", "elena.p@continental.ro", Status.APPROVED, continental));
-        CompanyProfileDto bitdefender = new CompanyProfileDto(103L, "Bitdefender", "https://bitdefender.ro", "Cybersecurity");
+        CompanyProfileDto bitdefender = new CompanyProfileDto(103L, "Bitdefender", "https://bitdefender.ro", "Cybersecurity",null);
         companiesRepresentatives.add(new UserDto(3L, "Mihai", "Dumitru", "mihai.d@bitdefender.com", Status.PENDING, bitdefender));
-        CompanyProfileDto adobe = new CompanyProfileDto(104L, "Adobe", "https://adobe.com", "Design Software");
+        CompanyProfileDto adobe = new CompanyProfileDto(104L, "Adobe", "https://adobe.com", "Design Software",null);
         companiesRepresentatives.add(new UserDto(4L, "Laura", "Georgescu", "laura.g@adobe.com", Status.APPROVED, adobe));
 
 
