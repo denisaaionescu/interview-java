@@ -36,6 +36,9 @@ public class ViewApplication extends HttpServlet {
         StudentDetailsDto student = new StudentDetailsDto(1L, "Patrickak", "SAnnebunescu", "patrickaksannebunescu@gmail.com", "Computer Science", false);
         ApplicationDto application = new ApplicationDto(1L, "Software Engineer Intern", Status.PENDING, null, null, date, student, messages);
 
+        UserDto companyProfile = new UserDto(1L, "Mircea", "Popescu", "mirceaPopescu@gmail.com", null, new CompanyProfileDto(1L, "Google", "www.google.com", "Domeniu", null));
+
+        request.setAttribute("user", companyProfile);
         request.setAttribute("application", application);
         request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);
     }
@@ -43,6 +46,8 @@ public class ViewApplication extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        TODO
+//        TODO: logic to handle accept or reject application
+        Long applicationId = Long.parseLong(request.getParameter("applicationId"));
+        response.sendRedirect("ViewApplication?id=" + applicationId);
     }
 }
