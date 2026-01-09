@@ -6,7 +6,7 @@
 <t:pageTemplateWithMenu cssFilename="viewApplication">
     <div class="view-wrapper">
         <header class="application-header">
-            <h1 class="student-name">${application.student.firstName} ${application.student.lastName}</h1>
+            <h1 class="student-name">${user.firstName} ${user.lastName}</h1>
             <p class="at-company">applying for <strong>${application.positionTitle}</strong></p>
         </header>
 
@@ -17,7 +17,7 @@
                     <h2 class="section-title">Conversation</h2>
                     <div class="messages-list">
                         <c:forEach var="msg" items="${application.messages}">
-                            <div class="message-wrapper ${msg.senderId == application.student.userId ? 'received' : 'sent'}">
+                            <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
                                 <div class="message-bubble">
                                     <p>${msg.content}</p>
                                     <span class="message-time">
@@ -53,7 +53,28 @@
 
                             <div class="detail-item">
                                 <label>STUDENT EMAIL</label>
-                                <p class="detail-value">${application.student.email}</p>
+                                <p class="detail-value">${user.email}</p>
+                            </div>
+
+                            <div class="detail-item">
+                                <label>STUDENT MAJOR</label>
+                                <p class="detail-value">${application.student.major}</p>
+                            </div>
+
+                            <div class="detail-item">
+                                <label>STUDENT YEAR</label>
+                                <p class="detail-value">${application.student.year}</p>
+                            </div>
+
+                            <div class="detail-item">
+                                <label>STUDENT DESCRIPTION</label>
+                                <p class="detail-value">${application.student.description}</p>
+                            </div>
+
+                            <%--TODO: link for cv--%>
+                            <div class="detail-item">
+                                <label>CV</label>
+                                <p class="detail-value file-link"><a href="${pageContext.request.contextPath}/DownloadCV?studentId=${user.id}">Download CV</a></p>
                             </div>
 
                             <div class="detail-item">

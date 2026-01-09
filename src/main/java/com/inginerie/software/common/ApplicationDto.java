@@ -10,10 +10,10 @@ public class ApplicationDto {
     private String interviewSummary;
     private Integer finalGrade;
     private Date applicationDate;
-    private StudentDetailsDto student;
+    private StudentDto student;
     private List<MessageDto> messages;
 
-    public ApplicationDto(Long id, String positionTitle, Status applicationStatus, String interviewSummary, Integer finalGrade, Date applicationDate, StudentDetailsDto student, List<MessageDto> messages) {
+    public ApplicationDto(Long id, String positionTitle, Status applicationStatus, String interviewSummary, Integer finalGrade, Date applicationDate, StudentDto student, List<MessageDto> messages) {
         this.id = id;
         this.positionTitle = positionTitle;
         this.applicationStatus = applicationStatus;
@@ -32,11 +32,11 @@ public class ApplicationDto {
         this.messages = messages;
     }
 
-    public StudentDetailsDto getStudent() {
+    public StudentDto getStudent() {
         return student;
     }
 
-    public void setStudent(StudentDetailsDto student) {
+    public void setStudent(StudentDto student) {
         this.student = student;
     }
 

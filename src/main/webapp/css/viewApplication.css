@@ -220,6 +220,11 @@ label {
     opacity: 0.9;
 }
 
+.file-link:hover {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+}
+
 .messages-list::-webkit-scrollbar { width: 6px; }
 .messages-list::-webkit-scrollbar-track { background: #0a0a0a; }
 .messages-list::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }

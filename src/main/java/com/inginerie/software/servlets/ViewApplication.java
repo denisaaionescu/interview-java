@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -23,6 +24,8 @@ public class ViewApplication extends HttpServlet {
 //        Long applicationId = Long.parseLong(request.getParameter("id"));
 //        This method should retrieve application details based on the application ID
 //        ApplicationDto application = ApplicationBean.getApplicationDetails(applicationId);
+//        This method should retrieve user information with company profile associated with the application
+//        UserDto userProfile = UserBean.getUserProfile();
 
 //        MOCK DATA
         Date date = new Date();
@@ -33,12 +36,14 @@ public class ViewApplication extends HttpServlet {
         messages.add(new MessageDto(2L, 1L, "The working hours are flexible, typically 9 AM to 5 PM.", date));
         messages.add(new MessageDto(1L, 2L, "Thank you for the information!", date));
 
-        StudentDetailsDto student = new StudentDetailsDto(1L, "Patrickak", "SAnnebunescu", "patrickaksannebunescu@gmail.com", "Computer Science", false);
+        FileDto file1 = new FileDto(1L, "resume.pdf", "application/pdf", new byte[]{0x25, 0x50, 0x44, 0x46}); // PDF file header bytes
+
+        StudentDto student = new StudentDto(1L, 2, "Description about the student, some skills, whatever", "Computer Science", file1, null);
         ApplicationDto application = new ApplicationDto(1L, "Software Engineer Intern", Status.PENDING, null, null, date, student, messages);
 
-        UserDto companyProfile = new UserDto(1L, "Mircea", "Popescu", "mirceaPopescu@gmail.com", null, new CompanyProfileDto(1L, "Google", "www.google.com", "Domeniu", null));
+        UserDto userProfile = new UserDto(1L, "Mircea", "Popescu", "mirceaPopescu@gmail.com", null, new CompanyProfileDto(1L, "Google", "www.google.com", "Domeniu", null));
 
-        request.setAttribute("user", companyProfile);
+        request.setAttribute("user", userProfile);
         request.setAttribute("application", application);
         request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);
     }
