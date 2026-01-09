@@ -79,8 +79,7 @@ public class PositionBean {
                             FROM Position p
                             JOIN p.applications a
                             JOIN a.student s
-                            JOIN s.user u
-                            JOIN u.companyProfile cp
+                            JOIN s.companyProfile cp
                         """, Object[].class).getResultList();
             } else if ("STUDENT".equals(role)) {
 
@@ -89,8 +88,7 @@ public class PositionBean {
                                     FROM Position p
                                     JOIN p.applications a
                                     JOIN a.student s
-                                    JOIN s.user u
-                                    JOIN u.companyProfile cp
+                                    JOIN s.companyProfile cp
                                     WHERE p.status = :status
                                 """, Object[].class)
                         .setParameter("status", Status.APPROVED.name())
@@ -103,8 +101,7 @@ public class PositionBean {
                                     FROM Position p
                                     JOIN p.applications a
                                     JOIN a.student s
-                                    JOIN s.user u
-                                    JOIN u.companyProfile cp
+                                    JOIN s.companyProfile cp
                                     WHERE cp.id = (
                                         SELECT u2.companyProfile.id
                                         FROM User u2

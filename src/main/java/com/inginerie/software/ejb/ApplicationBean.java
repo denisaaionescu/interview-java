@@ -40,8 +40,8 @@ public class ApplicationBean {
     }
 
     private ApplicationDto copyApplicationToDto(Application app) {
-        String studentName = app.getStudent() != null && app.getStudent().getUser() != null
-                ? app.getStudent().getUser().getFirstname() + " " + app.getStudent().getUser().getLastname()
+        String studentName = app.getStudent() != null
+                ? app.getStudent().getFirstname() + " " + app.getStudent().getLastname()
                 : null;
 
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;

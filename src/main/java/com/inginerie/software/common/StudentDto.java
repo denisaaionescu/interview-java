@@ -6,13 +6,23 @@ public class StudentDto {
     private int year;
     private String specialization;
     private String cvFileName;
+    private String description;
 
-    public StudentDto(Long id, String fullName, int year, String specialization, String cvFileName) {
+    public StudentDto(Long id, String fullName, int year, String specialization, String cvFileName, String description) {
         this.id = id;
         this.fullName = fullName;
         this.year = year;
         this.specialization = specialization;
         this.cvFileName = cvFileName;
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Long getId() {

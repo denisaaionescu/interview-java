@@ -23,7 +23,12 @@ public class Message {
     @Column(name = "content")
     private String content;
 
-    //sender_id??
+    @Column(name = "sender_id")
+    private String senderId;
+
+    public String getSenderId() {return senderId;}
+
+    public void setSenderId(String senderId) {this.senderId = senderId;}
 
     public Application getApplication() {
         return application;

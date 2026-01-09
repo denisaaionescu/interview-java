@@ -1,9 +1,9 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.StudentDto;
-import com.inginerie.software.entities.Student;
-import com.inginerie.software.entities.File;
 
+import com.inginerie.software.entities.File;
+import com.inginerie.software.entities.Student;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -54,26 +54,63 @@ public class StudentBean {
     private StudentDto copyStudentToDto(Student student) {
         return new StudentDto(
                 student.getId(),
-                student.getUser() != null
-                        ? student.getUser().getFirstname() + " " + student.getUser().getLastname()
-                        : null,
+                student.getFirstName() + " " + student.getLastName(),
                 student.getYear(),
-                student.getSpecialization(),
-                student.getCv() != null ? student.getCv().getFilename() : null
+                student.getMajor(),
+                student.getCv() != null ? student.getCv().getFilename() : null,
+                student.getDescription() != null ? student.getDescription() : null
         );
     }
 
-    public void createStudent(Student student) {
+    public void createStudent(String firstName, String lastName, String email,
+                              String major, int year, String description,
+                              Long cvId) {
         try {
+            Student student = new Student();
+            student.setFirstName(firstName);
+            student.setLastName(lastName);
+            student.setEmail(email);
+            student.setMajor(major);
+            student.setYear(year);
+            student.setDescription(description);
+
+            if (cvId != null) {
+                File cv = entityManager.find(File.class, cvId);
+                student.setCv(cv);
+            }
+
             entityManager.persist(student);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public void updateStudent(Student student) {
+    public void updateStudent(String firstName, String lastName, String email,
+                              String major, int year, String description,
+                              Long cvId, Long studentId) {
         try {
+            Student student = entityManager.find(Student.class, studentId);
+            if (student == null) {
+                throw new EJBException("Student not found with ID: " + studentId);
+            }
+
+            student.setFirstName(firstName);
+            student.setLastName(lastName);
+            student.setEmail(email);
+            student.setMajor(major);
+            student.setYear(year);
+            student.setDescription(description);
+
+            if (cvId != null) {
+                File cv = entityManager.find(File.class, cvId);
+                student.setCv(cv);
+            } else {
+                student.setCv(null);
+            }
+
             entityManager.merge(student);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

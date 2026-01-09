@@ -20,14 +20,14 @@ public class User {
     @Column(name = "email")
     private String email;
 
-    @Column(name = "firstname")
-    private String firstname;
+    @Column(name = "first_name")
+    private String firstName;
 
     @OneToMany(mappedBy = "user", orphanRemoval = true)
     private List<Position> positions = new ArrayList<>();
 
-    @Column(name = "lastname")
-    private String lastname;
+    @Column(name = "last_name")
+    private String lastName;
 
     @OneToOne
     @JoinColumn(name = "role_id", nullable = false)
@@ -38,10 +38,6 @@ public class User {
     private CompanyProfile companyProfile;
 
     private Status status;
-
-    @OneToOne(orphanRemoval = true)
-    @JoinColumn(name = "student_id")
-    private Student student;
 
     public Status getStatus() {
         return status;
@@ -65,14 +61,6 @@ public class User {
 
     public void setPositions(List<Position> positions) {
         this.positions = positions;
-    }
-
-    public Student getStudent() {
-        return student;
-    }
-
-    public void setStudent(Student student) {
-        this.student = student;
     }
 
     public String getPasswordHash() {
@@ -99,21 +87,22 @@ public class User {
         this.companyProfile = companyProfile;
     }
 
-    public String getLastname() {
-        return lastname;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getLastName() {
+        return lastName;
     }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
+
     public Long getId() {
         return id;
     }

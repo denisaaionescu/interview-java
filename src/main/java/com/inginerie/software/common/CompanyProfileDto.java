@@ -5,12 +5,22 @@ public class CompanyProfileDto {
     public String name;
     public String domain;
     public String website;
+    public String description;
 
-    public CompanyProfileDto(Long id, String name, String website, String domain) {
+    public CompanyProfileDto(Long id, String name, String website, String domain, String description) {
         this.id = id;
         this.name = name;
         this.website = website;
         this.domain = domain;
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Long getId() {

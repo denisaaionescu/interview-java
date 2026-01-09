@@ -33,7 +33,8 @@ public class CompanyBean {
                 cp.getId(),
                 cp.getName(),
                 cp.getDomain(),
-                cp.getWebsite()
+                cp.getWebsite(),
+                cp.getDescription()
         );
     }
 

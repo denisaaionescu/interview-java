@@ -25,6 +25,17 @@ public class CompanyProfile {
     @Column(name = "name")
     private String name;
 
+    @Column(name = "description", length = 2000)
+    private String description;
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     public List<User> getUsers() {
         return users;
     }
