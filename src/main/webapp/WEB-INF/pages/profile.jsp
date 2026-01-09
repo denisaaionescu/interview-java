@@ -9,15 +9,29 @@
     <div class="container">
         <c:choose>
             <c:when test="${profile.student != null}">
-                <div class="profile-header">
-                    <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
-                    <div class="profile-subtitle">${profile.user.email}</div>
+                <div class="profile-header profile-header-student">
+                    <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
+                        <label class="profile-photo" for="photoInput">
+                            <c:if test="${profile.student.file != null && profile.student.file.fileType == 'image/jpeg'}">
+                                <img src="UserPhoto?id=${profile.student.file.id}" alt="Profile Photo">
+                            </c:if>
+                            <span class="photo-overlay">+</span>
+                        </label>
+                        <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput" onchange="document.getElementById('photoForm').submit();">
+                    </form>
+                    <div class="profile-info">
+                        <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
+                        <div class="profile-subtitle">${profile.user.email}</div>
+                    </div>
                 </div>
             </c:when>
             <c:otherwise>
-                <div class="profile-header">
-                    <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
-                    <div class="profile-subtitle">${profile.user.companyProfile.domain}</div>
+                <div class="profile-header profile-header-company">
+                    <div class="profile-header-left">
+                        <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
+                        <div class="profile-subtitle">${profile.user.companyProfile.domain}</div>
+                    </div>
+                    <a href="${pageContext.request.contextPath}/EditCompanyProfile" class="edit-profile-btn">Edit</a>
                 </div>
             </c:otherwise>
         </c:choose>
@@ -26,14 +40,13 @@
             <div class="main-content">
                 <c:choose>
                     <c:when test="${profile.student != null}">
-                        <c:if test="${not empty profile.student.description}">
-                            <div class="content-section">
-                                <h2 class="section-title">About</h2>
-                                <div class="section-content">
-                                    <p>${profile.student.description}</p>
-                                </div>
-                            </div>
-                        </c:if>
+                        <div class="content-section">
+                            <h2 class="section-title">About</h2>
+                            <form action="${pageContext.request.contextPath}/Profile" method="post" class="inline-form">
+                                <textarea name="description" class="description-input" placeholder="Tell us about yourself, your skills, and what you're looking for...">${profile.student.description}</textarea>
+                                <button type="submit" class="save-btn">Save</button>
+                            </form>
+                        </div>
 
                         <div class="content-section">
                             <h2 class="section-title">Applications</h2>
@@ -132,22 +145,19 @@
                                 <span class="detail-value">${profile.student.major}</span>
                             </div>
 
-                            <c:if test="${profile.student.file != null}">
-                                <div class="detail-item">
-                                    <span class="detail-label">CV</span>
+                            <div class="detail-item">
+                                <span class="detail-label">CV</span>
+                                <c:if test="${profile.student.file != null}">
                                     <span class="detail-value">
-                                        <a href="DownloadFile?id=${profile.student.file.id}" class="file-link">
+                                        <a href="Profile=${profile.student.file.id}" class="file-link">
                                                 ${profile.student.file.fileName}
                                         </a>
                                     </span>
-                                </div>
-                            </c:if>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Status</span>
-                                <span class="detail-value status-badge status-${profile.user.status}">
-                                        ${profile.user.status}
-                                </span>
+                                </c:if>
+                                <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="cv-upload-form">
+                                    <input type="file" name="cvFile" accept=".pdf,.doc,.docx" class="cv-file-input">
+                                    <button type="submit" class="save-btn">Upload</button>
+                                </form>
                             </div>
 
                             <div class="detail-item">
