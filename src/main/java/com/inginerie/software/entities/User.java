@@ -30,10 +30,6 @@ public class User {
     @Column(name = "last_name")
     private String lastName;
 
-    @OneToOne
-    @JoinColumn(name = "role_id", nullable = false)
-    private Role role;
-
     @ManyToOne
     @JoinColumn(name = "company_profile_id")
     private CompanyProfile companyProfile;
@@ -46,14 +42,6 @@ public class User {
 
     public void setStatus(Status status) {
         this.status = status;
-    }
-
-    public Role getRole() {
-        return role;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
     }
 
     public List<Position> getPositions() {

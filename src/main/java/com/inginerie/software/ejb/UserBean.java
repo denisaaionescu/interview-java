@@ -3,7 +3,6 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
-import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -127,5 +126,3 @@ public class UserBean {
         }
     }
 }
-
-

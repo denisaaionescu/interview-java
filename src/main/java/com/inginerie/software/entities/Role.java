@@ -2,11 +2,9 @@ package com.inginerie.software.entities;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
-@Table(name = "roles")
+@Table(name="roles", uniqueConstraints =
+        @UniqueConstraint(columnNames = {"user_email","role_name"}))
 public class Role {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -16,16 +14,15 @@ public class Role {
     @Column(name = "role_name")
     private String roleName;
 
-    @OneToOne(orphanRemoval = true)
-    @JoinColumn(name = "user_id")
-    private User user;
+    @Column(name = "user_email")
+    private String userEmail;
 
-    public User getUser() {
-        return user;
+    public String getUserEmail() {
+        return userEmail;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
     }
 
     public String getRoleName() {
