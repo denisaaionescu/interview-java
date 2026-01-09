@@ -16,7 +16,7 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" value="${user.firstname} ${user.lastname}" readonly class="readonly-field">
+                    <input type="text" id="name" name="name" value="${user.firstName} ${user.lastName}" readonly class="readonly-field">
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
