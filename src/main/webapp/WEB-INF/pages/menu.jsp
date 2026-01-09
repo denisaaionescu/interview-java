@@ -41,7 +41,7 @@
             <a class="dropdown-btn profile-link" href="${pageContext.request.contextPath}/Profile">
 <%--                TODO--%>
 <%--                ${user.firstName} ${user.lastName}--%>
-                Maria Popescu
+                Maria Popescu Gina
             </a>
             <a class="dropdown-btn logout-btn" href="${pageContext.request.contextPath}/Logout">
                 Logout
