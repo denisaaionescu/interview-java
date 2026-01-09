@@ -1,6 +1,5 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.InternshipDetailsDto;
 import com.inginerie.software.common.PositionDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.entities.Application;

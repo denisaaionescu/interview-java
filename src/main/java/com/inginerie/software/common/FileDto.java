@@ -2,13 +2,13 @@ package com.inginerie.software.common;
 
 public class FileDto {
     private Long id;
-    private String filename;
+    private String fileName;
     private String fileType;
     private byte[] content;
 
     public FileDto(Long id, String filename, String fileType, byte[] content) {
         this.id = id;
-        this.filename = filename;
+        this.fileName = filename;
         this.fileType = fileType;
         this.content = content;
     }
@@ -21,12 +21,12 @@ public class FileDto {
         this.id = id;
     }
 
-    public String getFilename() {
-        return filename;
+    public String getFileName() {
+        return fileName;
     }
 
-    public void setFilename(String filename) {
-        this.filename = filename;
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
     }
 
     public String getFileType() {

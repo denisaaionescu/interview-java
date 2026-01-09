@@ -3,23 +3,49 @@
 
 <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/navbar.css">
 
-<nav class="navbar-container">
-    <div class="nav-title">Internships</div>
-    <ul class="nav-links">
-        <li class="nav-item">
-            <a href="${pageContext.request.contextPath}/Profile">Profile</a>
-        </li>
-        <li class="nav-item">
-            <a href="${pageContext.request.contextPath}/Internships">Internships</a>
-        </li>
-        <li class="nav-item">
-            <a href="${pageContext.request.contextPath}/Students">Students</a>
-        </li>
-        <li class="nav-item">
-            <a href="${pageContext.request.contextPath}/Companies">Companies</a>
-        </li>
-        <li class="nav-item">
-            <a href="${pageContext.request.contextPath}/Logout">Logout</a>
-        </li>
-    </ul>
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="nav-title">Internships</div>
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="${pageContext.request.contextPath}/Profile">Profile</a>
+            </li>
+            <li class="nav-item">
+                <a href="${pageContext.request.contextPath}/Internships">Internships</a>
+            </li>
+            <li class="nav-item">
+                <a href="${pageContext.request.contextPath}/Students">Students</a>
+            </li>
+            <li class="nav-item">
+                <a href="${pageContext.request.contextPath}/Companies">Companies</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="profile-container">
+
+        <div class="profile-picture-wrapper">
+            <span class="profile-initial">
+<%--                TODO--%>
+<%--                ${user.firstName.charAt(0)}--%>
+                M
+            </span>
+            <img src="${pageContext.request.contextPath}/UserPhoto?id=${user.id}"
+                 class="profile-picture"
+                 alt="Profile"
+                 onerror="this.style.opacity='0';"
+            />
+        </div>
+
+        <div class="profile-dropdown">
+            <a class="dropdown-btn profile-link" href="${pageContext.request.contextPath}/Profile">
+<%--                TODO--%>
+<%--                ${user.firstName} ${user.lastName}--%>
+                Maria Popescu Gina
+            </a>
+            <a class="dropdown-btn logout-btn" href="${pageContext.request.contextPath}/Logout">
+                Logout
+            </a>
+        </div>
+    </div>
 </nav>
