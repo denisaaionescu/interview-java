@@ -52,15 +52,7 @@ public class ApplicationBean {
 
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
 
-        return new ApplicationDto(
-                app.getId(),
-                studentDto,
-                positionTitle,
-                app.getStatus(),
-                app.getInterviewSummary(),
-                app.getFinalGrade(),
-                app.getApplicationDate()
-        );
+        return null;
     }
 
     private List<ApplicationDto> copyApplicationsToDto(List<Application> applications) {
