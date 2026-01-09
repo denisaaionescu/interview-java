@@ -8,7 +8,7 @@ public class StudentDto {
     private String description;
     private String major;
     private FileDto file;
-    public List<ApplicationDetailsDto> applications;
+    private List<ApplicationDetailsDto> applications;
 
     public StudentDto(Long id, int year, String description, String major, FileDto file, List<ApplicationDetailsDto> applications) {
         this.id = id;
@@ -43,14 +43,6 @@ public class StudentDto {
         this.description = description;
     }
 
-    public String getMajor() {
-        return major;
-    }
-
-    public void setMajor(String major) {
-        this.major = major;
-    }
-
     public FileDto getFile() {
         return file;
     }
@@ -65,5 +57,13 @@ public class StudentDto {
 
     public void setApplications(List<ApplicationDetailsDto> applications) {
         this.applications = applications;
+    }
+
+    public String getMajor() {
+        return major;
+    }
+
+    public void setMajor(String major) {
+        this.major = major;
     }
 }

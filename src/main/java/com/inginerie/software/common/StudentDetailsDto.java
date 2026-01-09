@@ -7,14 +7,24 @@ public class StudentDetailsDto {
     private String email;
     private String major;
     private boolean hasInternship;
+    private String description;
 
-    public StudentDetailsDto(Long userId, String firstName, String lastName, String email, String major, boolean hasInternship) {
+    public StudentDetailsDto(Long userId, String firstName, String lastName, String email, String major, boolean hasInternship, String description) {
         this.userId = userId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.major = major;
         this.hasInternship = hasInternship;
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Long getUserId() {

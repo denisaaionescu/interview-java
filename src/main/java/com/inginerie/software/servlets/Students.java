@@ -23,11 +23,11 @@ public class Students extends HttpServlet {
 //        MOCK DATA
         List<StudentDetailsDto> students = new ArrayList<>();
 
-        students.add(new StudentDetailsDto(1L, "John", "Doe", "john.doe@student.ulbsibiu.ro", "Computer Science", true));
-        students.add(new StudentDetailsDto(2L, "Jane", "Smith", "jane.smith@student.ulbsibiu.ro", "Software Engineering", false));
-        students.add(new StudentDetailsDto(3L, "Alexandru", "Popescu", "alex.popescu@student.ulbsibiu.ro", "Computer Science", true));
-        students.add(new StudentDetailsDto(4L, "Maria", "Ionescu", "maria.ionescu@student.ulbsibiu.ro", "Information Technology", false));
-        students.add(new StudentDetailsDto(5L, "Andrei", "Vasilescu", "andrei.vasilescu@student.ulbsibiu.ro", "Software Engineering", true));
+        students.add(new StudentDetailsDto(1L, "John", "Doe", "john.doe@student.ulbsibiu.ro", "Computer Science", true, "Hello, I am John Doe, a Computer Science student at ULBS Sibiu. I am passionate about software development and AI."));
+        students.add(new StudentDetailsDto(2L, "Jane", "Smith", "jane.smith@student.ulbsibiu.ro", "Software Engineering", false, "Hi, I'm Jane Smith, studying Software Engineering at ULBS Sibiu. I love coding and contributing to open-source projects."));
+        students.add(new StudentDetailsDto(3L, "Alexandru", "Popescu", "alex.popescu@student.ulbsibiu.ro", "Computer Science", true, "Salut! Sunt Alexandru Popescu, student la Informatică în cadrul ULBS Sibiu. Sunt pasionat de dezvoltarea de aplicații web și mobile."));
+        students.add(new StudentDetailsDto(4L, "Maria", "Ionescu", "maria.ionescu@student.ulbsibiu.ro", "Information Technology", false, "Bună! Mă numesc Maria Ionescu și studiez Tehnologia Informației la ULBS Sibiu. Îmi place să explorez noile tehnologii și să lucrez la proiecte inovatoare."));
+        students.add(new StudentDetailsDto(5L, "Andrei", "Vasilescu", "andrei.vasilescu@student.ulbsibiu.ro", "Software Engineering", true, "Salut! Sunt Andrei Vasilescu, student la Ingineria Software în cadrul ULBS Sibiu. Sunt pasionat de inteligența artificială și dezvoltarea de software de înaltă calitate."));
 
         request.setAttribute("students", students);
         request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);

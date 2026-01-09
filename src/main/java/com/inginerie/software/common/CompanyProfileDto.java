@@ -12,7 +12,7 @@ public class  CompanyProfileDto {
         this.name = name;
         this.website = website;
         this.domain = domain;
-        this.description=description;
+        this.description = description;
     }
 
     public String getDescription() {

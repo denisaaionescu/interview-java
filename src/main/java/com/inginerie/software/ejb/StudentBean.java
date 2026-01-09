@@ -1,9 +1,12 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.ApplicationDetailsDto;
+import com.inginerie.software.common.FileDto;
 import com.inginerie.software.common.StudentDto;
-import com.inginerie.software.entities.Student;
-import com.inginerie.software.entities.File;
 
+import com.inginerie.software.entities.Application;
+import com.inginerie.software.entities.File;
+import com.inginerie.software.entities.Student;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -52,20 +55,86 @@ public class StudentBean {
     }
 
     private StudentDto copyStudentToDto(Student student) {
-        return null;
+        return new StudentDto(
+                student.getId(),
+                student.getYear(),
+                student.getDescription(),
+                student.getMajor(),
+                null,
+                null
+        );
     }
 
-    public void createStudent(Student student) {
+    public void createStudent(String firstName, String lastName, String email,
+                              String major, int year, String description,
+                              Long cvId,List<Long> applicationIds) {
         try {
+            Student student = new Student();
+            student.setFirstName(firstName);
+            student.setLastName(lastName);
+            student.setEmail(email);
+            student.setMajor(major);
+            student.setYear(year);
+            student.setDescription(description);
+
+            if (cvId != null) {
+                File cv = entityManager.find(File.class, cvId);
+                student.setCv(cv);
+            }
+            if (applicationIds != null && !applicationIds.isEmpty()) {
+                List<Application> apps = new ArrayList<>();
+                for (Long appId : applicationIds) {
+                    Application app = entityManager.find(Application.class, appId);
+                    if (app != null) {
+                        apps.add(app);
+                    }
+                }
+                student.setApplications(apps);
+            }
+
             entityManager.persist(student);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public void updateStudent(Student student) {
+    public void updateStudent(String firstName, String lastName, String email,
+                              String major, int year, String description,
+                              Long cvId, List<Long> applicationIds, Long studentId) {
         try {
+            Student student = entityManager.find(Student.class, studentId);
+            if (student == null) {
+                throw new EJBException("Student not found with ID: " + studentId);
+            }
+
+            student.setFirstName(firstName);
+            student.setLastName(lastName);
+            student.setEmail(email);
+            student.setMajor(major);
+            student.setYear(year);
+            student.setDescription(description);
+
+            if (cvId != null) {
+                File cv = entityManager.find(File.class, cvId);
+                student.setCv(cv);
+            } else {
+                student.setCv(null);
+            }
+
+            if (applicationIds != null) {
+                List<Application> apps = new ArrayList<>();
+                for (Long appId : applicationIds) {
+                    Application app = entityManager.find(Application.class, appId);
+                    if (app != null) {
+                        apps.add(app);
+                    }
+                }
+                student.setApplications(apps);
+            }
+
             entityManager.merge(student);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

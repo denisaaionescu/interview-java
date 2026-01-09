@@ -12,9 +12,6 @@ public class Message {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "is_read")
-    private boolean isRead;
-
     @ManyToOne
     @JoinColumn(name = "application_id")
     private Application application;
@@ -26,8 +23,12 @@ public class Message {
     @Column(name = "content")
     private String content;
 
-    @Column(name = "subject")
-    private String subject;
+    @Column(name = "sender_id")
+    private String senderId;
+
+    public String getSenderId() {return senderId;}
+
+    public void setSenderId(String senderId) {this.senderId = senderId;}
 
     public Application getApplication() {
         return application;
@@ -35,14 +36,6 @@ public class Message {
 
     public void setApplication(Application application) {
         this.application = application;
-    }
-
-    public Boolean getIsRead() {
-        return isRead;
-    }
-
-    public void setIsRead(Boolean isRead) {
-        this.isRead = isRead;
     }
 
     public Date getSentDate() {
@@ -59,14 +52,6 @@ public class Message {
 
     public void setContent(String content) {
         this.content = content;
-    }
-
-    public String getSubject() {
-        return subject;
-    }
-
-    public void setSubject(String subject) {
-        this.subject = subject;
     }
 
     public Long getId() {
