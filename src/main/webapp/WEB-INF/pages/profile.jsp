@@ -10,7 +10,7 @@
         <c:choose>
             <c:when test="${profile.student != null}">
                 <div class="profile-header">
-                    <h1 class="profile-title">${profile.user.firstname} ${profile.user.lastname}</h1>
+                    <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
                     <div class="profile-subtitle">${profile.user.email}</div>
                 </div>
             </c:when>
@@ -181,7 +181,7 @@
 
                             <div class="detail-item">
                                 <span class="detail-label">Contact Person</span>
-                                <span class="detail-value">${profile.user.firstname} ${profile.user.lastname}</span>
+                                <span class="detail-value">${profile.user.firstName} ${profile.user.lastName}</span>
                             </div>
 
                             <div class="detail-item">
