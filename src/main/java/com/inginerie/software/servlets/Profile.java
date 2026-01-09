@@ -219,5 +219,12 @@ public class Profile extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String description = request.getParameter("description");
+
+        // TODO: Salvează descrierea în baza de date
+        // Exemplu: studentBean.updateDescription(userId, description);
+
+        // Redirect înapoi la pagina de profil
+        response.sendRedirect(request.getContextPath() + "/Profile");
     }
 }

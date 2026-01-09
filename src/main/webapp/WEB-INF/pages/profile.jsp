@@ -26,14 +26,13 @@
             <div class="main-content">
                 <c:choose>
                     <c:when test="${profile.student != null}">
-                        <c:if test="${not empty profile.student.description}">
-                            <div class="content-section">
-                                <h2 class="section-title">About</h2>
-                                <div class="section-content">
-                                    <p>${profile.student.description}</p>
-                                </div>
-                            </div>
-                        </c:if>
+                        <div class="content-section">
+                            <h2 class="section-title">About</h2>
+                            <form action="${pageContext.request.contextPath}/Profile" method="post" class="inline-form">
+                                <textarea name="description" class="description-input" placeholder="Tell us about yourself, your skills, and what you're looking for...">${profile.student.description}</textarea>
+                                <button type="submit" class="save-btn">Save</button>
+                            </form>
+                        </div>
 
                         <div class="content-section">
                             <h2 class="section-title">Applications</h2>
@@ -132,22 +131,19 @@
                                 <span class="detail-value">${profile.student.major}</span>
                             </div>
 
-                            <c:if test="${profile.student.file != null}">
-                                <div class="detail-item">
-                                    <span class="detail-label">CV</span>
+                            <div class="detail-item">
+                                <span class="detail-label">CV</span>
+                                <c:if test="${profile.student.file != null}">
                                     <span class="detail-value">
-                                        <a href="DownloadFile?id=${profile.student.file.id}" class="file-link">
+                                        <a href="Profile=${profile.student.file.id}" class="file-link">
                                                 ${profile.student.file.fileName}
                                         </a>
                                     </span>
-                                </div>
-                            </c:if>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Status</span>
-                                <span class="detail-value status-badge status-${profile.user.status}">
-                                        ${profile.user.status}
-                                </span>
+                                </c:if>
+                                <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="cv-upload-form">
+                                    <input type="file" name="cvFile" accept=".pdf,.doc,.docx" class="cv-file-input">
+                                    <button type="submit" class="save-btn">Upload</button>
+                                </form>
                             </div>
 
                             <div class="detail-item">

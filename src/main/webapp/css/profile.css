@@ -253,6 +253,7 @@ a.item-title:hover {
     font-weight: 500;
     display: block;
 }
+
 .view-item-btn {
     display: block;
     width: 100%;
@@ -273,4 +274,92 @@ a.item-title:hover {
     background: rgba(255, 255, 255, 0.15);
     border-color: rgba(255, 255, 255, 0.3);
     transform: translateY(-1px);
+}
+
+.inline-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.description-input {
+    width: 100%;
+    min-height: 150px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-family: inherit;
+    line-height: 1.6;
+    resize: vertical;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.description-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.description-input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.save-btn {
+    align-self: flex-start;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.save-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* CV Upload Form */
+.cv-upload-form {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cv-file-input {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    box-sizing: border-box;
+}
+
+.cv-file-input::file-selector-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.cv-file-input::file-selector-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.cv-upload-form .save-btn {
+    align-self: stretch;
+    text-align: center;
 }
