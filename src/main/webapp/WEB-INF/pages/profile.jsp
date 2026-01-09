@@ -9,9 +9,20 @@
     <div class="container">
         <c:choose>
             <c:when test="${profile.student != null}">
-                <div class="profile-header">
-                    <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
-                    <div class="profile-subtitle">${profile.user.email}</div>
+                <div class="profile-header profile-header-student">
+                    <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
+                        <label class="profile-photo" for="photoInput">
+                            <c:if test="${profile.student.file != null && profile.student.file.fileType == 'image/jpeg'}">
+                                <img src="UserPhoto?id=${profile.student.file.id}" alt="Profile Photo">
+                            </c:if>
+                            <span class="photo-overlay">+</span>
+                        </label>
+                        <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput" onchange="document.getElementById('photoForm').submit();">
+                    </form>
+                    <div class="profile-info">
+                        <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
+                        <div class="profile-subtitle">${profile.user.email}</div>
+                    </div>
                 </div>
             </c:when>
             <c:otherwise>
