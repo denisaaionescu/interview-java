@@ -1,6 +1,7 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.ApplicationDto;
+import com.inginerie.software.common.Status;
 import com.inginerie.software.entities.Application;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -40,20 +41,18 @@ public class ApplicationBean {
     }
 
     private ApplicationDto copyApplicationToDto(Application app) {
-        String studentName = app.getStudent() != null
-                ? app.getStudent().getFirstname() + " " + app.getStudent().getLastname()
-                : null;
-
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
+        Status applicationStatus = app.getStatus();
 
         return new ApplicationDto(
                 app.getId(),
-                studentName,
                 positionTitle,
                 app.getStatus(),
                 app.getInterviewSummary(),
                 app.getFinalGrade(),
-                app.getApplicationDate()
+                app.getApplicationDate(),
+                null,
+                null
         );
     }
 

@@ -44,7 +44,6 @@ public class UserBean {
                     u.getFirstName(),
                     u.getLastName(),
                     u.getEmail(),
-                    u.getRole() != null ? u.getRole().getRoleName() : null,
                     u.getStatus(),
                     null
             );
@@ -62,7 +61,6 @@ public class UserBean {
                     user.getFirstName(),
                     user.getLastName(),
                     user.getEmail(),
-                    user.getRole() != null ? user.getRole().getRoleName() : null,
                     user.getStatus(),
                     null
             );
@@ -72,17 +70,13 @@ public class UserBean {
         return userDtos;
     }
 
-    public void createUser(String firstName, String lastName, String email, String passwordHash,
-                           Long roleId, Long companyProfileId, Status status) {
+    public void createUser(String firstName, String lastName, String email, String passwordHash, Long companyProfileId, Status status) {
         try {
             User user = new User();
             user.setFirstName(firstName);
             user.setLastName(lastName);
             user.setEmail(email);
             user.setPasswordHash(passwordHash);
-
-            Role role = entityManager.find(Role.class, roleId);
-            user.setRole(role);
 
             if (companyProfileId != null) {
                 CompanyProfile companyProfile = entityManager.find(CompanyProfile.class, companyProfileId);
@@ -97,8 +91,7 @@ public class UserBean {
         }
     }
 
-    public void updateUser(Long userId, String firstName, String lastName, String email, String passwordHash,
-                           Long roleId, Long companyProfileId, Status status) {
+    public void updateUser(Long userId, String firstName, String lastName, String email, String passwordHash, Long companyProfileId, Status status) {
         try {
             User user = entityManager.find(User.class, userId);
             if (user == null) return;
@@ -107,9 +100,6 @@ public class UserBean {
             user.setLastName(lastName);
             user.setEmail(email);
             user.setPasswordHash(passwordHash);
-
-            Role role = entityManager.find(Role.class, roleId);
-            user.setRole(role);
 
             if (companyProfileId != null) {
                 CompanyProfile companyProfile = entityManager.find(CompanyProfile.class, companyProfileId);

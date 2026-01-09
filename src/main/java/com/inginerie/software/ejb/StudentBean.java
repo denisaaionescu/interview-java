@@ -1,7 +1,10 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.ApplicationDetailsDto;
+import com.inginerie.software.common.FileDto;
 import com.inginerie.software.common.StudentDto;
 
+import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
 import com.inginerie.software.entities.Student;
 import jakarta.ejb.EJBException;
@@ -54,17 +57,17 @@ public class StudentBean {
     private StudentDto copyStudentToDto(Student student) {
         return new StudentDto(
                 student.getId(),
-                student.getFirstName() + " " + student.getLastName(),
                 student.getYear(),
+                student.getDescription(),
                 student.getMajor(),
-                student.getCv() != null ? student.getCv().getFilename() : null,
-                student.getDescription() != null ? student.getDescription() : null
+                null,
+                null
         );
     }
 
     public void createStudent(String firstName, String lastName, String email,
                               String major, int year, String description,
-                              Long cvId) {
+                              Long cvId,List<Long> applicationIds) {
         try {
             Student student = new Student();
             student.setFirstName(firstName);
@@ -78,6 +81,16 @@ public class StudentBean {
                 File cv = entityManager.find(File.class, cvId);
                 student.setCv(cv);
             }
+            if (applicationIds != null && !applicationIds.isEmpty()) {
+                List<Application> apps = new ArrayList<>();
+                for (Long appId : applicationIds) {
+                    Application app = entityManager.find(Application.class, appId);
+                    if (app != null) {
+                        apps.add(app);
+                    }
+                }
+                student.setApplications(apps);
+            }
 
             entityManager.persist(student);
 
@@ -88,7 +101,7 @@ public class StudentBean {
 
     public void updateStudent(String firstName, String lastName, String email,
                               String major, int year, String description,
-                              Long cvId, Long studentId) {
+                              Long cvId, List<Long> applicationIds, Long studentId) {
         try {
             Student student = entityManager.find(Student.class, studentId);
             if (student == null) {
@@ -107,6 +120,17 @@ public class StudentBean {
                 student.setCv(cv);
             } else {
                 student.setCv(null);
+            }
+
+            if (applicationIds != null) {
+                List<Application> apps = new ArrayList<>();
+                for (Long appId : applicationIds) {
+                    Application app = entityManager.find(Application.class, appId);
+                    if (app != null) {
+                        apps.add(app);
+                    }
+                }
+                student.setApplications(apps);
             }
 
             entityManager.merge(student);
