@@ -27,7 +27,7 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="specialization">Major</label>
-                    <input type="text" id="specialization" name="specialization" value="${student.specialization}" readonly class="readonly-field">
+                    <input type="text" id="specialization" name="specialization" value="${student.major}" readonly class="readonly-field">
                 </div>
                 <div class="form-group">
                     <label for="year">Year</label>

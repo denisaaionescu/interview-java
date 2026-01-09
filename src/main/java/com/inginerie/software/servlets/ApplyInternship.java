@@ -61,13 +61,13 @@ public class ApplyInternship extends HttpServlet {
 
         // TODO: Handle form submission
         // Get internship ID
-        // String internshipId = request.getParameter("internshipId");
+        String internshipId = request.getParameter("internshipId");
         // Get description (if updated)
         // String description = request.getParameter("description");
         // Handle CV file upload
         // Part filePart = request.getPart("cvFile");
         // Create application and save to database
 
-        response.sendRedirect(request.getContextPath() + "/Internships");
+        response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + internshipId);
     }
 }
