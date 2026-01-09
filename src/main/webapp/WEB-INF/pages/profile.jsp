@@ -137,7 +137,7 @@
                                     <span class="detail-label">CV</span>
                                     <span class="detail-value">
                                         <a href="DownloadFile?id=${profile.student.file.id}" class="file-link">
-                                                ${profile.student.file.filename}
+                                                ${profile.student.file.fileName}
                                         </a>
                                     </span>
                                 </div>
