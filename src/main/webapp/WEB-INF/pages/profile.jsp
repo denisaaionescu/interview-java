@@ -128,8 +128,8 @@
                             </div>
 
                             <div class="detail-item">
-                                <span class="detail-label">Specialization</span>
-                                <span class="detail-value">${profile.student.specialization}</span>
+                                <span class="detail-label">Major</span>
+                                <span class="detail-value">${profile.student.major}</span>
                             </div>
 
                             <c:if test="${profile.student.file != null}">

@@ -1,5 +1,6 @@
 package com.inginerie.software.entities;
 
+import com.inginerie.software.common.Status;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -14,8 +15,7 @@ public class Position {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "status")
-    private String status;
+    private Status status;
 
     @Column(name = "available_slots", nullable = false)
     private int availableSlots;
@@ -36,6 +36,26 @@ public class Position {
     @OneToMany(mappedBy = "position", orphanRemoval = true)
     private List<Application> applications = new ArrayList<>();
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
     public List<Application> getApplications() {
         return applications;
     }
@@ -50,14 +70,6 @@ public class Position {
 
     public void setApplicationDeadline(Date applicationDeadline) {
         this.applicationDeadline = applicationDeadline;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     public int getAvailableSlots() {

@@ -10,6 +10,7 @@ public class File {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Column(name = "file_type")
     private String fileType;
 
     @Lob

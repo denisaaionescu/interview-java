@@ -1,8 +1,13 @@
 package com.inginerie.software.entities;
 
+import com.inginerie.software.common.Status;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
+@Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "users")
 public class User {
     @Id
@@ -10,52 +15,41 @@ public class User {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "is_active")
-    private Boolean isActive;
-
     @Column(name = "password_hash")
     private String passwordHash;
 
     @Column(name = "email")
     private String email;
 
-    @Column(name = "firstname")
-    private String firstname;
+    @Column(name = "first_name")
+    private String firstName;
 
-    @ManyToOne
-    @JoinColumn(name = "role_id", nullable = false)
-    private Role role;
+    @OneToMany(mappedBy = "user", orphanRemoval = true)
+    private List<Position> positions = new ArrayList<>();
+
+    @Column(name = "last_name")
+    private String lastName;
 
     @ManyToOne
     @JoinColumn(name = "company_profile_id")
     private CompanyProfile companyProfile;
 
-    public Role getRole() {
-        return role;
+    private Status status;
+
+    public Status getStatus() {
+        return status;
     }
 
-    public void setRole(Role role) {
-        this.role = role;
+    public void setStatus(Status status) {
+        this.status = status;
     }
 
-    @OneToOne(orphanRemoval = true)
-    @JoinColumn(name = "student_id")
-    private Student student;
-
-    public Student getStudent() {
-        return student;
+    public List<Position> getPositions() {
+        return positions;
     }
 
-    public void setStudent(Student student) {
-        this.student = student;
-    }
-
-    public Boolean getIsActive() {
-        return isActive;
-    }
-
-    public void setIsActive(Boolean isActive) {
-        this.isActive = isActive;
+    public void setPositions(List<Position> positions) {
+        this.positions = positions;
     }
 
     public String getPasswordHash() {
@@ -74,9 +68,6 @@ public class User {
         this.email = email;
     }
 
-    @Column(name = "lastname")
-    private String lastname;
-
     public CompanyProfile getCompanyProfile() {
         return companyProfile;
     }
@@ -85,21 +76,22 @@ public class User {
         this.companyProfile = companyProfile;
     }
 
-    public String getLastname() {
-        return lastname;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getLastName() {
+        return lastName;
     }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
+
     public Long getId() {
         return id;
     }
