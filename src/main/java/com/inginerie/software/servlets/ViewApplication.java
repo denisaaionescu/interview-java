@@ -33,7 +33,7 @@ public class ViewApplication extends HttpServlet {
         messages.add(new MessageDto(2L, 1L, "The working hours are flexible, typically 9 AM to 5 PM.", date));
         messages.add(new MessageDto(1L, 2L, "Thank you for the information!", date));
 
-        StudentDetailsDto student = new StudentDetailsDto(1L, "Patrickak", "SAnnebunescu", "patrickaksannebunescu@gmail.com", "Computer Science", false);
+        StudentDetailsDto student = new StudentDetailsDto(1L, "Patrickak", "SAnnebunescu", "patrickaksannebunescu@gmail.com", "Computer Science", false, "Passionate about technology and software development.");
         ApplicationDto application = new ApplicationDto(1L, "Software Engineer Intern", Status.PENDING, null, null, date, student, messages);
 
         request.setAttribute("application", application);

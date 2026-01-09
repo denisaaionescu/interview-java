@@ -1,5 +1,6 @@
 package com.inginerie.software.entities;
 
+import com.inginerie.software.common.Status;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -26,13 +27,13 @@ public class Application {
     private Student student;
 
     @Column(name = "final_grade")
-    private String finalGrade;
+    private Integer finalGrade;
 
     @Column(name = "interview_summary")
     private String interviewSummary;
 
     @Column(name = "status")
-    private String status;
+    private Status status;
 
     @Column(name = "application_date")
     @Temporal(TemporalType.DATE)
@@ -78,11 +79,11 @@ public class Application {
         this.student = student;
     }
 
-    public String getFinalGrade() {
+    public Integer getFinalGrade() {
         return finalGrade;
     }
 
-    public void setFinalGrade(String finalGrade) {
+    public void setFinalGrade(Integer finalGrade) {
         this.finalGrade = finalGrade;
     }
 
@@ -94,11 +95,11 @@ public class Application {
         this.interviewSummary = interviewSummary;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 

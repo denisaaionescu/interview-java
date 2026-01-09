@@ -28,8 +28,22 @@ public class CompanyBean {
         }
     }
 
+    public CompanyProfile findCompanyProfileById(Long id) {
+        try {
+            return entityManager.find(CompanyProfile.class, id);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
     public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
-        return null;
+        return new CompanyProfileDto(
+                cp.getId(),
+                cp.getName(),
+                cp.getDomain(),
+                cp.getWebsite(),
+                cp.getDescription()
+        );
     }
 
     public List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
@@ -40,17 +54,31 @@ public class CompanyBean {
         return dtos;
     }
 
-    public void createCompanyProfile(CompanyProfile companyProfile) {
+    public void createCompanyProfile(String name, String domain, String website, String description) {
         try {
-            entityManager.persist(companyProfile);
+            CompanyProfile cp = new CompanyProfile();
+            cp.setName(name);
+            cp.setDomain(domain);
+            cp.setWebsite(website);
+            cp.setDescription(description);
+
+            entityManager.persist(cp);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public void updateCompanyProfile(CompanyProfile companyProfile) {
+    public void updateCompanyProfile(Long id, String name, String domain, String website, String description) {
         try {
-            entityManager.merge(companyProfile);
+            CompanyProfile cp = entityManager.find(CompanyProfile.class, id);
+            if (cp == null) return;
+
+            cp.setName(name);
+            cp.setDomain(domain);
+            cp.setWebsite(website);
+            cp.setDescription(description);
+
+            entityManager.merge(cp);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -67,13 +95,6 @@ public class CompanyBean {
         }
     }
 
-    public CompanyProfile findCompanyProfileById(Long id) {
-        try {
-            return entityManager.find(CompanyProfile.class, id);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
 
 
 }
