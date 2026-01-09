@@ -1,0 +1,168 @@
+.form-wrapper {
+    max-width: 700px;
+    margin: 40px auto;
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.form-header {
+    margin-bottom: 30px;
+    border-bottom: 1px solid #252525;
+    padding-bottom: 15px;
+}
+
+.form-header h2 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.form-header p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    color: #adadad;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.styled-form input,
+.styled-form textarea {
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.styled-form input:focus,
+.styled-form textarea:focus {
+    border-color: #4facfe;
+}
+
+.styled-form input.readonly-field {
+    background-color: #0a0a0a;
+    border-color: #222;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.current-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+}
+
+.file-icon {
+    font-size: 1.2rem;
+}
+
+.file-name {
+    color: #4facfe;
+    font-size: 0.95rem;
+}
+
+.file-status {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.file-input {
+    background-color: #111;
+    border: 1px dashed #333;
+    border-radius: 8px;
+    padding: 20px 15px;
+    color: white;
+    cursor: pointer;
+}
+
+.file-input:hover {
+    border-color: #4facfe;
+}
+
+.file-input::file-selector-button {
+    background-color: #333;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    color: white;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: background-color 0.3s;
+}
+
+.file-input::file-selector-button:hover {
+    background-color: #444;
+}
+
+.file-hint {
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #252525;
+}
+
+.submit-btn {
+    background-color: white;
+    color: black;
+    border: 1px solid white;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: transparent;
+    color: white;
+}
+
+.cancel-btn {
+    color: #888;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.cancel-btn:hover {
+    color: white;
+}

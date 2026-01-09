@@ -118,7 +118,7 @@
                         </span>
                     </div>
 
-                    <button class="apply-btn">Apply Now</button>
+                    <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}" class="apply-btn">Apply Now</a>
                 </div>
             </aside>
         </div>
