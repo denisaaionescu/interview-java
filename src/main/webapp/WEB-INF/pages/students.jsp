@@ -48,4 +48,6 @@
             </c:forEach>
         </div>
     </div>
+
+    <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}" />
 </t:pageTemplateWithMenu>
