@@ -6,7 +6,7 @@
 
 <nav aria-label="Simple Pagination">
     <ul class="pagination">
-        <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
+        <li class="page-item ${(currentPage == 1 || currentPage == null) ? 'disabled' : ''}">
             <a class="page-link" href="?page=${currentPage - 1}">Previous</a>
         </li>
 
