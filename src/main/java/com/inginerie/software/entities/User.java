@@ -30,11 +30,19 @@ public class User {
     @Column(name = "last_name")
     private String lastName;
 
-    @ManyToOne
+    @OneToOne(orphanRemoval = true)
     @JoinColumn(name = "company_profile_id")
     private CompanyProfile companyProfile;
 
     private Status status;
+
+    public CompanyProfile getCompanyProfile() {
+        return companyProfile;
+    }
+
+    public void setCompanyProfile(CompanyProfile companyProfile) {
+        this.companyProfile = companyProfile;
+    }
 
     public Status getStatus() {
         return status;
@@ -66,14 +74,6 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public CompanyProfile getCompanyProfile() {
-        return companyProfile;
-    }
-
-    public void setCompanyProfile(CompanyProfile companyProfile) {
-        this.companyProfile = companyProfile;
     }
 
     public String getFirstName() {
