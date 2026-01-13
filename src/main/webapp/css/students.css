@@ -156,3 +156,34 @@
     color: #ef4444;
     border: 1px solid rgba(239, 68, 68, 0.3);
 }
+
+.actions-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.actions-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.import-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.import-label:active {
+    transform: scale(0.98);
+}
+
+#excel-upload:focus + .import-label {
+    outline: 2px solid #4facfe;
+    outline-offset: 2px;
+}
