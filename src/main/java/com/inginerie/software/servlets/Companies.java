@@ -34,6 +34,13 @@ public class Companies extends HttpServlet {
         CompanyProfileDto adobe = new CompanyProfileDto(104L, "Adobe", "https://adobe.com", "Design Software", "bla bla adobe description");
         companiesRepresentatives.add(new UserDto(4L, "Laura", "Georgescu", "laura.g@adobe.com",  Status.APPROVED, adobe));
 
+//        TODO: set pagination attributes, companiesRepresentatives list should be paginated
+//        int totalCount = 45; // Total number of companies representatives
+//        int pageSize = 10; // Number of representatives per page
+//        int currentPage = 1; // This should be retrieved from request parameters
+//        int totalPages = (int) Math.ceil((double) totalCount / pageSize
+//        request.setAttribute("totalPages", totalPages);
+//        request.setAttribute("currentPage", currentPage);
 
         request.setAttribute("companiesRepresentatives", companiesRepresentatives);
         request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);

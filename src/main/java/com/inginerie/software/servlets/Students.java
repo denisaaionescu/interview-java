@@ -29,6 +29,14 @@ public class Students extends HttpServlet {
         students.add(new StudentDetailsDto(4L, "Maria", "Ionescu", "maria.ionescu@student.ulbsibiu.ro", "Information Technology", false, "Bună! Mă numesc Maria Ionescu și studiez Tehnologia Informației la ULBS Sibiu. Îmi place să explorez noile tehnologii și să lucrez la proiecte inovatoare."));
         students.add(new StudentDetailsDto(5L, "Andrei", "Vasilescu", "andrei.vasilescu@student.ulbsibiu.ro", "Software Engineering", true, "Salut! Sunt Andrei Vasilescu, student la Ingineria Software în cadrul ULBS Sibiu. Sunt pasionat de inteligența artificială și dezvoltarea de software de înaltă calitate."));
 
+//        TODO: set pagination attributes, students list should be paginated
+//        int totalCount = 45; // Total number of students
+//        int pageSize = 10; // Number of representatives per page
+//        int currentPage = 1; // This should be retrieved from request parameters
+//        int totalPages = (int) Math.ceil((double) totalCount / pageSize
+//        request.setAttribute("totalPages", totalPages);
+//        request.setAttribute("currentPage", currentPage);
+
         request.setAttribute("students", students);
         request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
     }
