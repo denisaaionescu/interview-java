@@ -67,7 +67,7 @@ public class StudentBean {
 
     public void createStudent(String firstName, String lastName, String email,
                               String major, int year, String description,
-                              Long cvId,List<Long> applicationIds) {
+                              List <Long> fileIds,List<Long> applicationIds) {
         try {
             Student student = new Student();
             student.setFirstName(firstName);
@@ -77,9 +77,15 @@ public class StudentBean {
             student.setYear(year);
             student.setDescription(description);
 
-            if (cvId != null) {
-                File cv = entityManager.find(File.class, cvId);
-                student.setCv(cv);
+            if (fileIds != null && !fileIds.isEmpty()) {
+                List<File> files = new ArrayList<>();
+                for (Long fileId : fileIds) {
+                    File file = entityManager.find(File.class, fileId);
+                    if (file != null) {
+                        files.add(file);
+                    }
+                }
+                student.setFiles(files);
             }
             if (applicationIds != null && !applicationIds.isEmpty()) {
                 List<Application> apps = new ArrayList<>();
@@ -101,7 +107,7 @@ public class StudentBean {
 
     public void updateStudent(String firstName, String lastName, String email,
                               String major, int year, String description,
-                              Long cvId, List<Long> applicationIds, Long studentId) {
+                              List<Long> fileIds, List<Long> applicationIds, Long studentId) {
         try {
             Student student = entityManager.find(Student.class, studentId);
             if (student == null) {
@@ -115,11 +121,15 @@ public class StudentBean {
             student.setYear(year);
             student.setDescription(description);
 
-            if (cvId != null) {
-                File cv = entityManager.find(File.class, cvId);
-                student.setCv(cv);
-            } else {
-                student.setCv(null);
+            if (fileIds != null && !fileIds.isEmpty()) {
+                List<File> files = new ArrayList<>();
+                for (Long fileId : fileIds) {
+                    File file = entityManager.find(File.class, fileId);
+                    if (file != null) {
+                        files.add(file);
+                    }
+                }
+                student.setFiles(files);
             }
 
             if (applicationIds != null) {
