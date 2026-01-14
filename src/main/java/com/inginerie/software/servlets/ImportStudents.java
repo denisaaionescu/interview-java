@@ -35,8 +35,9 @@ public class ImportStudents extends HttpServlet {
         Part filePart = request.getPart("excelFile");
 
         if (filePart == null) {
-            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            response.getWriter().write("{\"error\": \"No file uploaded\"}");
+            String error = "{\"error\": \"No file uploaded\"}";
+            request.setAttribute("error", error);
+            request.getRequestDispatcher("/WEB-INF/jsp/student.jsp").forward(request, response);
             return;
         }
 
@@ -71,14 +72,15 @@ public class ImportStudents extends HttpServlet {
             response.setCharacterEncoding("UTF-8");
 
             String errorMessages = errors.isEmpty() ? "" : ", \"errors\": [\"" + String.join("\", \"", errors) + "\"]";
-            response.getWriter().write(String.format(
+            String outcome = String.format(
                     "{\"success\": %d, \"failed\": %d%s}",
                     successCount, failCount, errorMessages
-            ));
-
+            );
+            request.setAttribute("outcome", outcome);
+            request.getRequestDispatcher("/WEB-INF/jsp/student.jsp").forward(request, response);
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("{\"error\": \"" + e.getMessage() + "\"}");
+            response.getWriter().write("{\"error\": \"" + e.getMessage() + "\"}"); //TODO how exacly is the request vs the response handled?
         } finally {
             inputStream.close();
         }

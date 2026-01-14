@@ -9,6 +9,7 @@ public class StudentCreationDto {
     private final String major;
     private final int year;
 
+
     public StudentCreationDto(Long userId, String firstName, String lastName, String email, String passwordHash, String major, int year) {
         this.userId = userId;
         this.firstName = firstName;
