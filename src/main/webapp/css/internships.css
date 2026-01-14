@@ -136,3 +136,7 @@
 .add-btn:hover svg {
     stroke: #000000;
 }
+
+.default-btn {
+    margin-top: 20px;
+}
