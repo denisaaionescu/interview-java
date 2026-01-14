@@ -204,13 +204,67 @@ public class StudentBean {
     }
 
     public void deleteStudent(Long id) {
+        LOG.info("Attempting to delete student with ID: " + id);
         try {
             Student student = entityManager.find(Student.class, id);
-            if (student != null) {
-                entityManager.remove(student);
+            if (student == null) {
+                LOG.warning("Student not found with ID: " + id);
+                return;
+            }
+
+            LOG.info("Found student: " + student.getFirstName() + " " + student.getLastName());
+
+            // First, delete roles associated with this user's email
+            String email = student.getEmail();
+            if (email != null) {
+                LOG.info("Deleting roles for email: " + email);
+                int deletedRoles = entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
+                        .setParameter("email", email)
+                        .executeUpdate();
+                LOG.info("Deleted " + deletedRoles + " role(s)");
+            }
+
+            // Clear positions (if any - though students shouldn't have positions)
+            if (student.getPositions() != null && !student.getPositions().isEmpty()) {
+                LOG.info("Clearing " + student.getPositions().size() + " positions");
+                student.getPositions().clear();
+            }
+
+            // Clear applications (will cascade delete messages)
+            if (student.getApplications() != null && !student.getApplications().isEmpty()) {
+                LOG.info("Clearing " + student.getApplications().size() + " applications");
+                student.getApplications().clear();
+            }
+
+            // Clear files
+            if (student.getFiles() != null && !student.getFiles().isEmpty()) {
+                LOG.info("Clearing " + student.getFiles().size() + " files");
+                student.getFiles().clear();
+            }
+
+            // Flush to ensure cascades are processed
+            entityManager.flush();
+
+            // Now remove the student
+            LOG.info("Removing student entity");
+            entityManager.remove(student);
+            entityManager.flush();
+
+            // Clear the persistence context to force a fresh read from DB
+            entityManager.clear();
+
+            // Verify deletion
+            Student deletedStudent = entityManager.find(Student.class, id);
+            if (deletedStudent == null) {
+                LOG.info("Successfully deleted student with ID: " + id + " - VERIFIED in database");
+            } else {
+                LOG.severe("Student with ID: " + id + " still exists in database after deletion attempt!");
+                throw new EJBException("Failed to delete student - still exists in database");
             }
         } catch (Exception ex) {
-            throw new EJBException(ex);
+            LOG.severe("Error deleting student with ID " + id + ": " + ex.getMessage());
+            ex.printStackTrace();
+            throw new EJBException("Failed to delete student: " + ex.getMessage(), ex);
         }
     }
 

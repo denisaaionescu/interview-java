@@ -12,7 +12,6 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
@@ -159,82 +158,29 @@ public class PositionBean {
             throw new EJBException(ex);
         }
     }
-//    public List<InternshipDetailsDto> findInternshipsForUser(Long userId, String role) {
-//        try {
-//            List<Object[]> rows;
-//
-//            if ("DEPARTMENT_REPRESENTATIVE".equals(role)) {
-//                rows = entityManager.createQuery("""
-//                            SELECT DISTINCT p, cp.name
-//                            FROM Position p
-//                            JOIN p.applications a
-//                            JOIN a.student s
-//                            JOIN s.companyProfile cp
-//                        """, Object[].class).getResultList();
-//            } else if ("STUDENT".equals(role)) {
-//
-//                rows = entityManager.createQuery("""
-//                                    SELECT DISTINCT p, cp.name
-//                                    FROM Position p
-//                                    JOIN p.applications a
-//                                    JOIN a.student s
-//                                    JOIN s.companyProfile cp
-//                                    WHERE p.status = :status
-//                                """, Object[].class)
-//                        .setParameter("status", Status.APPROVED.name())
-//                        .getResultList();
-//
-//            } else if ("COMPANY_REPRESENTATIVE".equals(role)) {
-//
-//                rows = entityManager.createQuery("""
-//                                    SELECT DISTINCT p, cp.name
-//                                    FROM Position p
-//                                    JOIN p.applications a
-//                                    JOIN a.student s
-//                                    JOIN s.companyProfile cp
-//                                    WHERE cp.id = (
-//                                        SELECT u2.companyProfile.id
-//                                        FROM User u2
-//                                        WHERE u2.id = :uid
-//                                    )
-//                                """, Object[].class)
-//                        .setParameter("uid", userId)
-//                        .getResultList();
-//
-//            } else {
-//                return new ArrayList<>();
-//            }
-//
-//            return copyRowsToInternshipDetails(rows);
-//
-//        } catch (Exception ex) {
-//            throw new EJBException(ex);
-//        }
-//    }
-//
-//
-//    private List<InternshipDetailsDto> copyRowsToInternshipDetails(List<Object[]> rows) {
-//        List<InternshipDetailsDto> result = new ArrayList<>();
-//
-//        for (Object[] row : rows) {
-//            Position p = (Position) row[0];
-//            String companyName = (String) row[1];
-//
-//            result.add(new InternshipDetailsDto(
-//                    p.getId(),
-//                    p.getTitle(),
-//                    companyName,
-//                    p.getApplicationDeadline(),
-//                    p.getStatus()
-//            ));
-//        }
-//
-//        result.sort(Comparator.comparing(
-//                d -> d.getStatus() != Status.PENDING
-//        ));
-//
-//        return result;
-//    }
 
+    public List<com.inginerie.software.common.PositionDetailsDto> findAllInFacultyPositions() {
+        LOG.info("findAllInFacultyPositions");
+        try {
+            TypedQuery<Position> query = entityManager.createQuery(
+                    "SELECT p FROM Position p WHERE p.user IS NULL AND p.status = :status ORDER BY p.applicationDeadline",
+                    Position.class);
+            query.setParameter("status", Status.APPROVED);
+            List<Position> positions = query.getResultList();
 
+            List<com.inginerie.software.common.PositionDetailsDto> dtos = new ArrayList<>();
+            for (Position p : positions) {
+                dtos.add(new com.inginerie.software.common.PositionDetailsDto(
+                        p.getId(),
+                        p.getTitle(),
+                        "In-Faculty Position",
+                        p.getApplicationDeadline(),
+                        p.getStatus()
+                ));
+            }
+            return dtos;
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
 }
