@@ -9,6 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -25,33 +26,50 @@ public class Students extends HttpServlet {
     StudentBean studentBean;
 
     @Override
-    protected void doGet(HttpServletRequest request,  HttpServletResponse response)
-        throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-        int pageSize = PAGE_SIZE;
-        int currentPage = DEFAULT_PAGE;
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            String outcome = (String) session.getAttribute("outcome");
+            if (outcome != null) {
+                request.setAttribute("outcome", outcome);
+                session.removeAttribute("outcome");
+            }
+            String error = (String) session.getAttribute("error");
+            if (error != null) {
+                request.setAttribute("error", error);
+                session.removeAttribute("error");
+            }
 
-        String pageParam = request.getParameter("page");
-        if (pageParam != null && !pageParam.isEmpty()) {
-            try {
-                currentPage = Integer.parseInt(pageParam);
-                if (currentPage < MIN_PAGE) {
+            int pageSize = PAGE_SIZE;
+            int currentPage = DEFAULT_PAGE;
+
+            String pageParam = request.getParameter("page");
+            if (pageParam != null && !pageParam.isEmpty()) {
+                try {
+                    currentPage = Integer.parseInt(pageParam);
+                    if (currentPage < MIN_PAGE) {
+                        currentPage = DEFAULT_PAGE;
+                    }
+                } catch (NumberFormatException e) {
                     currentPage = DEFAULT_PAGE;
                 }
-            } catch (NumberFormatException e) {
-                currentPage = DEFAULT_PAGE;
             }
-        }
 
-        long studentCount = studentBean.countAllStudents();
-        int totalPages = (int) Math.ceil((double) studentCount / pageSize);
+            long studentCount = studentBean.countAllStudents();
+            int totalPages = (int) Math.ceil((double) studentCount / pageSize);
 
-        if (currentPage > totalPages && totalPages > 0) {
-            currentPage = totalPages;
-        }
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            }
 
-        List<StudentDetailsDto> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
+            List<StudentDetailsDto> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
 
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("currentPage", currentPage);
+            request.setAttribute("studentCount", studentCount);
+            request.setAttribute("students", students);
         request.setAttribute("totalPages", totalPages);
         request.setAttribute("currentPage", currentPage);
         request.setAttribute("studentCount", studentCount);
@@ -64,12 +82,13 @@ public class Students extends HttpServlet {
         request.setAttribute("internships", internships);
         request.setAttribute("students", students);
 
-        request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
+        }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
+            throws ServletException, IOException {
 //        TODO: delete or assign to internship selected students
 //        retrieve action from request (delete or assign)
 //        String action = request.getParameter("action");
