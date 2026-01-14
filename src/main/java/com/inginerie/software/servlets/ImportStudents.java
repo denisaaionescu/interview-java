@@ -80,8 +80,9 @@ public class ImportStudents extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/Students");
 
         } catch (Exception e) {
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("{\"error\": \"" + e.getMessage() + "\"}"); //TODO how exacly is the request vs the response handled?
+            String error = "{\"error\": \"" + e.getMessage() + "\"}";
+            request.getSession().setAttribute("error", error);
+            response.sendRedirect(request.getContextPath() + "/Students");
         } finally {
             inputStream.close();
         }

@@ -153,6 +153,27 @@ public class StudentBean {
         }
     }
 
+    private void validateHeaders(Sheet sheet) throws IOException {
+        Row headerRow = sheet.getRow(0);
+        if (headerRow == null) {
+            throw new IOException("Excel file is missing header row");
+        }
+
+        String[] expectedHeaders = {"FirstName", "LastName", "Email", "PasswordHash", "Major", "Year"};
+
+        for (int i = 0; i < expectedHeaders.length; i++) {
+            Cell cell = headerRow.getCell(i);
+            String actualHeader = getCellValueAsString(cell);
+
+            if (!expectedHeaders[i].equalsIgnoreCase(actualHeader.trim())) {
+                throw new IOException(
+                    String.format("Invalid header at column %d. Expected '%s' but found '%s'",
+                        i + 1, expectedHeaders[i], actualHeader)
+                );
+            }
+        }
+    }
+
     public List<StudentCreationDto> parseExcelFile(InputStream inputStream, String fileName) throws IOException {
         List<StudentCreationDto> students = new ArrayList<>();
         Workbook workbook = null;
@@ -168,6 +189,9 @@ public class StudentBean {
             }
 
             Sheet sheet = workbook.getSheetAt(0);
+
+            // Validate headers
+            validateHeaders(sheet);
 
             // Skip header row (assuming first row contains headers)
             boolean firstRow = true;
