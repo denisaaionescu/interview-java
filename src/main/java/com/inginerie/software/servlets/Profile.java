@@ -57,11 +57,9 @@ public class Profile extends HttpServlet {
 //  3. Verifici rolul: currentUser.getRole()
 //  4. Încarci profilul corespunzător din baza de date folosind Bean-uri
 //
-        String profileType = request.getParameter("type");
-
         ProfileDto profile;
 
-        if ("company".equals(profileType)) {
+        if (request.isUserInRole("COMPANY_REPRESENTATIVE")||request.isUserInRole("ADMIN")) {
             profile = createCompanyProfile();
         } else {
             profile = createStudentProfile();
@@ -160,7 +158,7 @@ public class Profile extends HttpServlet {
                 "Ana",
                 "Ionescu",
                 "ana.ionescu@techcorp.com",
-                Status.APPROVED,
+                Status.PENDING,
                 companyProfile
         );
 
@@ -172,7 +170,7 @@ public class Profile extends HttpServlet {
                 "Software Engineering Intern",
                 "TechCorp Solutions",
                 cal.getTime(),
-                Status.APPROVED
+                Status.PENDING
         ));
 
         cal.set(2026, Calendar.JANUARY, 15);
