@@ -2,10 +2,18 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
 <t:pageTemplateWithMenu cssFilename="index">
+    <div class="hero-section">
+        <div class="badge">Expert Designer</div>
+        <h1 class="hero-title">
+            Let's Build Something<br>
+            Beautiful and Functional
+        </h1>
+    </div>
+
     <div class="scrolling-text-container">
         <div class="scrolling-text">
-           LOOKING FOR AN  INTERNSHIP ? YOU ARE IN THE RIGHT PLACE
-
+            LOOKING FOR AN INTERNSHIP ? YOU ARE IN THE RIGHT PLACE -
+            LOOKING FOR AN INTERNSHIP ? YOU ARE IN THE RIGHT PLACE
         </div>
     </div>
 </t:pageTemplateWithMenu>
