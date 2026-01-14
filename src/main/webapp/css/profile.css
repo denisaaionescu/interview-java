@@ -526,3 +526,9 @@ a.item-title:hover {
     background-color: #8B0000;
     border:0;
 }
+.den{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
