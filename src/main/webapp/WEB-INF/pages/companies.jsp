@@ -46,7 +46,13 @@
                 </div>
             </c:forEach>
         </div>
-    </div>
 
-    <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}" />
+        <c:if test="${pageContext.request.isUserInRole('ADMIN')}">
+            <div class="admin-actions">
+                <t:button text="Add Department Representitive  Account" link="AddDepartmentRepresentitive" type="de"/>
+            </div>
+        </c:if>
+
+        <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}" />
+    </div>
 </t:pageTemplateWithMenu>
