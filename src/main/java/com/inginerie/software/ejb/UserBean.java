@@ -1,5 +1,6 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
@@ -33,6 +34,18 @@ public class UserBean {
         }
     }
 
+    public List<UserDto> findAllUsersWithCompanyProfile() {
+        LOG.info("findAllUsersWithCompanyProfile");
+        try {
+            TypedQuery<User> typedQuery =
+                    entityManager.createQuery("SELECT u FROM User u WHERE u.companyProfile IS NOT NULL ORDER BY u.status, u.companyProfile.name", User.class);
+            List<User> users = typedQuery.getResultList();
+            return copyUsersToDto(users);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
     public UserDto findUserById(Long id) {
         try {
             User u = entityManager.find(User.class, id);
@@ -55,13 +68,25 @@ public class UserBean {
         List<UserDto> userDtos = new ArrayList<>();
 
         for (User user : users) {
+            CompanyProfileDto companyProfileDto = null;
+            if (user.getCompanyProfile() != null) {
+                CompanyProfile cp = user.getCompanyProfile();
+                companyProfileDto = new CompanyProfileDto(
+                        cp.getId(),
+                        cp.getName(),
+                        cp.getDomain(),
+                        cp.getWebsite(),
+                        cp.getDescription()
+                );
+            }
+
             UserDto userDto = new UserDto(
                     user.getId(),
                     user.getFirstName(),
                     user.getLastName(),
                     user.getEmail(),
                     user.getStatus(),
-                    null
+                    companyProfileDto
             );
             userDtos.add(userDto);
         }
