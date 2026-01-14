@@ -187,3 +187,28 @@
     outline: 2px solid #4facfe;
     outline-offset: 2px;
 }
+
+.assign-delete {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.default-select {
+    background-color: #1a1a1a;
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+
+    color: #ffffff;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 12px 45px 12px 18px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+}
