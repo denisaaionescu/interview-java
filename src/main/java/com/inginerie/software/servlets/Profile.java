@@ -59,7 +59,7 @@ public class Profile extends HttpServlet {
 //
         ProfileDto profile;
 
-        if (request.isUserInRole("COMPANY_REPRESENTATIVE")) {
+        if (request.isUserInRole("COMPANY_REPRESENTATIVE")||request.isUserInRole("ADMIN")) {
             profile = createCompanyProfile();
         } else {
             profile = createStudentProfile();
@@ -158,7 +158,7 @@ public class Profile extends HttpServlet {
                 "Ana",
                 "Ionescu",
                 "ana.ionescu@techcorp.com",
-                Status.APPROVED,
+                Status.PENDING,
                 companyProfile
         );
 
@@ -170,7 +170,7 @@ public class Profile extends HttpServlet {
                 "Software Engineering Intern",
                 "TechCorp Solutions",
                 cal.getTime(),
-                Status.APPROVED
+                Status.PENDING
         ));
 
         cal.set(2026, Calendar.JANUARY, 15);

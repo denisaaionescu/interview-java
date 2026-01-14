@@ -29,12 +29,20 @@
                 <div class="profile-header profile-header-company">
                     <div class="profile-header-left">
                         <div class="title-button">
-                        <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
-                        <t:button text="Edit profile" link="EditCompanyProfile" type="edit-profile-btn"/>
+                            <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
+                            <div class="profile-actions">
+                                <c:if test="${pageContext.request.isUserInRole('ADMIN') && profile.user.status == 'PENDING'}">
+                                    <t:button type="accept" text="Accept" link="AcceptCompany"/>
+                                    <t:button type="reject" text="Reject" link="RejectCompany"/>
+                                </c:if>
+                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')}">
+                                    <t:button type="delete" text="Delete" link="DeleteCompany"/>
+                                    <t:button text="Edit profile" link="EditCompanyProfile" type="edit"/>
+                                </c:if>
                             </div>
+                        </div>
                         <div class="profile-subtitle">${profile.user.companyProfile.domain}</div>
                     </div>
-
                 </div>
             </c:otherwise>
         </c:choose>
@@ -110,7 +118,7 @@
                                                                 ${position.title}
                                                         </a>
                                                         <span class="status-badge status-${position.status}">
-                                                            ${position.status}
+                                                                ${position.status}
                                                         </span>
                                                     </div>
                                                     <div class="item-meta">
