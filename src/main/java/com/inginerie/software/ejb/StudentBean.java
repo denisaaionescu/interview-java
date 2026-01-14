@@ -1,8 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.Status;
-import com.inginerie.software.common.StudentDetailsDto;
-import com.inginerie.software.common.StudentDto;
+import com.inginerie.software.common.*;
 
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
@@ -11,8 +9,15 @@ import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.PersistenceException;
 import jakarta.persistence.TypedQuery;
+import jakarta.validation.ConstraintViolationException;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
@@ -125,43 +130,30 @@ public class StudentBean {
                 student.getDescription()
         );
     }
-
-    public void createStudent(String firstName, String lastName, String email,
-                              String major, int year, String description,
-                              List <Long> fileIds,List<Long> applicationIds) {
+  
+    public void createStudent(String firstName, String lastName, String email, String passwordHash,
+                              String major, int year) {
         try {
             Student student = new Student();
+            student.setPasswordHash(passwordHash);
             student.setFirstName(firstName);
             student.setLastName(lastName);
             student.setEmail(email);
             student.setMajor(major);
             student.setYear(year);
-            student.setDescription(description);
-
-            if (fileIds != null && !fileIds.isEmpty()) {
-                List<File> files = new ArrayList<>();
-                for (Long fileId : fileIds) {
-                    File file = entityManager.find(File.class, fileId);
-                    if (file != null) {
-                        files.add(file);
-                    }
-                }
-                student.setFiles(files);
-            }
-            if (applicationIds != null && !applicationIds.isEmpty()) {
-                List<Application> apps = new ArrayList<>();
-                for (Long appId : applicationIds) {
-                    Application app = entityManager.find(Application.class, appId);
-                    if (app != null) {
-                        apps.add(app);
-                    }
-                }
-                student.setApplications(apps);
-            }
+            student.setStatus(Status.APPROVED);
 
             entityManager.persist(student);
+            entityManager.flush();
 
-        } catch (Exception ex) {
+        }catch (PersistenceException e) {
+            if (e.getCause() instanceof ConstraintViolationException) {
+                LOG.warning("Skipping duplicate email: " + email);
+                return; // Skip this student
+            }
+            throw new EJBException(e);
+        }
+        catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
@@ -220,5 +212,153 @@ public class StudentBean {
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
+    }
+
+    private void validateHeaders(Sheet sheet) throws IOException {
+        Row headerRow = sheet.getRow(0);
+        if (headerRow == null) {
+            throw new IOException("Excel file is missing header row");
+        }
+
+        String[] expectedHeaders = {"FirstName", "LastName", "Email", "PasswordHash", "Major", "Year"};
+
+        for (int i = 0; i < expectedHeaders.length; i++) {
+            Cell cell = headerRow.getCell(i);
+            String actualHeader = getCellValueAsString(cell);
+
+            if (!expectedHeaders[i].equalsIgnoreCase(actualHeader.trim())) {
+                throw new IOException(
+                    String.format("Invalid header at column %d. Expected '%s' but found '%s'",
+                        i + 1, expectedHeaders[i], actualHeader)
+                );
+            }
+        }
+    }
+
+    public List<StudentCreationDto> parseExcelFile(InputStream inputStream, String fileName) throws IOException {
+        List<StudentCreationDto> students = new ArrayList<>();
+        Workbook workbook = null;
+
+        try {
+            // Determine file type and create appropriate workbook
+            if (fileName.endsWith(".xlsx")) {
+                workbook = new XSSFWorkbook(inputStream);
+            } else if (fileName.endsWith(".xls")) {
+                workbook = new HSSFWorkbook(inputStream);
+            } else {
+                throw new IOException("Unsupported file format. Please upload .xls or .xlsx file.");
+            }
+
+            Sheet sheet = workbook.getSheetAt(0);
+
+            // Validate headers
+            validateHeaders(sheet);
+
+            // Skip header row (assuming first row contains headers)
+            boolean firstRow = true;
+
+            for (Row row : sheet) {
+                if (firstRow) {
+                    firstRow = false;
+                    continue;
+                }
+
+                // Skip empty rows
+                if (isRowEmpty(row)) {
+                    continue;
+                }
+
+                // Expected columns: FirstName, LastName, Email, Password Hash, major, Year
+
+                StudentCreationDto student = new StudentCreationDto(
+                        null,
+                        getCellValueAsString(row.getCell(0)),
+                        getCellValueAsString(row.getCell(1)),
+                        getCellValueAsString(row.getCell(2)),
+                        getCellValueAsString(row.getCell(3)),
+                        getCellValueAsString(row.getCell(4)),
+                        getCellValueAsInt(row.getCell(5))
+                );
+
+                // Validate required fields
+                if (student.getFirstName() != null && !student.getFirstName().isEmpty() &&
+                        student.getLastName() != null && !student.getLastName().isEmpty() &&
+                        student.getEmail() != null && !student.getEmail().isEmpty()) {
+                    students.add(student);
+                }
+            }
+
+        } finally {
+            if (workbook != null) {
+                workbook.close();
+            }
+        }
+
+        return students;
+    }
+
+    private String getCellValueAsString(Cell cell) {
+        if (cell == null) {
+            return "";
+        }
+
+        switch (cell.getCellType()) {
+            case STRING:
+                return cell.getStringCellValue().trim();
+            case NUMERIC:
+                if (DateUtil.isCellDateFormatted(cell)) {
+                    return cell.getDateCellValue().toString();
+                } else {
+                    // Convert numeric to string, removing decimal point if whole number
+                    double numValue = cell.getNumericCellValue();
+                    if (numValue == (long) numValue) {
+                        return String.valueOf((long) numValue);
+                    } else {
+                        return String.valueOf(numValue);
+                    }
+                }
+            case BOOLEAN:
+                return String.valueOf(cell.getBooleanCellValue());
+            case FORMULA:
+                return cell.getCellFormula();
+            case BLANK:
+                return "";
+            default:
+                return "";
+        }
+    }
+
+    private int getCellValueAsInt(Cell cell) {
+        if (cell == null) {
+            return 1; // Default year
+        }
+
+        switch (cell.getCellType()) {
+            case NUMERIC:
+                return (int) cell.getNumericCellValue();
+            case STRING:
+                try {
+                    return Integer.parseInt(cell.getStringCellValue().trim());
+                } catch (NumberFormatException e) {
+                    return 1; // Default year
+                }
+            default:
+                return 1; // Default year
+        }
+    }
+
+    private boolean isRowEmpty(Row row) {
+        if (row == null) {
+            return true;
+        }
+
+        for (int cellNum = 0; cellNum < row.getLastCellNum(); cellNum++) {
+            Cell cell = row.getCell(cellNum);
+            if (cell != null && cell.getCellType() != CellType.BLANK &&
+                    !getCellValueAsString(cell).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 }
