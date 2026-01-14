@@ -31,7 +31,13 @@
                     <form class="chat-input-area" method="POST" action="${pageContext.request.contextPath}/SendMessage">
                         <input type="hidden" name="applicationId" value="${application.id}">
                         <textarea name="messageContent" placeholder="Write a message..." required></textarea>
-                        <button type="submit" class="send-btn">Send</button>
+                        <button type="submit" class="send-btn"
+                                <c:if test="${pageContext.request.isUserInRole('STUDENT') && empty application.messages}">
+                                    disabled title="Students cannot start the conversation"
+                                </c:if>
+                        >
+                            Send
+                        </button>
                     </form>
                 </section>
             </main>
