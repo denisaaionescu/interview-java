@@ -45,7 +45,7 @@
                 <c:if test="${not empty student.file}">
                     <div class="current-file">
                         <span class="file-icon">📄</span>
-                        <span class="file-name">${student.file.filename}</span>
+                        <span class="file-name">${student.file.fileName}</span>
                     </div>
                 </c:if>
                 <input type="file" id="cvFile" name="cvFile" accept=".pdf,.doc,.docx" class="file-input">
