@@ -4,9 +4,11 @@ import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
+import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -21,6 +23,12 @@ public class UserBean {
 
     @PersistenceContext
     EntityManager entityManager;
+
+    @Inject
+    CompanyBean companyBean;
+
+    @Inject
+    PasswordBean passwordBean;
 
     public List<UserDto> findAllUsers() {
         LOG.info("findAllUsers");
@@ -119,22 +127,35 @@ public class UserBean {
         return userDtos;
     }
 
-    public void createUser(String firstName, String lastName, String email, String passwordHash, Long companyProfileId, Status status) {
+    private void assignRoleToUser(String userEmail, String role) {
+        LOG.info("assignRoleToUser");
+        Role userRole = new Role();
+        userRole.setUserEmail(userEmail);
+        userRole.setRoleName(role);
+        entityManager.persist(userRole);
+    }
+
+    public void createUser(String firstName, String lastName, String email, String password, CompanyProfileDto companyProfileDto, Status status, String role) {
         try {
             User user = new User();
             user.setFirstName(firstName);
             user.setLastName(lastName);
             user.setEmail(email);
-            user.setPasswordHash(passwordHash);
-
-            if (companyProfileId != null) {
-                CompanyProfile companyProfile = entityManager.find(CompanyProfile.class, companyProfileId);
-                user.setCompanyProfile(companyProfile);
-            }
-
+            user.setPasswordHash(passwordBean.convertToSha256(password));
             user.setStatus(status);
 
             entityManager.persist(user);
+
+            if (companyProfileDto != null) {
+                entityManager.flush();
+                companyBean.createCompanyProfile(companyProfileDto.getName(),
+                        companyProfileDto.getDomain(),
+                        companyProfileDto.getWebsite(),
+                        companyProfileDto.getDescription(),
+                        user.getId());
+            }
+
+            assignRoleToUser(email, role);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

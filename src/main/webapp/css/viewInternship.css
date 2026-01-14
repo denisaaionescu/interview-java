@@ -21,6 +21,33 @@
     color: rgba(255, 255, 255, 0.7);
     font-weight: 500;
     margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.position-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.position-status.status-PENDING {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.15);
+}
+
+.position-status.status-APPROVED {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.15);
+}
+.position-status.status-REJECTED {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.15);
 }
 
 .content-grid {
@@ -271,4 +298,28 @@
     .internship-title {
         font-size: 2rem;
     }
+}
+.title-buttons-container{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+.accept-delete{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:25px;
+}
+.accept{
+    background-color: #006400;
+    border:0;
+}
+.reject{
+    background-color: #fbbf24;
+    border:0;
+}
+.delete{
+    background-color: #8B0000;
+    border:0;
 }
