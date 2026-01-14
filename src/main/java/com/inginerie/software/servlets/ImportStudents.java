@@ -36,8 +36,8 @@ public class ImportStudents extends HttpServlet {
 
         if (filePart == null) {
             String error = "{\"error\": \"No file uploaded\"}";
-            request.setAttribute("error", error);
-            request.getRequestDispatcher("/WEB-INF/jsp/student.jsp").forward(request, response);
+            request.getSession().setAttribute("error", error);
+            response.sendRedirect(request.getContextPath() + "/Students");
             return;
         }
 
@@ -76,8 +76,9 @@ public class ImportStudents extends HttpServlet {
                     "{\"success\": %d, \"failed\": %d%s}",
                     successCount, failCount, errorMessages
             );
-            request.setAttribute("outcome", outcome);
-            request.getRequestDispatcher("/WEB-INF/jsp/student.jsp").forward(request, response);
+            request.getSession().setAttribute("outcome", outcome);
+            response.sendRedirect(request.getContextPath() + "/Students");
+
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("{\"error\": \"" + e.getMessage() + "\"}"); //TODO how exacly is the request vs the response handled?

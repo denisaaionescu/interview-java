@@ -6,6 +6,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -14,8 +15,8 @@ import java.util.List;
 @WebServlet(name = "Students", value = "/Students")
 public class Students extends HttpServlet {
     @Override
-    protected void doGet(HttpServletRequest request,  HttpServletResponse response)
-        throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 //        TODO
 //        This function should return a list of all students with their details
 //        List<StudentDetailsDto> students = StudentBean.getAllStudentsDetails();
@@ -37,11 +38,25 @@ public class Students extends HttpServlet {
 //        request.setAttribute("totalPages", totalPages);
 //        request.setAttribute("currentPage", currentPage);
 
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            String outcome = (String) session.getAttribute("outcome");
+            if (outcome != null) {
+                request.setAttribute("outcome", outcome);
+                session.removeAttribute("outcome");
+            }
+            String error = (String) session.getAttribute("error");
+            if (error != null) {
+                request.setAttribute("error", error);
+                session.removeAttribute("error");
+            }
+        }
         request.setAttribute("students", students);
         request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {}
+            throws ServletException, IOException {
+    }
 }

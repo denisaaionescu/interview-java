@@ -9,7 +9,9 @@ import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.PersistenceException;
 import jakarta.persistence.TypedQuery;
+import jakarta.validation.ConstraintViolationException;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -81,8 +83,16 @@ public class StudentBean {
             student.setStatus(Status.APPROVED);
 
             entityManager.persist(student);
+            entityManager.flush();
 
-        } catch (Exception ex) {
+        }catch (PersistenceException e) {
+            if (e.getCause() instanceof ConstraintViolationException) {
+                LOG.warning("Skipping duplicate email: " + email);
+                return; // Skip this student
+            }
+            throw new EJBException(e);
+        }
+        catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
@@ -173,16 +183,16 @@ public class StudentBean {
                     continue;
                 }
 
-                // Expected columns: FirstName, LastName, Email, Major, Password Hash, Year
+                // Expected columns: FirstName, LastName, Email, Password Hash, major, Year
 
                 StudentCreationDto student = new StudentCreationDto(
                         null,
+                        getCellValueAsString(row.getCell(0)),
                         getCellValueAsString(row.getCell(1)),
                         getCellValueAsString(row.getCell(2)),
                         getCellValueAsString(row.getCell(3)),
                         getCellValueAsString(row.getCell(4)),
-                        getCellValueAsString(row.getCell(5)),
-                        getCellValueAsInt(row.getCell(6))
+                        getCellValueAsInt(row.getCell(5))
                 );
 
                 // Validate required fields
