@@ -14,6 +14,8 @@ public class LogIn extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+//        TODO:
+//        set the connected user as session attribute
         request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
     }
 

@@ -3,8 +3,7 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
-<t:pageTemplateWithMenu pageTitle="Internships">
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/internships.css"/>
+<t:pageTemplateWithMenu cssFilename="internships">
     <script src="${pageContext.request.contextPath}/scripts/search-internships.js"></script>
 
     <div class="table-wrapper">
@@ -15,8 +14,10 @@
             </div>
             <%--TODO: SHOW ONLY IF ROLE IT'S AN ADMIN, COMPANY OR DEPARTMENT REPRESENTATIVE--%>
             <a href="${pageContext.request.contextPath}/AddInternship" class="add-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                Add Internship
+                <div class="add-btn-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>Add Internship</span>
+                </div>
             </a>
         </div>
 
@@ -35,12 +36,14 @@
                             <span class="pending-mini-tag">Pending</span>
                         </c:if>
                     </div>
-                    <div class="internship-company">${internship.company}</div>
+                    <div class="internship-company">${internship.companyName}</div>
                     <div class="internship-date">
                         <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd.MM.yyyy" />
                     </div>
                 </div>
             </c:forEach>
         </div>
+
+        <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}" />
     </div>
 </t:pageTemplateWithMenu>

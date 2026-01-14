@@ -1,57 +1,144 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<jsp:useBean id="now" class="java.util.Date"/>
 
-<t:pageTemplateWithMenu pageTitle="Internship Details">
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/view-internship.css"/>
+<t:pageTemplateWithMenu cssFilename="viewInternship">
 
-    <div class="view-wrapper">
-        <div class="view-header">
-            <div class="title-section">
-                <h1>${internship.title}</h1>
-                <c:if test="${user.role == 'ADMIN' || user.role == 'COMPANY-REPRESENTATIVE'}">
-                    <span class="status-badge ${internship.status.toString().toLowerCase()}">
-                            ${internship.status}
-                    </span>
+    <div class="container">
+        <div class="internship-header">
+            <div class="title-buttons-container">
+                <h1 class="internship-title">${internship.internshipDetails.title}</h1>
+                <c:if test="${pageContext.request.isUserInRole('ADMIN')}">
+                    <div class="accept-delete">
+                        <c:if test="${internship.internshipDetails.status == 'PENDING'}">
+                            <t:button type="accept" text="Accept Position" link="Internships"/>
+                            <t:button type="reject" text="Reject Position" link="Internships"/>
+                        </c:if>
+                        <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
+                        <t:button type="delete" text="Delete Position" link="Internships"/>
+                        </c:if>
+                    </div>
                 </c:if>
             </div>
-            <div class="action-buttons">
-                <a href="${pageContext.request.contextPath}/Internships" class="back-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    Back to List
-                </a>
-                <c:if test="${user.role == 'STUDENT' && internship.status == 'APPROVED'}">
-                    <button class="apply-btn">Apply Now</button>
-                </c:if>
+            <div class="company-name">
+                at ${internship.companyRepresentative.companyProfile.name}
+                <span class="position-status status-${internship.internshipDetails.status}">${internship.internshipDetails.status}</span>
             </div>
         </div>
 
-        <div class="view-content">
-            <div class="info-grid">
-                <div class="info-card">
-                    <label>Application Deadline</label>
-                    <div class="value date-value">
-                        <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd MMMM yyyy" />
+        <div class="content-grid">
+            <div class="main-content">
+                <div class="content-section">
+                    <h2 class="section-title">Description</h2>
+                    <div class="section-content">
+                        <p>${internship.internshipDetails.description}</p>
                     </div>
                 </div>
-                <div class="info-card">
-                    <label>Available Slots</label>
-                    <div class="value">${internship.numberOfSlots} positions</div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Requirements</h2>
+                    <div class="section-content">
+                        <p style="white-space: pre-line;">${internship.internshipDetails.requirements}</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">Applications</h2>
+                    <div class="section-content">
+                        <c:choose>
+                            <c:when test="${empty internship.internshipDetails.applications}">
+                                <p class="no-applications">No applications yet.</p>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="applications-list">
+                                    <c:forEach var="app" items="${internship.internshipDetails.applications}">
+
+                                        <div class="application-card">
+                                            <div class="app-info-group">
+                                                <span class="student-name-link">
+                                                        ${app.fullName}
+                                                </span>
+                                                <div class="application-meta">
+                                                    <span class="app-date">
+                                                        Applied on <fmt:formatDate value="${app.applicationDate}" pattern="dd MMM yyyy"/>
+                                                    </span>
+                                                    <span style="color: rgba(255,255,255,0.2); margin: 0 5px;">|</span>
+                                                    <span class="status-text status-${app.status}">
+                                                            ${app.status}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <a href="ViewApplication?id=${app.id}" class="view-app-btn">
+                                                View Application
+                                            </a>
+                                        </div>
+
+                                    </c:forEach>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
                 </div>
             </div>
 
-            <div class="detail-section">
-                <h3>Internship Description</h3>
-                <p>${internship.description}</p>
-            </div>
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">Position Details</h3>
 
-            <div class="detail-section">
-                <h3>Requirements</h3>
-                <div class="requirements-box">
-                        ${internship.requirements}
+                    <div class="detail-item">
+                        <span class="detail-label">Available Slots</span>
+                        <span class="detail-value">${internship.internshipDetails.numberOfSlots}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Application Deadline</span>
+                        <span class="detail-value">
+                            <fmt:formatDate value="${internship.internshipDetails.applicationDeadline}" pattern="dd MMM yyyy"/>
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Company</span>
+                        <span class="detail-value">${internship.companyRepresentative.companyProfile.name}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Domain</span>
+                        <span class="detail-value">${internship.companyRepresentative.companyProfile.domain}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Website</span>
+                        <span class="detail-value">
+                            <a href="http://${internship.companyRepresentative.companyProfile.website}" target="_blank" class="website-link">
+                                    ${internship.companyRepresentative.companyProfile.website}
+                            </a>
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Contact Person</span>
+                        <span class="detail-value">
+                            ${internship.companyRepresentative.firstName} ${internship.companyRepresentative.lastName}
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Contact Email</span>
+                        <span class="detail-value">
+                            <a href="mailto:${internship.companyRepresentative.email}" class="email-link">
+                                    ${internship.companyRepresentative.email}
+                            </a>
+                        </span>
+                    </div>
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.internshipDetails.applicationDeadline.time}">
+                        <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}" class="apply-btn">Apply Now</a>
+                    </c:if>
                 </div>
-            </div>
+            </aside>
         </div>
     </div>
 </t:pageTemplateWithMenu>

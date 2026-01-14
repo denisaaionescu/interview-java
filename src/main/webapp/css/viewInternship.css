@@ -1,0 +1,325 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.internship-header {
+    margin-bottom: 50px;
+}
+
+.internship-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.company-name {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.position-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.position-status.status-PENDING {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.15);
+}
+
+.position-status.status-APPROVED {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.15);
+}
+.position-status.status-REJECTED {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.15);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 40px;
+    align-items: start;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.content-section {
+    margin-bottom: 50px;
+}
+
+.content-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+.section-content {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #d0d0d0;
+}
+
+.section-content p {
+    margin-bottom: 15px;
+}
+.sidebar {
+    position: sticky;
+    top: 30px;
+}
+
+.sidebar-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.sidebar-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-item {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.detail-item:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    display: block;
+    font-size: 1.15rem;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.apply-btn {
+    display: block;
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 16px 30px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.apply-btn:hover {
+    background-color: #e8e8e8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+.apply-btn:active {
+    transform: translateY(0);
+}
+
+.website-link,
+.email-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    word-break: break-word;
+}
+
+.website-link:hover,
+.email-link:hover {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+}
+
+.no-applications {
+    color: #888888;
+    font-size: 1rem;
+    padding: 20px 0;
+    font-style: italic;
+}
+
+.applications-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.application-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.application-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.app-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.student-name-link {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.application-meta {
+    font-size: 0.9rem;
+    color: #888888;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-PENDING { color: #fbbf24; }
+.status-APPROVED { color: #4ade80; }
+.status-REJECTED { color: #f87171; }
+
+.view-app-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    margin-left: 20px;
+}
+
+.view-app-btn:hover {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #000000;
+}
+
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .application-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .view-app-btn {
+        width: 100%;
+        text-align: center;
+        margin-left: 0;
+    }
+
+    .internship-title {
+        font-size: 2rem;
+    }
+}
+.title-buttons-container{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+.accept-delete{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:25px;
+}
+.accept{
+    background-color: #006400;
+    border:0;
+}
+.reject{
+    background-color: #fbbf24;
+    border:0;
+}
+.delete{
+    background-color: #8B0000;
+    border:0;
+}

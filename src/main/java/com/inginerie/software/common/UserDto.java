@@ -1,20 +1,20 @@
 package com.inginerie.software.common;
 
 public class UserDto {
-    public Long id;
-    public String firstname;
-    public String lastname;
-    public String email;
-    public boolean isActive;
-    public String roleName;
+    private Long id;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private Status status;
+    private CompanyProfileDto companyProfile;
 
-    public UserDto(Long id, String firstname, String lastname, String email, boolean isActive, String roleName) {
+    public UserDto(Long id, String firstname, String lastname, String email, Status status, CompanyProfileDto companyProfile) {
         this.id = id;
-        this.firstname = firstname;
-        this.lastname = lastname;
+        this.firstName = firstname;
+        this.lastName = lastname;
         this.email = email;
-        this.isActive = isActive;
-        this.roleName = roleName;
+        this.status = status;
+        this.companyProfile = companyProfile;
     }
 
     public Long getId() {
@@ -25,20 +25,20 @@ public class UserDto {
         this.id = id;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setFirstname(String username) {
-        this.firstname = firstname;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getLastname() {
-        return lastname;
+    public String getLastName() {
+        return lastName;
     }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public String getEmail() {
@@ -49,19 +49,19 @@ public class UserDto {
         this.email = email;
     }
 
-    public boolean isActive() {
-        return isActive;
+    public Status getStatus() {
+        return status;
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
+    public void setStatus(Status status) {
+        this.status = status;
     }
 
-    public String getRoleName() {
-        return roleName;
+    public CompanyProfileDto getCompanyProfile() {
+        return companyProfile;
     }
 
-    public void setRoleName(String roleName) {
-        this.roleName = roleName;
+    public void setCompanyProfile(CompanyProfileDto companyProfile) {
+        this.companyProfile = companyProfile;
     }
 }

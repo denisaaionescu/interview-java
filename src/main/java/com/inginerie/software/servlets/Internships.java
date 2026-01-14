@@ -1,8 +1,10 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.ApplicationDto;
+import com.inginerie.software.common.PositionDetailsDto;
 import com.inginerie.software.common.PositionDto;
 import com.inginerie.software.common.Status;
+import com.inginerie.software.ejb.PositionBean;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -22,15 +24,45 @@ public class Internships extends HttpServlet {
     protected void doGet(HttpServletRequest request,  HttpServletResponse response)
             throws ServletException, IOException {
 //        TODO
-//        internships shall be a list with InternshipDetails objects
-//        InternshipDetails contains: id (Long), title (String), company (String), deadline (Date), status(Status enum)
 //        Internships with pending status should be first in the list
 //        After list is created, it should be filtered based on user role
 //        If user is department representative (all internships are shown)
 //        If user is student (only approved internships are shown)
 //        If user is company representative (only their internships are shown)
+//        List <PositionDetailsDto> internships = PositionBean.getAllPositionsDetails();
+//        This function retrieves all company names from the database for filtering purposes
+//        List <String> companiesNames = PositionBean.getAllCompaniesNames();
 
-//        request.setAttribute("internships", internships);
+//        MOCK DATA
+        List <String> companiesNames = new ArrayList<>();
+        companiesNames.add("TechCorp");
+        companiesNames.add("DataSolutions");
+        companiesNames.add("MarketMinds");
+        companiesNames.add("InnovateX");
+        companiesNames.add("DesignHub");
+        List <PositionDetailsDto> internships = new ArrayList<>();
+        internships.add(new PositionDetailsDto(1L, "Software Engineer Intern", "TechCorp", new Date(), Status.PENDING));
+        internships.add(new PositionDetailsDto(2L, "Data Analyst Intern", "DataSolutions", new Date(), Status.APPROVED));
+        internships.add(new PositionDetailsDto(3L, "Marketing Intern", "MarketMinds", new Date(), Status.REJECTED));
+        internships.add(new PositionDetailsDto(4L, "Product Manager Intern", "InnovateX", new Date(), Status.APPROVED));
+
+//        Mock data for pagination
+        int totalPages = 10;
+        Long currentPage;
+        if (request.getParameter("page") == null || request.getParameter("page").isEmpty()) {
+            currentPage = 1L;
+        } else {
+            currentPage = Long.parseLong(request.getParameter("page"));
+        }
+//        int totalCount = 20; // Total number of internships per page
+//        int pageSize = 2;
+//        int totalPages = (int) Math.ceil((double) totalCount / pageSize);
+
+        request.setAttribute("currentPage", currentPage);
+        request.setAttribute("totalPages", totalPages);
+
+        request.setAttribute("internships", internships);
+        request.setAttribute("companiesNames", companiesNames);
         request.getRequestDispatcher("WEB-INF/pages/internships.jsp").forward(request, response);
     }
 

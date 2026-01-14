@@ -2,40 +2,27 @@ package com.inginerie.software.entities;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
-@Table(name = "roles")
+@Table(name="roles", uniqueConstraints =
+        @UniqueConstraint(columnNames = {"user_email","role_name"}))
 public class Role {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "permissions")
-    private String permissions;
-
     @Column(name = "role_name")
     private String roleName;
 
-    @OneToMany(mappedBy = "role", orphanRemoval = true)
-    private List<User> users = new ArrayList<>();
+    @Column(name = "user_email")
+    private String userEmail;
 
-    public List<User> getUsers() {
-        return users;
+    public String getUserEmail() {
+        return userEmail;
     }
 
-    public void setUsers(List<User> users) {
-        this.users = users;
-    }
-
-    public String getPermissions() {
-        return permissions;
-    }
-
-    public void setPermissions(String permissions) {
-        this.permissions = permissions;
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
     }
 
     public String getRoleName() {

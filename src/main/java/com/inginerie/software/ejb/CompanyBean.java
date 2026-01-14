@@ -2,6 +2,7 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.entities.CompanyProfile;
+import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -19,43 +20,72 @@ public class CompanyBean {
     @PersistenceContext
     EntityManager entityManager;
 
-    public List<CompanyProfile> findAllCompanyProfiles() {
+    public List<CompanyProfileDto> findAllCompanyProfiles() {
         try {
             TypedQuery<CompanyProfile> query = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
-            return query.getResultList();
+            List <CompanyProfile> companies = query.getResultList();
+            return copyCompanyProfilesToDto(companies);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
+    public CompanyProfile findCompanyProfileById(Long id) {
+        try {
+            return entityManager.find(CompanyProfile.class, id);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    private CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
                 cp.getName(),
                 cp.getDomain(),
-                cp.getWebsite()
+                cp.getWebsite(),
+                cp.getDescription()
         );
     }
 
-    public List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
+    private List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
         List<CompanyProfileDto> dtos = new ArrayList<>();
+
         for (CompanyProfile cp : companies) {
             dtos.add(copyCompanyProfileToDto(cp));
         }
         return dtos;
     }
 
-    public void createCompanyProfile(CompanyProfile companyProfile) {
+    public void createCompanyProfile(String name, String domain, String website, String description,Long representativeId) {
         try {
-            entityManager.persist(companyProfile);
+            CompanyProfile cp = new CompanyProfile();
+            cp.setName(name);
+            cp.setDomain(domain);
+            cp.setWebsite(website);
+            cp.setDescription(description);
+
+            User user=entityManager.find(User.class, representativeId);
+            user.setCompanyProfile(cp);
+            cp.setUser(user);
+
+            entityManager.persist(cp);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public void updateCompanyProfile(CompanyProfile companyProfile) {
+    public void updateCompanyProfile(Long id, String name, String domain, String website, String description) {
         try {
-            entityManager.merge(companyProfile);
+            CompanyProfile cp = entityManager.find(CompanyProfile.class, id);
+            if (cp == null) return;
+
+            cp.setName(name);
+            cp.setDomain(domain);
+            cp.setWebsite(website);
+            cp.setDescription(description);
+
+            entityManager.merge(cp);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -72,13 +102,6 @@ public class CompanyBean {
         }
     }
 
-    public CompanyProfile findCompanyProfileById(Long id) {
-        try {
-            return entityManager.find(CompanyProfile.class, id);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
 
 
 }

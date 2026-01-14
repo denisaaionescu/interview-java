@@ -2,43 +2,53 @@ package com.inginerie.software.entities;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
-@Table(name = "students")
-public class Student {
-    @Id
-    @Column(name = "id", nullable = false)
-    private Long id;
-
-    @OneToOne(optional = false)
-    @MapsId
-    @JoinColumn(name = "user_id")
-    private User user;
-
-    @Column(name = "specialization")
-    private String specialization;
+public class Student extends User {
+    @Column(name = "major")
+    private String major;
 
     @Column(name = "year", nullable = false)
     private int year;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "file_id", unique = true)
-    private File cv;
+    @OneToMany(mappedBy = "student", orphanRemoval = true)
+    private List<File> files = new ArrayList<>();
 
-    public File getCv() {
-        return cv;
+    @OneToMany(mappedBy = "student", orphanRemoval = true)
+    private List<Application> applications = new ArrayList<>();
+
+    @Column(name = "description", length = 1000)
+    private String description;
+
+    public List<File> getFiles() {
+        return files;
     }
 
-    public void setCv(File cv) {
-        this.cv = cv;
+    public void setFiles(List<File> files) {
+        this.files = files;
     }
 
-    public String getSpecialization() {
-        return specialization;
+    public String getDescription() {
+        return description;
     }
 
-    public void setSpecialization(String specialization) {
-        this.specialization = specialization;
+    public void setDescription(String description) {
+        this.description = description;
     }
+
+    public List<Application> getApplications() {
+        return applications;
+    }
+
+    public void setApplications(List<Application> applications) {
+        this.applications = applications;
+    }
+
+    public String getMajor() {return major;}
+
+    public void setMajor(String major) {this.major = major;}
 
     public int getYear() {
         return year;
@@ -47,21 +57,4 @@ public class Student {
     public void setYear(int year) {
         this.year = year;
     }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
 }

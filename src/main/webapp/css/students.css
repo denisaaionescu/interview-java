@@ -1,34 +1,35 @@
 .table-wrapper {
     max-width: 1000px;
-    margin: 30px auto;
+    margin: 40px auto;
 }
 
 .table-header, .table-row {
     display: grid;
-    grid-template-columns: 2fr 2fr 1.5fr 1fr;
-    padding-left: 25px;
-    padding-right: 25px;
+    grid-template-columns: 2fr 2.5fr 1.5fr 1.5fr;
+    padding: 0 25px;
+    align-items: center;
 }
 
 .table-header {
     color: #888888;
-    font-size: 0.9rem;
-    margin-bottom: 10px;
-    text-transform: capitalize;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
 }
 
 .table-body {
     background-color: #1a1a1a;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
 }
 
 .table-row {
-    height: 60px;
-    align-items: center;
+    height: 70px;
     border-bottom: 1px solid #252525;
-    color: #ffffff;
-    font-size: 0.95rem;
+    transition: background-color 0.2s;
 }
 
 .table-row:last-child {
@@ -37,47 +38,11 @@
 
 .table-row:hover {
     background-color: #222222;
-    cursor: default;
-}
-
-.student-name {
-    font-weight: 500;
-}
-
-.search-container {
-    position: relative;
-    margin-bottom: 20px;
-    width: auto;
-}
-
-#student-search {
-    width: auto;
-    padding: 12px 20px 12px 45px;
-    background-color: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    color: white;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-#student-search:focus {
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
-}
-
-.search-icon {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #888;
-    pointer-events: none;
 }
 
 .student-name a {
-    color: inherit;
+    color: #ffffff;
+    font-weight: 600;
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -86,12 +51,51 @@
     color: #4facfe;
 }
 
-.search-container {
+.student-email {
+    color: #d0d0d0;
+    font-size: 0.95rem;
+}
+
+.student-major {
+    color: #d0d0d0;
+    font-size: 0.95rem;
+}
+
+.actions-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
     margin-bottom: 25px;
+}
+
+.search-box {
+    flex-grow: 1;
+    max-width: 400px;
+    position: relative;
+}
+
+#student-search {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: white;
+    transition: all 0.3s;
+}
+
+#student-search:focus {
+    border-color: #4facfe;
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
 }
 
 .filter-options {
@@ -116,10 +120,10 @@
 
 .filter-btn {
     background: #1a1a1a;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid #333;
     color: #888;
     padding: 8px 16px;
-    border-radius: 20px;
+    border-radius: 12px;
     cursor: pointer;
     transition: all 0.3s;
 }
@@ -131,11 +135,80 @@
 }
 
 .status-badge {
-    padding: 4px 12px;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: bold;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
 }
 
-.assigned { background: rgba(40, 167, 69, 0.2); color: #28a745; }
-.unassigned { background: rgba(220, 53, 69, 0.2); color: #dc3545; }
+.assigned {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.unassigned {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.actions-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.actions-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.import-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.import-label:active {
+    transform: scale(0.98);
+}
+
+#excel-upload:focus + .import-label {
+    outline: 2px solid #4facfe;
+    outline-offset: 2px;
+}
+
+.assign-delete {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.default-select {
+    background-color: #1a1a1a;
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+
+    color: #ffffff;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 12px 45px 12px 18px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+}

@@ -5,7 +5,7 @@
 
 .table-header, .table-row {
     display: grid;
-    grid-template-columns: 2.5fr 2fr 1fr;
+    grid-template-columns: 2fr 1.5fr 1.5fr;
     padding: 0 25px;
     align-items: center;
 }
@@ -40,11 +40,16 @@
 .internship-title a:hover { color: #4facfe; }
 
 .internship-company {
-    color: #adadad;
-    font-size: 0.9rem;
+    color: #d0d0d0;
+    font-size: 0.95rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.internship-date {
+    color: #d0d0d0;
+    font-size: 0.95rem;
 }
 
 .actions-container { margin-bottom: 25px; }
@@ -73,15 +78,19 @@
 }
 
 .pending-mini-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 16px;
     font-size: 0.65rem;
-    background: rgba(241, 196, 15, 0.2);
-    color: #f1c40f;
-    padding: 2px 6px;
-    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
     margin-left: 10px;
     vertical-align: middle;
-    text-transform: uppercase;
-    font-weight: bold;
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
 }
 
 .actions-container {
@@ -101,16 +110,20 @@
 .add-btn {
     background-color: #1a1a1a;
     border: 1px solid #333;
-    border-radius: 10px;
+    border-radius: 12px;
     color: white;
-    padding: 10px 20px;
-    font-size: 0.95rem;
-    font-weight: 500;
+    padding: 12px 20px;
     text-decoration: none;
-    display: flex;
-    align-items: center;
     transition: all 0.3s ease;
     cursor: pointer;
+}
+
+.add-btn-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
 .add-btn:hover {

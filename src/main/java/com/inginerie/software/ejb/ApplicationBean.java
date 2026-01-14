@@ -1,7 +1,11 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.ApplicationDto;
+import com.inginerie.software.common.Status;
 import com.inginerie.software.entities.Application;
+import com.inginerie.software.entities.Message;
+import com.inginerie.software.entities.Position;
+import com.inginerie.software.entities.Student;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -9,6 +13,7 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -40,20 +45,18 @@ public class ApplicationBean {
     }
 
     private ApplicationDto copyApplicationToDto(Application app) {
-        String studentName = app.getStudent() != null && app.getStudent().getUser() != null
-                ? app.getStudent().getUser().getFirstname() + " " + app.getStudent().getUser().getLastname()
-                : null;
-
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
+        Status applicationStatus = app.getStatus();
 
         return new ApplicationDto(
                 app.getId(),
-                studentName,
                 positionTitle,
                 app.getStatus(),
                 app.getInterviewSummary(),
                 app.getFinalGrade(),
-                app.getApplicationDate()
+                app.getApplicationDate(),
+                null,
+                null
         );
     }
 
@@ -65,16 +68,87 @@ public class ApplicationBean {
         return dtos;
     }
 
-    public void createApplication(Application app) {
+    public void createApplication(Long positionId, Long studentId, Integer finalGrade,
+                                  String interviewSummary, Status status, Date applicationDate,
+                                  List<Long> messageIds) {
         try {
+            if (positionId == null || studentId == null) {
+                throw new EJBException("positionId and studentId are required");
+            }
+
+            Application app = new Application();
+
+            Position position = entityManager.find(Position.class, positionId);
+            if (position == null) {
+                throw new EJBException("Position not found with ID: " + positionId);
+            }
+            app.setPosition(position);
+
+            Student student = entityManager.find(Student.class, studentId);
+            if (student == null) {
+                throw new EJBException("Student not found with ID: " + studentId);
+            }
+            app.setStudent(student);
+
+            app.setFinalGrade(finalGrade);
+            app.setInterviewSummary(interviewSummary);
+            app.setStatus(status);
+            app.setApplicationDate(applicationDate);
+
+            if (messageIds != null && !messageIds.isEmpty()) {
+                List<Message> msgs = new ArrayList<>();
+                for (Long mid : messageIds) {
+                    Message m = entityManager.find(Message.class, mid);
+                    if (m != null) msgs.add(m);
+                }
+                app.setMessages(msgs);
+            }
+
             entityManager.persist(app);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public void updateApplication(Application app) {
+    public void updateApplication(Long applicationId, Long positionId, Long studentId, Integer finalGrade,
+                                  String interviewSummary, Status status, Date applicationDate,
+                                  List<Long> messageIds) {
         try {
+            Application app = entityManager.find(Application.class, applicationId);
+            if (app == null) {
+                throw new EJBException("Application not found with ID: " + applicationId);
+            }
+
+            if (positionId != null) {
+                Position position = entityManager.find(Position.class, positionId);
+                if (position == null) {
+                    throw new EJBException("Position not found with ID: " + positionId);
+                }
+                app.setPosition(position);
+            }
+
+            if (studentId != null) {
+                Student student = entityManager.find(Student.class, studentId);
+                if (student == null) {
+                    throw new EJBException("Student not found with ID: " + studentId);
+                }
+                app.setStudent(student);
+            }
+
+            app.setFinalGrade(finalGrade);
+            app.setInterviewSummary(interviewSummary);
+            app.setStatus(status);
+            app.setApplicationDate(applicationDate);
+
+            if (messageIds != null) {
+                List<Message> msgs = new ArrayList<>();
+                for (Long mid : messageIds) {
+                    Message m = entityManager.find(Message.class, mid);
+                    if (m != null) msgs.add(m);
+                }
+                app.setMessages(msgs);
+            }
+
             entityManager.merge(app);
         } catch (Exception ex) {
             throw new EJBException(ex);

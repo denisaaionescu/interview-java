@@ -1,16 +1,26 @@
 package com.inginerie.software.common;
 
-public class CompanyProfileDto {
-    public Long id;
-    public String name;
-    public String domain;
-    public String website;
+public class  CompanyProfileDto {
+    private Long id;
+    private String name;
+    private String domain;
+    private String website;
+    private String description;
 
-    public CompanyProfileDto(Long id, String name, String website, String domain) {
+    public CompanyProfileDto(Long id, String name, String website, String domain,String description) {
         this.id = id;
         this.name = name;
         this.website = website;
         this.domain = domain;
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Long getId() {

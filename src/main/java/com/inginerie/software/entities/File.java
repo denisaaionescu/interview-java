@@ -10,6 +10,7 @@ public class File {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Column(name = "file_type")
     private String fileType;
 
     @Lob
@@ -19,6 +20,18 @@ public class File {
     @Column(name = "filename")
     private String filename;
 
+    @ManyToOne
+    @JoinColumn(name = "student_id")
+    private Student student;
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public void setStudent(Student student) {
+        this.student = student;
+    }
+
     public String getFileType() {
         return fileType;
     }
@@ -26,9 +39,6 @@ public class File {
     public void setFileType(String fileType) {
         this.fileType = fileType;
     }
-
-    @OneToOne(mappedBy = "cv")
-    private Student student;
 
     public byte[] getContent() {
         return content;
