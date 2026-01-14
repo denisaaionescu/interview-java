@@ -15,6 +15,10 @@ import java.util.List;
 @WebServlet(name = "Students", value = "/Students")
 public class Students extends HttpServlet {
 
+    private static final int PAGE_SIZE = 10;
+    private static final int DEFAULT_PAGE = 1;
+    private static final int MIN_PAGE = 1;
+
     @Inject
     StudentBean studentBean;
 
@@ -22,23 +26,23 @@ public class Students extends HttpServlet {
     protected void doGet(HttpServletRequest request,  HttpServletResponse response)
         throws ServletException, IOException {
 
-        int pageSize = 10;
-        int currentPage = 1;
+        int pageSize = PAGE_SIZE;
+        int currentPage = DEFAULT_PAGE;
 
         String pageParam = request.getParameter("page");
         if (pageParam != null && !pageParam.isEmpty()) {
             try {
                 currentPage = Integer.parseInt(pageParam);
-                if (currentPage < 1) {
-                    currentPage = 1;
+                if (currentPage < MIN_PAGE) {
+                    currentPage = DEFAULT_PAGE;
                 }
             } catch (NumberFormatException e) {
-                currentPage = 1;
+                currentPage = DEFAULT_PAGE;
             }
         }
 
-        long totalCount = studentBean.countAllStudents();
-        int totalPages = (int) Math.ceil((double) totalCount / pageSize);
+        long studentCount = studentBean.countAllStudents();
+        int totalPages = (int) Math.ceil((double) studentCount / pageSize);
 
         if (currentPage > totalPages && totalPages > 0) {
             currentPage = totalPages;
@@ -48,7 +52,7 @@ public class Students extends HttpServlet {
 
         request.setAttribute("totalPages", totalPages);
         request.setAttribute("currentPage", currentPage);
-        request.setAttribute("totalCount", totalCount);
+        request.setAttribute("studentCount", studentCount);
         request.setAttribute("students", students);
 
         request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);

@@ -38,7 +38,7 @@ public class CompanyBean {
         }
     }
 
-    public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
+    private CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
                 cp.getName(),
@@ -48,18 +48,11 @@ public class CompanyBean {
         );
     }
 
-    public List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
+    private List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
         List<CompanyProfileDto> dtos = new ArrayList<>();
 
         for (CompanyProfile cp : companies) {
-            CompanyProfileDto dto = new CompanyProfileDto(
-                    cp.getId(),
-                    cp.getName(),
-                    cp.getDomain(),
-                    cp.getWebsite(),
-                    cp.getDescription()
-            );
-            dtos.add(dto);
+            dtos.add(copyCompanyProfileToDto(cp));
         }
         return dtos;
     }
