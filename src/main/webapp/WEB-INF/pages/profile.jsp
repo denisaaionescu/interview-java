@@ -8,7 +8,7 @@
 
     <div class="container">
         <c:choose>
-            <c:when test="${profile.student != null}">
+            <c:when test="${pageContext.request.isUserInRole('STUDENT')}">
                 <div class="profile-header profile-header-student">
                     <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
                         <label class="profile-photo" for="photoInput">
@@ -24,7 +24,7 @@
                         <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
                         <div class="profile-subtitle">${profile.user.email}</div>
                     </div>
-                        <c:if test="${pageContext.request.isUserInRole('STUDENT')}">
+                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
                             <t:button type="delete" text="Delete" link="Students"/>
                         </c:if>
                     </div>
