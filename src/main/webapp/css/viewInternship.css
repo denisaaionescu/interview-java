@@ -313,8 +313,13 @@
 }
 .accept{
     background-color: #006400;
-
+    border:0;
+}
+.reject{
+    background-color: #fbbf24;
+    border:0;
 }
 .delete{
     background-color: #8B0000;
+    border:0;
 }
