@@ -1,8 +1,6 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.StudentCreationDto;
-import com.inginerie.software.common.StudentDetailsDto;
-import com.inginerie.software.common.StudentDto;
 import com.inginerie.software.ejb.StudentBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -13,8 +11,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import org.apache.poi.ss.usermodel.*;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 
 import java.io.IOException;
 import java.io.InputStream;
