@@ -489,3 +489,9 @@ a.item-title:hover {
     border-color: rgba(255, 255, 255, 0.5);
     color:white;
 }
+.title-button{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+}

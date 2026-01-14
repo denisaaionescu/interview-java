@@ -28,11 +28,13 @@
             <c:otherwise>
                 <div class="profile-header profile-header-company">
                     <div class="profile-header-left">
+                        <div class="title-button">
                         <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
+                        <t:button text="Edit profile" link="EditCompanyProfile" type="edit-profile-btn"/>
+                            </div>
                         <div class="profile-subtitle">${profile.user.companyProfile.domain}</div>
                     </div>
-                    <t:button text="Edit profile" link="EditCompanyProfile" type="edit-profile-btn"/>
-<%--                    <a href="${pageContext.request.contextPath}/EditCompanyProfile" class="edit-profile-btn">Edit</a>--%>
+
                 </div>
             </c:otherwise>
         </c:choose>
