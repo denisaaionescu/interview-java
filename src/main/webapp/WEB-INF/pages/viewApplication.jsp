@@ -16,28 +16,32 @@
                 <section class="messages-container">
                     <h2 class="section-title">Conversation</h2>
                     <div class="messages-list">
-                        <c:forEach var="msg" items="${application.messages}">
-                            <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
-                                <div class="message-bubble">
-                                    <p>${msg.content}</p>
-                                    <span class="message-time">
-                                    <fmt:formatDate value="${msg.sentDate}" pattern="HH:mm"/>
-                                </span>
+                        <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')} == false">
+                            <c:forEach var="msg" items="${application.messages}">
+                                <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
+                                    <div class="message-bubble">
+                                        <p>${msg.content}</p>
+                                        <span class="message-time">
+                                        <fmt:formatDate value="${msg.sentDate}" pattern="HH:mm"/>
+                                    </span>
+                                    </div>
                                 </div>
-                            </div>
-                        </c:forEach>
+                            </c:forEach>
+                        </c:if>
                     </div>
 
                     <form class="chat-input-area" method="POST" action="${pageContext.request.contextPath}/SendMessage">
                         <input type="hidden" name="applicationId" value="${application.id}">
-                        <textarea name="messageContent" placeholder="Write a message..." required></textarea>
-                        <button type="submit" class="send-btn"
-                                <c:if test="${pageContext.request.isUserInRole('STUDENT') && empty application.messages}">
-                                    disabled title="Students cannot start the conversation"
-                                </c:if>
-                        >
-                            Send
-                        </button>
+                        <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')} == false">
+                            <textarea name="messageContent" placeholder="Write a message..." required></textarea>
+                            <button type="submit" class="send-btn"
+                                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && empty application.messages}">
+                                        disabled title="Students cannot start the conversation"
+                                    </c:if>
+                            >
+                                Send
+                            </button>
+                        </c:if>
                     </form>
                 </section>
             </main>
