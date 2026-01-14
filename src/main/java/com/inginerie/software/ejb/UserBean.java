@@ -1,11 +1,14 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
+import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -21,6 +24,12 @@ public class UserBean {
     @PersistenceContext
     EntityManager entityManager;
 
+    @Inject
+    CompanyBean companyBean;
+
+    @Inject
+    PasswordBean passwordBean;
+
     public List<UserDto> findAllUsers() {
         LOG.info("findAllUsers");
         try {
@@ -28,6 +37,43 @@ public class UserBean {
                     entityManager.createQuery("SELECT u FROM User u", User.class);
             List<User> users = typedQuery.getResultList();
             return copyUsersToDto(users);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public List<UserDto> findAllUsersWithCompanyProfile() {
+        LOG.info("findAllUsersWithCompanyProfile");
+        try {
+            TypedQuery<User> typedQuery =
+                    entityManager.createQuery("SELECT u FROM User u WHERE u.companyProfile IS NOT NULL ORDER BY u.status, u.companyProfile.name", User.class);
+            List<User> users = typedQuery.getResultList();
+            return copyUsersToDto(users);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public List<UserDto> findAllUsersWithCompanyProfilePaginated(int page, int pageSize) {
+        LOG.info("findAllUsersWithCompanyProfilePaginated - page: " + page + ", pageSize: " + pageSize);
+        try {
+            TypedQuery<User> typedQuery =
+                    entityManager.createQuery("SELECT u FROM User u WHERE u.companyProfile IS NOT NULL ORDER BY u.status, u.companyProfile.name", User.class);
+            typedQuery.setFirstResult((page - 1) * pageSize);
+            typedQuery.setMaxResults(pageSize);
+            List<User> users = typedQuery.getResultList();
+            return copyUsersToDto(users);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public long countAllUsersWithCompanyProfile() {
+        LOG.info("countAllUsersWithCompanyProfile");
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT COUNT(u) FROM User u WHERE u.companyProfile IS NOT NULL", Long.class);
+            return query.getSingleResult();
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -55,13 +101,25 @@ public class UserBean {
         List<UserDto> userDtos = new ArrayList<>();
 
         for (User user : users) {
+            CompanyProfileDto companyProfileDto = null;
+            if (user.getCompanyProfile() != null) {
+                CompanyProfile cp = user.getCompanyProfile();
+                companyProfileDto = new CompanyProfileDto(
+                        cp.getId(),
+                        cp.getName(),
+                        cp.getDomain(),
+                        cp.getWebsite(),
+                        cp.getDescription()
+                );
+            }
+
             UserDto userDto = new UserDto(
                     user.getId(),
                     user.getFirstName(),
                     user.getLastName(),
                     user.getEmail(),
                     user.getStatus(),
-                    null
+                    companyProfileDto
             );
             userDtos.add(userDto);
         }
@@ -69,22 +127,35 @@ public class UserBean {
         return userDtos;
     }
 
-    public void createUser(String firstName, String lastName, String email, String passwordHash, Long companyProfileId, Status status) {
+    private void assignRoleToUser(String userEmail, String role) {
+        LOG.info("assignRoleToUser");
+        Role userRole = new Role();
+        userRole.setUserEmail(userEmail);
+        userRole.setRoleName(role);
+        entityManager.persist(userRole);
+    }
+
+    public void createUser(String firstName, String lastName, String email, String password, CompanyProfileDto companyProfileDto, Status status, String role) {
         try {
             User user = new User();
             user.setFirstName(firstName);
             user.setLastName(lastName);
             user.setEmail(email);
-            user.setPasswordHash(passwordHash);
-
-            if (companyProfileId != null) {
-                CompanyProfile companyProfile = entityManager.find(CompanyProfile.class, companyProfileId);
-                user.setCompanyProfile(companyProfile);
-            }
-
+            user.setPasswordHash(passwordBean.convertToSha256(password));
             user.setStatus(status);
 
             entityManager.persist(user);
+
+            if (companyProfileDto != null) {
+                entityManager.flush();
+                companyBean.createCompanyProfile(companyProfileDto.getName(),
+                        companyProfileDto.getDomain(),
+                        companyProfileDto.getWebsite(),
+                        companyProfileDto.getDescription(),
+                        user.getId());
+            }
+
+            assignRoleToUser(email, role);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
