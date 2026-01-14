@@ -14,8 +14,11 @@
                     <div class="accept-delete">
                         <c:if test="${internship.internshipDetails.status == 'PENDING'}">
                             <t:button type="accept" text="Accept Position" link="Internships"/>
+                            <t:button type="reject" text="Reject Position" link="Internships"/>
                         </c:if>
+                        <c:if test="${internship.internshipDetails.status == 'APPROVED'}">
                         <t:button type="delete" text="Delete Position" link="Internships"/>
+                        </c:if>
                     </div>
                 </c:if>
             </div>
