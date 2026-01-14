@@ -20,10 +20,11 @@ public class CompanyBean {
     @PersistenceContext
     EntityManager entityManager;
 
-    public List<CompanyProfile> findAllCompanyProfiles() {
+    public List<CompanyProfileDto> findAllCompanyProfiles() {
         try {
             TypedQuery<CompanyProfile> query = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
-            return query.getResultList();
+            List <CompanyProfile> companies = query.getResultList();
+            return copyCompanyProfilesToDto(companies);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -37,17 +38,7 @@ public class CompanyBean {
         }
     }
 
-    public CompanyProfile findCompanyProfileByName(String name) {
-        try {
-            return entityManager.createQuery("Select c.id from CompanyProfile c where c.name = :name", CompanyProfile.class)
-                    .setParameter("name", name)
-                    .getSingleResult();
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
+    private CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
                 cp.getName(),
@@ -57,15 +48,16 @@ public class CompanyBean {
         );
     }
 
-    public List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
+    private List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
         List<CompanyProfileDto> dtos = new ArrayList<>();
+
         for (CompanyProfile cp : companies) {
             dtos.add(copyCompanyProfileToDto(cp));
         }
         return dtos;
     }
 
-    public void createCompanyProfile(String name, String domain, String website, String description, Long representativeId) {
+    public void createCompanyProfile(String name, String domain, String website, String description,Long representativeId) {
         try {
             CompanyProfile cp = new CompanyProfile();
             cp.setName(name);
@@ -73,7 +65,7 @@ public class CompanyBean {
             cp.setWebsite(website);
             cp.setDescription(description);
 
-            User user = entityManager.find(User.class, representativeId);
+            User user=entityManager.find(User.class, representativeId);
             user.setCompanyProfile(cp);
             cp.setUser(user);
 
