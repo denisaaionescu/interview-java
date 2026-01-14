@@ -2,13 +2,30 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<jsp:useBean id="now" class="java.util.Date"/>
 
 <t:pageTemplateWithMenu cssFilename="viewInternship">
 
     <div class="container">
         <div class="internship-header">
-            <h1 class="internship-title">${internship.internshipDetails.title}</h1>
-            <div class="company-name">at ${internship.companyRepresentative.companyProfile.name}</div>
+            <div class="title-buttons-container">
+                <h1 class="internship-title">${internship.internshipDetails.title}</h1>
+                <c:if test="${pageContext.request.isUserInRole('ADMIN')}">
+                    <div class="accept-delete">
+                        <c:if test="${internship.internshipDetails.status == 'PENDING'}">
+                            <t:button type="accept" text="Accept Position" link="Internships"/>
+                            <t:button type="reject" text="Reject Position" link="Internships"/>
+                        </c:if>
+                        <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
+                        <t:button type="delete" text="Delete Position" link="Internships"/>
+                        </c:if>
+                    </div>
+                </c:if>
+            </div>
+            <div class="company-name">
+                at ${internship.companyRepresentative.companyProfile.name}
+                <span class="position-status status-${internship.internshipDetails.status}">${internship.internshipDetails.status}</span>
+            </div>
         </div>
 
         <div class="content-grid">
@@ -41,7 +58,7 @@
                                         <div class="application-card">
                                             <div class="app-info-group">
                                                 <span class="student-name-link">
-                                                    ${app.fullName}
+                                                        ${app.fullName}
                                                 </span>
                                                 <div class="application-meta">
                                                     <span class="app-date">
@@ -55,7 +72,7 @@
                                             </div>
 
                                             <a href="ViewApplication?id=${app.id}" class="view-app-btn">
-                                                View Details
+                                                View Application
                                             </a>
                                         </div>
 
@@ -117,8 +134,9 @@
                             </a>
                         </span>
                     </div>
-
-                    <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}" class="apply-btn">Apply Now</a>
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.internshipDetails.applicationDeadline.time}">
+                        <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}" class="apply-btn">Apply Now</a>
+                    </c:if>
                 </div>
             </aside>
         </div>

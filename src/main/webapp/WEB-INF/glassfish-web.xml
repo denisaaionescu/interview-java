@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<glassfish-web-app>
+    <security-role-mapping>
+        <role-name>ADMIN</role-name>
+        <group-name>ADMIN</group-name>
+    </security-role-mapping>
+    <security-role-mapping>
+        <role-name>STUDENT</role-name>
+        <group-name>STUDENT</group-name>
+    </security-role-mapping>
+    <security-role-mapping>
+        <role-name>COMPANY_REPRESENTATIVE</role-name>
+        <group-name>COMPANY_REPRESENTATIVE</group-name>
+    </security-role-mapping>
+    <security-role-mapping>
+        <role-name>DEPARTMENT_REPRESENTATIVE</role-name>
+        <group-name>DEPARTMENT_REPRESENTATIVE</group-name>
+    </security-role-mapping>
+</glassfish-web-app>

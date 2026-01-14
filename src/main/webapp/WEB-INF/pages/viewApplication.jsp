@@ -1,4 +1,4 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html" pageEncoding="UTF-8" %>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -16,22 +16,32 @@
                 <section class="messages-container">
                     <h2 class="section-title">Conversation</h2>
                     <div class="messages-list">
-                        <c:forEach var="msg" items="${application.messages}">
-                            <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
-                                <div class="message-bubble">
-                                    <p>${msg.content}</p>
-                                    <span class="message-time">
-                                    <fmt:formatDate value="${msg.sentDate}" pattern="HH:mm"/>
-                                </span>
+                        <c:if test="${!pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                            <c:forEach var="msg" items="${application.messages}">
+                                <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
+                                    <div class="message-bubble">
+                                        <p>${msg.content}</p>
+                                        <span class="message-time">
+                                            <fmt:formatDate value="${msg.sentDate}" pattern="HH:mm"/>
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                        </c:forEach>
+                            </c:forEach>
+                        </c:if>
                     </div>
 
                     <form class="chat-input-area" method="POST" action="${pageContext.request.contextPath}/SendMessage">
                         <input type="hidden" name="applicationId" value="${application.id}">
-                        <textarea name="messageContent" placeholder="Write a message..." required></textarea>
-                        <button type="submit" class="send-btn">Send</button>
+                        <c:if test="${!pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                            <textarea name="messageContent" placeholder="Write a message..." required></textarea>
+                            <button type="submit" class="send-btn"
+                                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && empty application.messages}">
+                                        disabled title="Students cannot start the conversation"
+                                    </c:if>
+                            >
+                                Send
+                            </button>
+                        </c:if>
                     </form>
                 </section>
             </main>
@@ -71,19 +81,23 @@
                                 <p class="detail-value">${application.student.description}</p>
                             </div>
 
-                            <%--TODO: link for cv--%>
+                                <%--TODO: link for cv--%>
                             <div class="detail-item">
                                 <label>CV</label>
-                                <p class="detail-value file-link"><a href="${pageContext.request.contextPath}/DownloadCV?studentId=${user.id}">Download CV</a></p>
+                                <p class="detail-value file-link"><a
+                                        href="${pageContext.request.contextPath}/DownloadCV?studentId=${user.id}">Download
+                                    CV</a></p>
                             </div>
 
                             <div class="detail-item">
                                 <label>APPLICATION DATE</label>
-                                <p class="detail-value"><fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/></p>
+                                <p class="detail-value"><fmt:formatDate value="${application.applicationDate}"
+                                                                        pattern="dd MMM yyyy"/></p>
                             </div>
 
                             <div class="detail-item">
-                                <form class="decision-actions" method="POST" action="${pageContext.request.contextPath}/ViewApplication">
+                                <form class="decision-actions" method="POST"
+                                      action="${pageContext.request.contextPath}/ViewApplication">
                                     <input type="hidden" name="applicationId" value="${application.id}">
 
                                     <div class="detail-item">
@@ -91,11 +105,12 @@
                                         <c:choose>
                                             <c:when test="${application.interviewSummary != null}">
                                                 <p class="summary-text">${application.interviewSummary}</p>
-                                                <input type="hidden" name="interviewSummary" value="${application.interviewSummary}">
+                                                <input type="hidden" name="interviewSummary"
+                                                       value="${application.interviewSummary}">
                                             </c:when>
                                             <c:otherwise>
                                                 <textarea name="interviewSummary" class="dark-textarea"
-                                                    placeholder="Type interview notes..." required></textarea>
+                                                          placeholder="Type interview notes..." required></textarea>
                                             </c:otherwise>
                                         </c:choose>
                                     </div>
@@ -105,7 +120,8 @@
                                         <c:choose>
                                             <c:when test="${application.finalGrade != null}">
                                                 <p class="grade-text">${application.finalGrade} / 10</p>
-                                                <input type="hidden" name="finalGrade" value="${application.finalGrade}">
+                                                <input type="hidden" name="finalGrade"
+                                                       value="${application.finalGrade}">
                                             </c:when>
                                             <c:otherwise>
                                                 <input type="number" name="finalGrade" class="dark-input"
@@ -141,7 +157,8 @@
 
                             <div class="detail-item">
                                 <label>APPLICATION DATE</label>
-                                <p class="detail-value"><fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/></p>
+                                <p class="detail-value"><fmt:formatDate value="${application.applicationDate}"
+                                                                        pattern="dd MMM yyyy"/></p>
                             </div>
 
                             <div class="detail-item">

@@ -19,19 +19,35 @@
                         </label>
                         <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput" onchange="document.getElementById('photoForm').submit();">
                     </form>
+                    <div class="den">
                     <div class="profile-info">
                         <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
                         <div class="profile-subtitle">${profile.user.email}</div>
+                    </div>
+                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
+                            <t:button type="delete" text="Delete" link="Students"/>
+                        </c:if>
                     </div>
                 </div>
             </c:when>
             <c:otherwise>
                 <div class="profile-header profile-header-company">
                     <div class="profile-header-left">
-                        <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
+                        <div class="title-button">
+                            <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
+                            <div class="profile-actions">
+                                <c:if test="${pageContext.request.isUserInRole('ADMIN') && profile.user.status == 'PENDING'}">
+                                    <t:button type="accept" text="Accept" link="Profile"/>
+                                    <t:button type="reject" text="Reject" link="Profile"/>
+                                </c:if>
+                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
+                                    <t:button type="delete" text="Delete" link="Companies"/>
+                                    <t:button text="Edit profile" link="EditCompanyProfile" type="edit"/>
+                                </c:if>
+                            </div>
+                        </div>
                         <div class="profile-subtitle">${profile.user.companyProfile.domain}</div>
                     </div>
-                    <a href="${pageContext.request.contextPath}/EditCompanyProfile" class="edit-profile-btn">Edit</a>
                 </div>
             </c:otherwise>
         </c:choose>
@@ -107,7 +123,7 @@
                                                                 ${position.title}
                                                         </a>
                                                         <span class="status-badge status-${position.status}">
-                                                            ${position.status}
+                                                                ${position.status}
                                                         </span>
                                                     </div>
                                                     <div class="item-meta">
