@@ -1,5 +1,6 @@
 package com.inginerie.software.servlets;
 
+import com.inginerie.software.common.PositionDetailsDto;
 import com.inginerie.software.common.StudentDetailsDto;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -37,11 +38,19 @@ public class Students extends HttpServlet {
 //        request.setAttribute("totalPages", totalPages);
 //        request.setAttribute("currentPage", currentPage);
 
+        List<PositionDetailsDto> internships = new ArrayList<>();
+        internships.add(new PositionDetailsDto(1L, "Software Developer Intern", "Tech Solutions", null, null));
+        internships.add(new PositionDetailsDto(2L, "Web Developer Intern", "Web Innovators", null, null));
+
+        request.setAttribute("internships", internships);
         request.setAttribute("students", students);
         request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {}
+        throws ServletException, IOException {
+//        TODO: delete selected students
+        response.sendRedirect(request.getContextPath() + "/Students");
+    }
 }
