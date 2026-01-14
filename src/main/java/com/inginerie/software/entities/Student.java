@@ -13,15 +13,22 @@ public class Student extends User {
     @Column(name = "year", nullable = false)
     private int year;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "file_id", unique = true)
-    private File cv;
+    @OneToMany(mappedBy = "student", orphanRemoval = true)
+    private List<File> files = new ArrayList<>();
 
     @OneToMany(mappedBy = "student", orphanRemoval = true)
     private List<Application> applications = new ArrayList<>();
 
     @Column(name = "description", length = 1000)
     private String description;
+
+    public List<File> getFiles() {
+        return files;
+    }
+
+    public void setFiles(List<File> files) {
+        this.files = files;
+    }
 
     public String getDescription() {
         return description;
@@ -37,14 +44,6 @@ public class Student extends User {
 
     public void setApplications(List<Application> applications) {
         this.applications = applications;
-    }
-
-    public File getCv() {
-        return cv;
-    }
-
-    public void setCv(File cv) {
-        this.cv = cv;
     }
 
     public String getMajor() {return major;}

@@ -1,0 +1,44 @@
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    justify-content: center;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    width: fit-content;
+    margin: 40px auto;
+}
+
+.page-item {
+    margin: 0;
+    display: flex;
+}
+.page-item:not(:last-child) {
+    border-right: 1px solid #333;
+}
+
+.page-link {
+    display: block;
+    padding: 10px 20px;
+    background-color: #252525;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.page-link:hover {
+    background-color: #222222;
+}
+
+.page-item.active .page-link {
+    background-color: white;
+    color: black;
+}
+
+.page-item.disabled .page-link {
+    background-color: #0a0a0a;
+    color: #444;
+    pointer-events: none;
+}

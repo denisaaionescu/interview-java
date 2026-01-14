@@ -46,6 +46,21 @@ public class Internships extends HttpServlet {
         internships.add(new PositionDetailsDto(3L, "Marketing Intern", "MarketMinds", new Date(), Status.REJECTED));
         internships.add(new PositionDetailsDto(4L, "Product Manager Intern", "InnovateX", new Date(), Status.APPROVED));
 
+//        Mock data for pagination
+        int totalPages = 10;
+        Long currentPage;
+        if (request.getParameter("page") == null || request.getParameter("page").isEmpty()) {
+            currentPage = 1L;
+        } else {
+            currentPage = Long.parseLong(request.getParameter("page"));
+        }
+//        int totalCount = 20; // Total number of internships per page
+//        int pageSize = 2;
+//        int totalPages = (int) Math.ceil((double) totalCount / pageSize);
+
+        request.setAttribute("currentPage", currentPage);
+        request.setAttribute("totalPages", totalPages);
+
         request.setAttribute("internships", internships);
         request.setAttribute("companiesNames", companiesNames);
         request.getRequestDispatcher("WEB-INF/pages/internships.jsp").forward(request, response);

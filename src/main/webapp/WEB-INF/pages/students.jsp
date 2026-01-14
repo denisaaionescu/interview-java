@@ -61,6 +61,8 @@
             <t:button text="Export Grades" link="ExportStudentsGrades" />
         </div>
 
+        <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}" />
     </div>
+
 
 </t:pageTemplateWithMenu>
