@@ -31,7 +31,8 @@
                         <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
                         <div class="profile-subtitle">${profile.user.companyProfile.domain}</div>
                     </div>
-                    <a href="${pageContext.request.contextPath}/EditCompanyProfile" class="edit-profile-btn">Edit</a>
+                    <t:button text="Edit profile" link="EditCompanyProfile" type="edit-profile-btn"/>
+<%--                    <a href="${pageContext.request.contextPath}/EditCompanyProfile" class="edit-profile-btn">Edit</a>--%>
                 </div>
             </c:otherwise>
         </c:choose>

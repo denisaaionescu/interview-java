@@ -57,11 +57,9 @@ public class Profile extends HttpServlet {
 //  3. Verifici rolul: currentUser.getRole()
 //  4. Încarci profilul corespunzător din baza de date folosind Bean-uri
 //
-        String profileType = request.getParameter("type");
-
         ProfileDto profile;
 
-        if ("company".equals(profileType)) {
+        if (request.isUserInRole("COMPANY_REPRESENTATIVE")) {
             profile = createCompanyProfile();
         } else {
             profile = createStudentProfile();
