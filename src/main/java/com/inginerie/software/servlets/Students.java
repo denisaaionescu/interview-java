@@ -50,7 +50,9 @@ public class Students extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
         throws ServletException, IOException {
-//        TODO: delete selected students
+//        TODO: delete or assign to internship selected students
+//        retrieve action from request (delete or assign)
+//        String action = request.getParameter("action");
         response.sendRedirect(request.getContextPath() + "/Students");
     }
 }
