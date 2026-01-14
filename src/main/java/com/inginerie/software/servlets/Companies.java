@@ -22,9 +22,35 @@ public class Companies extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        List<UserDto> companiesRepresentatives = userBean.findAllUsersWithCompanyProfile();
+        int pageSize = 10;
+        int currentPage = 1;
 
+        String pageParam = request.getParameter("page");
+        if (pageParam != null && !pageParam.isEmpty()) {
+            try {
+                currentPage = Integer.parseInt(pageParam);
+                if (currentPage < 1) {
+                    currentPage = 1;
+                }
+            } catch (NumberFormatException e) {
+                currentPage = 1;
+            }
+        }
+
+        long totalCount = userBean.countAllUsersWithCompanyProfile();
+        int totalPages = (int) Math.ceil((double) totalCount / pageSize);
+
+        if (currentPage > totalPages && totalPages > 0) {
+            currentPage = totalPages;
+        }
+
+        List<UserDto> companiesRepresentatives = userBean.findAllUsersWithCompanyProfilePaginated(currentPage, pageSize);
+
+        request.setAttribute("totalPages", totalPages);
+        request.setAttribute("currentPage", currentPage);
+        request.setAttribute("totalCount", totalCount);
         request.setAttribute("companiesRepresentatives", companiesRepresentatives);
+
         request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);
     }
 

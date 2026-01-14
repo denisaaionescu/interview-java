@@ -46,6 +46,31 @@ public class UserBean {
         }
     }
 
+    public List<UserDto> findAllUsersWithCompanyProfilePaginated(int page, int pageSize) {
+        LOG.info("findAllUsersWithCompanyProfilePaginated - page: " + page + ", pageSize: " + pageSize);
+        try {
+            TypedQuery<User> typedQuery =
+                    entityManager.createQuery("SELECT u FROM User u WHERE u.companyProfile IS NOT NULL ORDER BY u.status, u.companyProfile.name", User.class);
+            typedQuery.setFirstResult((page - 1) * pageSize);
+            typedQuery.setMaxResults(pageSize);
+            List<User> users = typedQuery.getResultList();
+            return copyUsersToDto(users);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public long countAllUsersWithCompanyProfile() {
+        LOG.info("countAllUsersWithCompanyProfile");
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT COUNT(u) FROM User u WHERE u.companyProfile IS NOT NULL", Long.class);
+            return query.getSingleResult();
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
     public UserDto findUserById(Long id) {
         try {
             User u = entityManager.find(User.class, id);
