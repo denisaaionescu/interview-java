@@ -1,7 +1,7 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.ApplicationDetailsDto;
-import com.inginerie.software.common.FileDto;
+import com.inginerie.software.common.Status;
+import com.inginerie.software.common.StudentDetailsDto;
 import com.inginerie.software.common.StudentDto;
 
 import com.inginerie.software.entities.Application;
@@ -35,6 +35,42 @@ public class StudentBean {
         }
     }
 
+    public List<StudentDetailsDto> findAllStudentsDetails() {
+        LOG.info("findAllStudentsDetails");
+        try {
+            TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
+            List<Student> students = query.getResultList();
+            return copyStudentsToDetailsDto(students);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public List<StudentDetailsDto> findAllStudentsDetailsPaginated(int page, int pageSize) {
+        LOG.info("findAllStudentsDetailsPaginated - page: " + page + ", pageSize: " + pageSize);
+        try {
+            TypedQuery<Student> query =
+                    entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
+            query.setFirstResult((page - 1) * pageSize);
+            query.setMaxResults(pageSize);
+            List<Student> students = query.getResultList();
+            return copyStudentsToDetailsDto(students);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public long countAllStudents() {
+        LOG.info("countAllStudents");
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT COUNT(s) FROM Student s", Long.class);
+            return query.getSingleResult();
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
     public StudentDto findStudentById(Long id) {
         try {
             Student student = entityManager.find(Student.class, id);
@@ -62,6 +98,31 @@ public class StudentBean {
                 student.getMajor(),
                 null,
                 null
+        );
+    }
+
+    private List<StudentDetailsDto> copyStudentsToDetailsDto(List<Student> students) {
+        List<StudentDetailsDto> dtos = new ArrayList<>();
+        for (Student student : students) {
+            dtos.add(copyStudentToDetailsDto(student));
+        }
+        return dtos;
+    }
+
+    private StudentDetailsDto copyStudentToDetailsDto(Student student) {
+        // Check if student has any applications with approved status
+        boolean hasInternship = student.getApplications().stream()
+                .anyMatch(app -> app.getStatus() != null &&
+                        app.getStatus() == Status.APPROVED);
+
+        return new StudentDetailsDto(
+                student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getEmail(),
+                student.getMajor(),
+                hasInternship,
+                student.getDescription()
         );
     }
 
