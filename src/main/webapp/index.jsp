@@ -3,10 +3,10 @@
 
 <t:pageTemplateWithMenu cssFilename="index">
     <div class="hero-section">
-        <div class="badge">Expert Designer</div>
+        <div class="badge">Internship Platform</div>
         <h1 class="hero-title">
-            Let's Build Something<br>
-            Beautiful and Functional
+            Launch Your Future<br>
+            With The Right Internship
         </h1>
     </div>
 
