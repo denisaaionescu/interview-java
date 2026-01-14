@@ -39,6 +39,7 @@ public class SignUp extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         Status status = Status.PENDING;
+        String role = "COMPANY_REPRESENTATIVE";
 
         String nameCompany = request.getParameter("companyName");
         String domain = request.getParameter("domain");
@@ -47,7 +48,7 @@ public class SignUp extends HttpServlet {
 
         CompanyProfileDto companyProfileDto = new CompanyProfileDto(null, nameCompany, website, domain, description);
 
-        userBean.createUser(firstName, lastName, email, password, companyProfileDto, status);
+        userBean.createUser(firstName, lastName, email, password, companyProfileDto, status, role);
 
         request.getRequestDispatcher("").forward(request, response);
     }
