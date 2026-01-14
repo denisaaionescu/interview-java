@@ -2,6 +2,7 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.entities.CompanyProfile;
+import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -36,6 +37,16 @@ public class CompanyBean {
         }
     }
 
+    public CompanyProfile findCompanyProfileByName(String name) {
+        try {
+            return entityManager.createQuery("Select c.id from CompanyProfile c where c.name = :name", CompanyProfile.class)
+                    .setParameter("name", name)
+                    .getSingleResult();
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
     public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
@@ -54,13 +65,17 @@ public class CompanyBean {
         return dtos;
     }
 
-    public void createCompanyProfile(String name, String domain, String website, String description) {
+    public void createCompanyProfile(String name, String domain, String website, String description, Long representativeId) {
         try {
             CompanyProfile cp = new CompanyProfile();
             cp.setName(name);
             cp.setDomain(domain);
             cp.setWebsite(website);
             cp.setDescription(description);
+
+            User user = entityManager.find(User.class, representativeId);
+            user.setCompanyProfile(cp);
+            cp.setUser(user);
 
             entityManager.persist(cp);
         } catch (Exception ex) {

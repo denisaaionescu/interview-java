@@ -1,11 +1,13 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.CompanyProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -20,6 +22,9 @@ public class UserBean {
 
     @PersistenceContext
     EntityManager entityManager;
+
+    @Inject
+    CompanyBean companyBean;
 
     public List<UserDto> findAllUsers() {
         LOG.info("findAllUsers");
@@ -69,22 +74,25 @@ public class UserBean {
         return userDtos;
     }
 
-    public void createUser(String firstName, String lastName, String email, String passwordHash, Long companyProfileId, Status status) {
+    public void createUser(String firstName, String lastName, String email, String passwordHash, CompanyProfileDto companyProfileDto, Status status) {
         try {
             User user = new User();
             user.setFirstName(firstName);
             user.setLastName(lastName);
             user.setEmail(email);
             user.setPasswordHash(passwordHash);
-
-            if (companyProfileId != null) {
-                CompanyProfile companyProfile = entityManager.find(CompanyProfile.class, companyProfileId);
-                user.setCompanyProfile(companyProfile);
-            }
-
             user.setStatus(status);
 
             entityManager.persist(user);
+            entityManager.flush();
+
+            if (companyProfileDto != null) {
+                companyBean.createCompanyProfile(companyProfileDto.getName(),
+                        companyProfileDto.getDomain(),
+                        companyProfileDto.getWebsite(),
+                        companyProfileDto.getDescription(),
+                        user.getId());
+            }
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
