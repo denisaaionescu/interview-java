@@ -38,6 +38,16 @@ public class CompanyBean {
         }
     }
 
+    public CompanyProfile findCompanyProfileByName(String name) {
+        try {
+            return entityManager.createQuery("Select c.id from CompanyProfile c where c.name = :name", CompanyProfile.class)
+                    .setParameter("name", name)
+                    .getSingleResult();
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
     public CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
@@ -64,7 +74,7 @@ public class CompanyBean {
         return dtos;
     }
 
-    public void createCompanyProfile(String name, String domain, String website, String description,Long representativeId) {
+    public void createCompanyProfile(String name, String domain, String website, String description, Long representativeId) {
         try {
             CompanyProfile cp = new CompanyProfile();
             cp.setName(name);
@@ -72,7 +82,7 @@ public class CompanyBean {
             cp.setWebsite(website);
             cp.setDescription(description);
 
-            User user=entityManager.find(User.class, representativeId);
+            User user = entityManager.find(User.class, representativeId);
             user.setCompanyProfile(cp);
             cp.setUser(user);
 

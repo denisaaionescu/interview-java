@@ -57,7 +57,7 @@ public class ViewInternship extends HttpServlet {
                 cal.getTime(),
                 5,
                 applications,
-                Status.APPROVED
+                Status.REJECTED
         );
 
         CompanyProfileDto companyProfile = new CompanyProfileDto(1L, "TechCorp Solutions", "www.techcorp.com", "Software Development","deniiiii");

@@ -17,18 +17,33 @@
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 5px">
-          <label for="representativeName" style="color: white;">Representative Name</label>
-          <input type="text" id="representativeName" name="representativeName" class="custom-input" placeholder="Enter representative name" required />
+          <label for="domain" style="color: white;">Domain</label>
+          <input type="text" id="domain" name="domain" class="custom-input" placeholder="Enter domain" required />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <label for="companyWebsite" style="color: white;">Company website</label>
+          <input type="text" id="companyWebsite" name="companyWebsite" class="custom-input" placeholder="Enter company website" required />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <label for="companyDescription" style="color: white;">Company Description</label>
+          <input type="text" id="companyDescription" name="companyDescription" class="custom-input" placeholder="Enter company description" required />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <label for="representativeFirstName" style="color: white;">Representative First Name</label>
+          <input type="text" id="representativeFirstName" name="representativeFirstName" class="custom-input" placeholder="Enter representative first name" required />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <label for="representativeLastName" style="color: white;">Representative Last Name</label>
+          <input type="text" id="representativeLastName" name="representativeLastName" class="custom-input" placeholder="Enter representative last name" required />
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 5px">
           <label for="email" style="color: white;">Representative Email</label>
           <input type="email" id="email" name="email" class="custom-input" placeholder="Enter email" required />
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 5px">
-          <label for="phone" style="color: white;">Phone Number</label>
-          <input type="tel" id="phone" name="phone" class="custom-input" placeholder="Enter phone number" required />
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 5px">
