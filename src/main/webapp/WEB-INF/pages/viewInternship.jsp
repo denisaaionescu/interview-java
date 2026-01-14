@@ -16,7 +16,7 @@
                             <t:button type="accept" text="Accept Position" link="Internships"/>
                             <t:button type="reject" text="Reject Position" link="Internships"/>
                         </c:if>
-                        <c:if test="${internship.internshipDetails.status == 'APPROVED'}">
+                        <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
                         <t:button type="delete" text="Delete Position" link="Internships"/>
                         </c:if>
                     </div>
