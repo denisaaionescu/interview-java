@@ -8,7 +8,7 @@
 
     <div class="container">
         <c:choose>
-            <c:when test="${pageContext.request.isUserInRole('STUDENT')}">
+            <c:when test="${profile.student != null}">
                 <div class="profile-header profile-header-student">
                     <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
                         <label class="profile-photo" for="photoInput">
