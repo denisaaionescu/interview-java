@@ -11,4 +11,17 @@
             <form-error-page>/Login</form-error-page>
         </form-login-config>
     </login-config>
+
+    <security-role>
+        <role-name>ADMIN</role-name>
+    </security-role>
+    <security-role>
+        <role-name>STUDENT</role-name>
+    </security-role>
+    <security-role>
+        <role-name>COMPANY_REPRESENTATIVE</role-name>
+    </security-role>
+    <security-role>
+        <role-name>DEPARTMENT_REPRESENTATIVE</role-name>
+    </security-role>
 </web-app>

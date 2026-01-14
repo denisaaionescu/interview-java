@@ -7,8 +7,21 @@
 
     <div class="container">
         <div class="internship-header">
+            <div class="title-buttons-container">
             <h1 class="internship-title">${internship.internshipDetails.title}</h1>
-            <div class="company-name">at ${internship.companyRepresentative.companyProfile.name}</div>
+               <c:if test="${pageContext.request.isUserInRole('ADMIN')}">
+                    <div class="accept-delete">
+                        <c:if test="${internship.internshipDetails.status == 'PENDING'}">
+                            <t:button type="accept" text="Accept Position" link="Internships"/>
+                        </c:if>
+                        <t:button type="delete" text="Delete Position" link="Internships"/>
+                    </div>
+                </c:if>
+            </div>
+            <div class="company-name">
+                at ${internship.companyRepresentative.companyProfile.name}
+                <span class="position-status status-${internship.internshipDetails.status}">${internship.internshipDetails.status}</span>
+            </div>
         </div>
 
         <div class="content-grid">
