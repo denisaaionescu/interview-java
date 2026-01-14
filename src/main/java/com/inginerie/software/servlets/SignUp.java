@@ -19,9 +19,6 @@ import java.io.IOException;
 public class SignUp extends HttpServlet {
 
     @Inject
-    CompanyBean companyBean;
-
-    @Inject
     UserBean userBean;
 
     @Override
