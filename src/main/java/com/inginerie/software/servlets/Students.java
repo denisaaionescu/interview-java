@@ -27,7 +27,7 @@ public class Students extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-       HttpSession session = request.getSession(false);
+        HttpSession session = request.getSession(false);
         if (session != null) {
             String outcome = (String) session.getAttribute("outcome");
             if (outcome != null) {
@@ -40,36 +40,37 @@ public class Students extends HttpServlet {
                 session.removeAttribute("error");
             }
 
-        int pageSize = PAGE_SIZE;
-        int currentPage = DEFAULT_PAGE;
+            int pageSize = PAGE_SIZE;
+            int currentPage = DEFAULT_PAGE;
 
-        String pageParam = request.getParameter("page");
-        if (pageParam != null && !pageParam.isEmpty()) {
-            try {
-                currentPage = Integer.parseInt(pageParam);
-                if (currentPage < MIN_PAGE) {
+            String pageParam = request.getParameter("page");
+            if (pageParam != null && !pageParam.isEmpty()) {
+                try {
+                    currentPage = Integer.parseInt(pageParam);
+                    if (currentPage < MIN_PAGE) {
+                        currentPage = DEFAULT_PAGE;
+                    }
+                } catch (NumberFormatException e) {
                     currentPage = DEFAULT_PAGE;
                 }
-            } catch (NumberFormatException e) {
-                currentPage = DEFAULT_PAGE;
             }
+
+            long studentCount = studentBean.countAllStudents();
+            int totalPages = (int) Math.ceil((double) studentCount / pageSize);
+
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            }
+
+            List<StudentDetailsDto> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
+
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("currentPage", currentPage);
+            request.setAttribute("studentCount", studentCount);
+            request.setAttribute("students", students);
+
+            request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
         }
-
-        long studentCount = studentBean.countAllStudents();
-        int totalPages = (int) Math.ceil((double) studentCount / pageSize);
-
-        if (currentPage > totalPages && totalPages > 0) {
-            currentPage = totalPages;
-        }
-
-        List<StudentDetailsDto> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
-
-        request.setAttribute("totalPages", totalPages);
-        request.setAttribute("currentPage", currentPage);
-        request.setAttribute("studentCount", studentCount);
-        request.setAttribute("students", students);
-
-        request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
     }
 
     @Override
