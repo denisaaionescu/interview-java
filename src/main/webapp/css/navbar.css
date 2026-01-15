@@ -35,6 +35,11 @@
 }
 
 .nav-links a:hover { opacity: 0.7; }
+
+.navbar-container > a {
+    text-decoration: none;
+}
+
 .nav-title { color: white; font-weight: bold; font-size: 1.2rem; }
 
 .profile-container {

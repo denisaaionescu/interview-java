@@ -1,6 +1,6 @@
 body {
     background: #0a0a0a;
-    margin: 0px;
+    margin: 0;
     padding: 0;
 }
 
@@ -10,13 +10,13 @@ body {
     bottom: 0;
     left: 0;
     overflow: hidden;
-    height: 350px;
+    height: 300px;
     display: flex;
     align-items: center;
 }
 
 .scrolling-text {
-    font-size: 330px;
+    font-size: 280px;
     font-weight: 900;
     white-space: nowrap;
     background: linear-gradient(

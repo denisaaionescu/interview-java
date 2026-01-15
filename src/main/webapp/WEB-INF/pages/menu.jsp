@@ -5,7 +5,9 @@
 
 <nav class="navbar">
     <div class="navbar-container">
+        <a href="${pageContext.request.contextPath}/">
         <div class="nav-title">Internships</div>
+        </a>
         <ul class="nav-links">
             <li class="nav-item">
                 <a href="${pageContext.request.contextPath}/Profile">Profile</a>
