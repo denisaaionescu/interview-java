@@ -7,16 +7,34 @@ public class StudentDto {
     private int year;
     private String description;
     private String major;
-    private FileDto file;
+    private FileDto profilePicture;
+    private FileDto cv;
     private List<ApplicationDetailsDto> applications;
 
-    public StudentDto(Long id, int year, String description, String major, FileDto file, List<ApplicationDetailsDto> applications) {
+    public StudentDto(Long id, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationDetailsDto> applications) {
         this.id = id;
         this.year = year;
         this.description = description;
         this.major = major;
-        this.file = file;
+        this.profilePicture = profilePicture;
+        this.cv = cv;
         this.applications = applications;
+    }
+
+    public FileDto getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(FileDto profilePicture) {
+        this.profilePicture = profilePicture;
+    }
+
+    public FileDto getCv() {
+        return cv;
+    }
+
+    public void setCv(FileDto cv) {
+        this.cv = cv;
     }
 
     public Long getId() {
@@ -43,14 +61,6 @@ public class StudentDto {
         this.description = description;
     }
 
-    public FileDto getFile() {
-        return file;
-    }
-
-    public void setFile(FileDto file) {
-        this.file = file;
-    }
-
     public List<ApplicationDetailsDto> getApplications() {
         return applications;
     }
@@ -67,3 +77,4 @@ public class StudentDto {
         this.major = major;
     }
 }
+
