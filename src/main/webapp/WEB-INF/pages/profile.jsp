@@ -12,8 +12,8 @@
                 <div class="profile-header profile-header-student">
                     <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
                         <label class="profile-photo" for="photoInput">
-                            <c:if test="${profile.student.pfp != null}">
-                                <img src="UserPhoto?id=${profile.student.pfp.id}" alt="Profile Photo">
+                            <c:if test="${profile.student.profilePicture != null}">
+                                <img src="UserPhoto?id=${profile.student.profilePicture.id}" alt="Profile Photo">
                             </c:if>
                             <span class="photo-overlay">+</span>
                         </label>
