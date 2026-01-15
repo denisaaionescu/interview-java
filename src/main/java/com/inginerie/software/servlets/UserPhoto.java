@@ -1,7 +1,7 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.FileDto;
-import com.inginerie.software.ejb.StudentBean;
+import com.inginerie.software.ejb.FileBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -18,7 +18,7 @@ public class UserPhoto extends HttpServlet {
     private static final Logger LOG = Logger.getLogger(UserPhoto.class.getName());
 
     @Inject
-    private StudentBean studentBean;
+    private FileBean fileBean;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -31,7 +31,7 @@ public class UserPhoto extends HttpServlet {
         if (idParam != null && !idParam.isEmpty()) {
             try {
                 Long fileId = Long.parseLong(idParam);
-                photo = studentBean.getFileById(fileId);
+                photo = fileBean.findById(fileId);
                 LOG.info("Retrieved photo by ID: " + fileId);
             } catch (NumberFormatException e) {
                 LOG.warning("Invalid file ID format: " + idParam);
@@ -42,7 +42,7 @@ public class UserPhoto extends HttpServlet {
         if (photo == null && request.getUserPrincipal() != null) {
             String userEmail = request.getUserPrincipal().getName();
             LOG.info("Attempting to retrieve photo by email: " + userEmail);
-            photo = studentBean.findPhotoByEmail(userEmail);
+            photo = fileBean.findPhotoByEmail(userEmail);
         }
 
         if (photo != null) {

@@ -1,0 +1,34 @@
+package com.inginerie.software.servlets;
+
+import com.inginerie.software.common.FileDto;
+import com.inginerie.software.ejb.FileBean;
+import jakarta.inject.Inject;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+
+@WebServlet(name = "ViewCv", value = "/ViewCv")
+public class ViewCv extends HttpServlet {
+    @Inject
+    private FileBean fileBean;
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        Long fileId = Long.parseLong(request.getParameter("id"));
+        FileDto file = fileBean.findById(fileId);
+
+        if (file != null) {
+            response.setContentType(file.getFileType());
+            // Use "inline" instead of "attachment" to display in browser
+            response.setHeader("Content-Disposition", "inline; filename=\"" + file.getFileName() + "\"");
+            response.setContentLength(file.getContent().length);
+            response.getOutputStream().write(file.getContent());
+        } else {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "CV not found");
+        }
+    }
+}
