@@ -7,26 +7,26 @@ public class StudentDto {
     private int year;
     private String description;
     private String major;
-    private FileDto pfp;
+    private FileDto profilePicture;
     private FileDto cv;
     private List<ApplicationDetailsDto> applications;
 
-    public StudentDto(Long id, int year, String description, String major, FileDto pfp, FileDto cv, List<ApplicationDetailsDto> applications) {
+    public StudentDto(Long id, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationDetailsDto> applications) {
         this.id = id;
         this.year = year;
         this.description = description;
         this.major = major;
-        this.pfp = pfp;
+        this.profilePicture = profilePicture;
         this.cv = cv;
         this.applications = applications;
     }
 
-    public FileDto getPfp() {
-        return pfp;
+    public FileDto getProfilePicture() {
+        return profilePicture;
     }
 
-    public void setPfp(FileDto pfp) {
-        this.pfp = pfp;
+    public void setProfilePicture(FileDto profilePicture) {
+        this.profilePicture = profilePicture;
     }
 
     public FileDto getCv() {
