@@ -1,6 +1,8 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.CompanyProfileDto;
+import com.inginerie.software.common.PositionDetailsDto;
+import com.inginerie.software.common.ProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
@@ -93,6 +95,79 @@ public class UserBean {
                     null
             );
         } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public User findUserByEmail(String email) {
+        LOG.info("findUserByEmail - email: " + email);
+        try {
+            TypedQuery<User> query = entityManager.createQuery(
+                    "SELECT u FROM User u WHERE u.email = :email", User.class);
+            query.setParameter("email", email);
+            List<User> users = query.getResultList();
+
+            if (users.isEmpty()) {
+                LOG.warning("No user found with email: " + email);
+                return null;
+            }
+
+            return users.get(0);
+        } catch (Exception ex) {
+            LOG.severe("Error finding user by email: " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
+
+    public ProfileDto getCompanyProfileByEmail(String email) {
+        LOG.info("getCompanyProfileByEmail - email: " + email);
+        try {
+            User user = findUserByEmail(email);
+            if (user == null) {
+                LOG.warning("User not found with email: " + email);
+                return null;
+            }
+
+            if (user.getCompanyProfile() == null) {
+                LOG.warning("User with email " + email + " does not have a company profile");
+                return null;
+            }
+
+            // Create CompanyProfileDto
+            CompanyProfile cp = user.getCompanyProfile();
+            CompanyProfileDto companyProfileDto = new CompanyProfileDto(
+                    cp.getId(),
+                    cp.getName(),
+                    cp.getDomain(),
+                    cp.getWebsite(),
+                    cp.getDescription()
+            );
+
+            // Create UserDto
+            UserDto userDto = new UserDto(
+                    user.getId(),
+                    user.getFirstName(),
+                    user.getLastName(),
+                    user.getEmail(),
+                    user.getStatus(),
+                    companyProfileDto
+            );
+
+            // Get positions for this user
+            List<PositionDetailsDto> positions = user.getPositions().stream()
+                    .map(pos -> new PositionDetailsDto(
+                            pos.getId(),
+                            pos.getTitle(),
+                            cp.getName(),
+                            pos.getApplicationDeadline(),
+                            pos.getStatus()
+                    ))
+                    .toList();
+
+            // Create ProfileDto
+            return new ProfileDto(userDto, positions);
+        } catch (Exception ex) {
+            LOG.severe("Error retrieving company profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
@@ -192,6 +267,17 @@ public class UserBean {
             if (user != null) {
                 entityManager.remove(user);
             }
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public Long getUserIdByEmail(String email) {
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT u.id FROM User u WHERE u.email = :email", Long.class);
+            query.setParameter("email", email);
+            return query.getSingleResult();
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

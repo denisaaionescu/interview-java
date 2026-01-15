@@ -5,20 +5,28 @@
 
 <nav class="navbar">
     <div class="navbar-container">
+        <a href="${pageContext.request.contextPath}/">
         <div class="nav-title">Internships</div>
+        </a>
         <ul class="nav-links">
+            <c:if test ="${!pageContext.request.isUserInRole('ADMIN')}">
             <li class="nav-item">
                 <a href="${pageContext.request.contextPath}/Profile">Profile</a>
             </li>
+            </c:if>
             <li class="nav-item">
                 <a href="${pageContext.request.contextPath}/Internships">Internships</a>
             </li>
+            <c:if test ="${!pageContext.request.isUserInRole('STUDENT')}">
             <li class="nav-item">
                 <a href="${pageContext.request.contextPath}/Students">Students</a>
             </li>
+            </c:if>
+            <c:if test ="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
             <li class="nav-item">
                 <a href="${pageContext.request.contextPath}/Companies">Companies</a>
             </li>
+            </c:if>
         </ul>
     </div>
 

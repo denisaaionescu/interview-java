@@ -42,10 +42,10 @@
 
             <div class="form-group">
                 <label for="cvFile">CV / Resume</label>
-                <c:if test="${not empty student.file}">
+                <c:if test="${not empty student.cv}">
                     <div class="current-file">
                         <span class="file-icon">📄</span>
-                        <span class="file-name">${student.file.fileName}</span>
+                        <span class="file-name">${student.cv.fileName}</span>
                     </div>
                 </c:if>
                 <input type="file" id="cvFile" name="cvFile" accept=".pdf,.doc,.docx" class="file-input">
