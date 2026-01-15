@@ -4,7 +4,6 @@
 
 <t:pageTemplateWithMenu cssFilename="students">
     <script src="${pageContext.request.contextPath}/scripts/search-students.js"></script>
-    <h1>${pageContext.request.userPrincipal.name}</h1>
 
     <div class="table-wrapper">
         <div class="actions-container">
