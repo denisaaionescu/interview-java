@@ -196,4 +196,15 @@ public class UserBean {
             throw new EJBException(ex);
         }
     }
+
+    public Long getUserIdByEmail(String email) {
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT u.id FROM User u WHERE u.email = :email", Long.class);
+            query.setParameter("email", email);
+            return query.getSingleResult();
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
 }

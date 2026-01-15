@@ -71,37 +71,23 @@ public class PositionBean {
         return dtos;
     }
 
-    public void createPosition(Status status, String title, String description,
-                               String requirements, Integer availableSlots, Date applicationDeadline,
-                               List<Long> applicationIds, Long userId) {
+    public void createPosition(String title, String description,
+                               String requirements, Integer availableSlots, Date applicationDeadline, Long userId, Status status) {
         try {
             Position position = new Position();
             position.setStatus(status);
             position.setTitle(title);
             position.setDescription(description);
             position.setRequirements(requirements);
-            if (availableSlots != null) {
-                position.setAvailableSlots(availableSlots);
-            }
+            position.setAvailableSlots(availableSlots);
             position.setApplicationDeadline(applicationDeadline);
 
-            if (applicationIds != null && !applicationIds.isEmpty()) {
-                List<Application> apps = new ArrayList<>();
-                for (Long appId : applicationIds) {
-                    Application app = entityManager.find(Application.class, appId);
-                    if (app != null) {
-                        apps.add(app);
-                    }
-                }
-                position.setApplications(apps);
-            }
-
-            if (userId != null) {
-                User user = entityManager.find(User.class, userId);
-                position.setUser(user);
-            }
+            User user = entityManager.find(User.class, userId);
+            position.setUser(user);
+            user.getPositions().add(position);
 
             entityManager.persist(position);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
