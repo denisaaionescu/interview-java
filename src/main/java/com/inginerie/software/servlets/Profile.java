@@ -1,19 +1,37 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.ejb.StudentBean;
+import com.inginerie.software.ejb.UserBean;
+import com.inginerie.software.entities.Student;
+import com.inginerie.software.entities.User;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.logging.Logger;
 
 @WebServlet(name = "Profile", value = "/Profile")
+@MultipartConfig
 public class Profile extends HttpServlet {
+
+    private static final Logger LOG = Logger.getLogger(Profile.class.getName());
+
+    @Inject
+    private StudentBean studentBean;
+
+    @Inject
+    private UserBean userBean;
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -217,10 +235,81 @@ public class Profile extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String description = request.getParameter("description");
 
-        // TODO: Salvează descrierea în baza de date
-        // Exemplu: studentBean.updateDescription(userId, description);
+        // Get the authenticated user's email from the principal
+        String userEmail = request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : null;
+
+        if (userEmail == null) {
+            LOG.warning("No authenticated user found for photo upload");
+            response.sendRedirect(request.getContextPath() + "/Profile");
+            return;
+        }
+
+        LOG.info("Processing request for user email: " + userEmail);
+
+        // Find user by email using UserBean
+        User user = userBean.findUserByEmail(userEmail);
+        if (user == null) {
+            LOG.warning("User not found with email: " + userEmail);
+            response.sendRedirect(request.getContextPath() + "/Profile");
+            return;
+        }
+
+        // Check if user is a Student
+        if (!(user instanceof Student)) {
+            LOG.warning("User with email " + userEmail + " is not a student. Photo upload is only available for students.");
+            response.sendRedirect(request.getContextPath() + "/Profile");
+            return;
+        }
+
+        Student student = (Student) user;
+
+        // Handle photo upload
+        Part photoPart = request.getPart("photo");
+        if (photoPart != null && photoPart.getSize() > 0) {
+            LOG.info("Processing photo upload for user email: " + userEmail);
+            String contentType = photoPart.getContentType();
+            String fileName = photoPart.getSubmittedFileName();
+
+            try (InputStream fileContent = photoPart.getInputStream()) {
+                byte[] photoBytes = fileContent.readAllBytes();
+                studentBean.uploadStudentPhotoByEmail(userEmail, fileName, contentType, photoBytes);
+                LOG.info("Photo uploaded successfully for user email: " + userEmail);
+            } catch (Exception e) {
+                LOG.severe("Error uploading photo: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
+        // Handle CV upload
+        Part cvPart = request.getPart("cvFile");
+        if (cvPart != null && cvPart.getSize() > 0) {
+            LOG.info("Processing CV upload for user email: " + userEmail);
+            String contentType = cvPart.getContentType();
+            String fileName = cvPart.getSubmittedFileName();
+
+            try (InputStream fileContent = cvPart.getInputStream()) {
+                byte[] cvBytes = fileContent.readAllBytes();
+                studentBean.uploadStudentCV(student.getId(), fileName, contentType, cvBytes);
+                LOG.info("CV uploaded successfully for user email: " + userEmail);
+            } catch (Exception e) {
+                LOG.severe("Error uploading CV: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
+        // Handle description update
+        String description = request.getParameter("description");
+        if (description != null && !description.trim().isEmpty()) {
+            LOG.info("Processing description update for user email: " + userEmail);
+            try {
+                studentBean.updateStudentDescription(student.getId(), description);
+                LOG.info("Description updated successfully for user email: " + userEmail);
+            } catch (Exception e) {
+                LOG.severe("Error updating description: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
 
         // Redirect înapoi la pagina de profil
         response.sendRedirect(request.getContextPath() + "/Profile");

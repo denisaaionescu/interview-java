@@ -97,6 +97,26 @@ public class UserBean {
         }
     }
 
+    public User findUserByEmail(String email) {
+        LOG.info("findUserByEmail - email: " + email);
+        try {
+            TypedQuery<User> query = entityManager.createQuery(
+                    "SELECT u FROM User u WHERE u.email = :email", User.class);
+            query.setParameter("email", email);
+            List<User> users = query.getResultList();
+
+            if (users.isEmpty()) {
+                LOG.warning("No user found with email: " + email);
+                return null;
+            }
+
+            return users.get(0);
+        } catch (Exception ex) {
+            LOG.severe("Error finding user by email: " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
+
     private List<UserDto> copyUsersToDto(List<User> users) {
         List<UserDto> userDtos = new ArrayList<>();
 

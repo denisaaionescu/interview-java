@@ -67,3 +67,4 @@ public class StudentDto {
         this.major = major;
     }
 }
+
