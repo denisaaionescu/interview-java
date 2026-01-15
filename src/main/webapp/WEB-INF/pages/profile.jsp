@@ -12,8 +12,8 @@
                 <div class="profile-header profile-header-student">
                     <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
                         <label class="profile-photo" for="photoInput">
-                            <c:if test="${profile.student.file != null && profile.student.file.fileType == 'image/jpeg'}">
-                                <img src="UserPhoto?id=${profile.student.file.id}" alt="Profile Photo">
+                            <c:if test="${profile.student.profilePicture != null}">
+                                <img src="UserPhoto?id=${profile.student.profilePicture.id}" alt="Profile Photo">
                             </c:if>
                             <span class="photo-overlay">+</span>
                         </label>
@@ -163,10 +163,10 @@
 
                             <div class="detail-item">
                                 <span class="detail-label">CV</span>
-                                <c:if test="${profile.student.file != null}">
+                                <c:if test="${profile.student.cv != null}">
                                     <span class="detail-value">
-                                        <a href="Profile=${profile.student.file.id}" class="file-link">
-                                                ${profile.student.file.fileName}
+                                        <a href="Profile=${profile.student.cv.id}" class="file-link">
+                                                ${profile.student.cv.fileName}
                                         </a>
                                     </span>
                                 </c:if>

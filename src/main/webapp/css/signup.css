@@ -159,3 +159,21 @@ label {
     .left-panel { padding: 40px; min-height: 100vh; }
     .right-panel { display: none; }
 }
+
+.signup-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.select-input {
+    width: 100%;
+    padding: 15px;
+    background-color: black;
+    border: 1px solid #FFFFFF8C;
+    border-radius: 20px;
+    font-size: 1rem;
+    color: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+}

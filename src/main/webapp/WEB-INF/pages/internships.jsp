@@ -40,8 +40,9 @@
 
             <div class="table-body">
                 <c:forEach var="internship" items="${internships}">
-                    <c:set var="isPending" value="${internship.status == 'PENDING'}" />
-                    <c:set var="canSeePending" value="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}" />
+                    <c:set var="isPending" value="${internship.status == 'PENDING'}"/>
+                    <c:set var="canSeePending"
+                           value="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}"/>
                     <c:if test="${canSeePending || !isPending}">
                         <div class="table-row ${internship.status == 'PENDING' ? 'row-pending' : ''}">
                             <div class="internship-title">
