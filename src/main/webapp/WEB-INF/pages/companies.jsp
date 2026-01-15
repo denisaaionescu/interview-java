@@ -22,28 +22,30 @@
 
         <div class="table-body">
             <c:forEach var="companyRepresentative" items="${companiesRepresentatives}">
-                <div class="table-row ${companyRepresentative.status == 'PENDING' ? 'row-pending' : ''}">
-                    <div class="company-name">
-                        <a href="${pageContext.request.contextPath}/Profile?id=${companyRepresentative.id}">
-                                ${companyRepresentative.companyProfile.name}
-                        </a>
-                        <c:if test="${companyRepresentative.status == 'PENDING'}">
-                            <span class="pending-mini-tag">Pending</span>
-                        </c:if>
-                    </div>
+                <c:if test="${!(pageContext.request.isUserInRole('STUDENT') && companyRepresentative.status == 'PENDING')}">
+                    <div class="table-row ${companyRepresentative.status == 'PENDING' ? 'row-pending' : ''}">
+                        <div class="company-name">
+                            <a href="${pageContext.request.contextPath}/Profile?id=${companyRepresentative.id}">
+                                    ${companyRepresentative.companyProfile.name}
+                            </a>
+                            <c:if test="${companyRepresentative.status == 'PENDING'}">
+                                <span class="pending-mini-tag">Pending</span>
+                            </c:if>
+                        </div>
 
-                    <div class="company-domain">
-                        <span class="domain-text">${companyRepresentative.companyProfile.domain}</span>
-                    </div>
+                        <div class="company-domain">
+                            <span class="domain-text">${companyRepresentative.companyProfile.domain}</span>
+                        </div>
 
-                    <div class="representative-name">
-                        <span>${companyRepresentative.firstName} ${companyRepresentative.lastName}</span>
-                    </div>
+                        <div class="representative-name">
+                            <span>${companyRepresentative.firstName} ${companyRepresentative.lastName}</span>
+                        </div>
 
-                    <div class="representative-email">
-                        <span>${companyRepresentative.email}</span>
+                        <div class="representative-email">
+                            <span>${companyRepresentative.email}</span>
+                        </div>
                     </div>
-                </div>
+                </c:if>
             </c:forEach>
         </div>
 
