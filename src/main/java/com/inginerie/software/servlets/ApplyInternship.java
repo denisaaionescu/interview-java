@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.List;
 
 @WebServlet(name = "ApplyInternship", value = "/ApplyInternship")
 public class ApplyInternship extends HttpServlet {
@@ -45,7 +46,8 @@ public class ApplyInternship extends HttpServlet {
                 2,
                 "Passionate about software development and eager to learn new technologies.",
                 "Computer Science",
-                cvFile,
+                null,  // pfp
+                cvFile, // cv
                 null
         );
 

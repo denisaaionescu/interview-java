@@ -101,27 +101,76 @@ public class StudentBean {
     }
 
     private StudentDto copyStudentToDto(Student student) {
-        // JSP expects photo in the 'file' field (checks file.fileType == 'image/jpeg')
-        // Priority: photo first, then CV
-        FileDto file = student.getFiles().stream()
+        // Get profile picture (image files)
+        FileDto pfp = student.getFiles().stream()
                 .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
                 .findFirst()
                 .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
-                .orElse(
-                    student.getFiles().stream()
-                        .filter(f -> f.getFileType() != null && !f.getFileType().startsWith("image/"))
-                        .findFirst()
-                        .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
-                        .orElse(null)
-                );
+                .orElse(null);
+
+        // Get CV (non-image files like PDF, DOC, etc.)
+        FileDto cv = student.getFiles().stream()
+                .filter(f -> f.getFileType() != null && !f.getFileType().startsWith("image/"))
+                .findFirst()
+                .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
+                .orElse(null);
 
         return new StudentDto(
                 student.getId(),
                 student.getYear(),
                 student.getDescription(),
                 student.getMajor(),
-                file,
+                pfp,
+                cv,
                 null
+        );
+    }
+
+    private StudentDto copyStudentToDtoWithApplications(Student student) {
+        // Get profile picture (image files)
+        FileDto pfp = student.getFiles().stream()
+                .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
+                .findFirst()
+                .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
+                .orElse(null);
+
+        // Get CV (non-image files like PDF, DOC, etc.)
+        FileDto cv = student.getFiles().stream()
+                .filter(f -> f.getFileType() != null && !f.getFileType().startsWith("image/"))
+                .findFirst()
+                .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
+                .orElse(null);
+
+        // Get applications
+        List<ApplicationDetailsDto> applications = student.getApplications().stream()
+                .map(app -> {
+                    String companyName = "N/A";
+                    if (app.getPosition() != null && app.getPosition().getUser() != null) {
+                        User user = app.getPosition().getUser();
+                        if (user.getCompanyProfile() != null) {
+                            companyName = user.getCompanyProfile().getName();
+                        }
+                    }
+
+                    return new ApplicationDetailsDto(
+                            app.getId(),
+                            student.getFirstName() + " " + student.getLastName(),
+                            app.getPosition() != null ? app.getPosition().getTitle() : "N/A",
+                            companyName,
+                            app.getApplicationDate(),
+                            app.getStatus() != null ? app.getStatus().toString() : "PENDING"
+                    );
+                })
+                .toList();
+
+        return new StudentDto(
+                student.getId(),
+                student.getYear(),
+                student.getDescription(),
+                student.getMajor(),
+                pfp,
+                cv,
+                applications
         );
     }
 
@@ -630,6 +679,43 @@ public class StudentBean {
             );
         } catch (Exception ex) {
             LOG.severe("Error retrieving photo for email: " + email + " - " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
+
+    public ProfileDto getStudentProfileByEmail(String email) {
+        LOG.info("getStudentProfileByEmail - email: " + email);
+        try {
+            User user = userBean.findUserByEmail(email);
+            if (user == null) {
+                LOG.warning("User not found with email: " + email);
+                return null;
+            }
+
+            if (!(user instanceof Student)) {
+                LOG.warning("User with email " + email + " is not a student");
+                return null;
+            }
+
+            Student student = (Student) user;
+
+            // Create UserDto
+            UserDto userDto = new UserDto(
+                    student.getId(),
+                    student.getFirstName(),
+                    student.getLastName(),
+                    student.getEmail(),
+                    student.getStatus(),
+                    null
+            );
+
+            // Create StudentDto with applications
+            StudentDto studentDto = copyStudentToDtoWithApplications(student);
+
+            // Create ProfileDto
+            return new ProfileDto(userDto, studentDto, studentDto.getApplications());
+        } catch (Exception ex) {
+            LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
