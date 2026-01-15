@@ -4,9 +4,11 @@ import com.inginerie.software.common.*;
 
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
+import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.Student;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
@@ -130,6 +132,14 @@ public class StudentBean {
                 student.getDescription()
         );
     }
+
+    private void assignRoleToUser(String userEmail, String role) {
+        LOG.info("assignRoleToUser");
+        Role userRole = new Role();
+        userRole.setUserEmail(userEmail);
+        userRole.setRoleName(role);
+        entityManager.persist(userRole);
+    }
   
     public void createStudent(String firstName, String lastName, String email, String passwordHash,
                               String major, int year) {
@@ -145,6 +155,8 @@ public class StudentBean {
 
             entityManager.persist(student);
             entityManager.flush();
+
+            assignRoleToUser(email, "STUDENT");
 
         }catch (PersistenceException e) {
             if (e.getCause() instanceof ConstraintViolationException) {
