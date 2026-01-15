@@ -48,7 +48,7 @@ public class ViewInternship extends HttpServlet {
         applications.add(app2);
         applications.add(app3);
 
-        cal.set(2025, Calendar.DECEMBER, 31);
+        cal.set(2026, Calendar.DECEMBER, 31);
         PositionDto position = new PositionDto(
                 1L,
                 "Software Engineering Intern",

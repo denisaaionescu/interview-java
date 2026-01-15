@@ -47,6 +47,6 @@ public class SignUp extends HttpServlet {
 
         userBean.createUser(firstName, lastName, email, password, companyProfileDto, status, role);
 
-        request.getRequestDispatcher("").forward(request, response);
+        response.sendRedirect(request.getContextPath() + "/Login");
     }
 }
