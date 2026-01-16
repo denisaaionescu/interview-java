@@ -8,6 +8,7 @@ import com.inginerie.software.entities.Position;
 import com.inginerie.software.entities.Student;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -23,6 +24,9 @@ public class ApplicationBean {
 
     @PersistenceContext
     EntityManager entityManager;
+
+    @Inject
+    MessageBean messageBean;
 
     public List<ApplicationDto> findAllApplications() {
         try {
@@ -43,6 +47,8 @@ public class ApplicationBean {
             throw new EJBException(ex);
         }
     }
+
+
 
     private ApplicationDto copyApplicationToDto(Application app) {
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
@@ -68,7 +74,7 @@ public class ApplicationBean {
         return dtos;
     }
 
-    public void createApplication(Long positionId, Long studentId, Integer finalGrade,
+    public ApplicationDto createApplication(Long positionId, Long studentId, Integer finalGrade,
                                   String interviewSummary, Status status, Date applicationDate,
                                   List<Long> messageIds) {
         try {
@@ -105,6 +111,8 @@ public class ApplicationBean {
             }
 
             entityManager.persist(app);
+            entityManager.flush();
+            return copyApplicationToDto(app);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -164,5 +172,10 @@ public class ApplicationBean {
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
+    }
+
+    public void createApplicationWithMessage(Long internshipId, Long studentId, String messageContent) {
+        ApplicationDto appDto = createApplication(internshipId, studentId, null, null, Status.PENDING, new Date(), null);
+        messageBean.createMessage(messageContent, new Date(), studentId, appDto.getId());
     }
 }
