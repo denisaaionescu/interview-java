@@ -1,6 +1,8 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.*;
+import com.inginerie.software.common.ViewInternshipDto;
+import com.inginerie.software.ejb.PositionBean;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -8,69 +10,50 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
+import java.util.logging.Logger;
 
 @WebServlet(name = "ViewInternship", value = "/ViewInternship")
 public class ViewInternship extends HttpServlet {
+
+    private static final Logger LOG = Logger.getLogger(ViewInternship.class.getName());
+
+    @Inject
+    private PositionBean positionBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // TODO: Replace mock data with real Bean call
-        // Long internshipId = Long.parseLong(request.getParameter("id"));
-        // ViewInternshipDto internship = positionBean.getViewInternshipDetails(internshipId);
-        // This method should:
-        // 1. Fetch Position entity by ID
-        // 2. Create PositionDto with:
-        //    - Basic position fields (id, title, description, requirements, deadline, slots, status)
-        //    - List<ApplicationDetailsDto> - query all applications for this position
-        //      Each ApplicationDetailsDto(id, studentFullName, applicationDate, status)
-        // 3. Fetch User (company representative) for this position via Position.companyProfile.user
-        // 4. Create UserDto with CompanyProfileDto nested inside
-        // 5. Return new ViewInternshipDto(positionDto, userDto)
+        String idParam = request.getParameter("id");
 
-        Calendar cal = Calendar.getInstance();
+        if (idParam == null || idParam.isEmpty()) {
+            LOG.warning("No internship ID provided");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Internship ID is required");
+            return;
+        }
 
-        cal.set(2025, Calendar.NOVEMBER, 10);
-        ApplicationDetailsDto app1 = new ApplicationDetailsDto(1L, "Maria Popescu",null,null, cal.getTime(), "PENDING");
+        try {
+            Long internshipId = Long.parseLong(idParam);
+            LOG.info("Fetching internship details for ID: " + internshipId);
 
-        cal.set(2025, Calendar.NOVEMBER, 12);
-        ApplicationDetailsDto app2 = new ApplicationDetailsDto(2L, "Ion Ionescu",null,null, cal.getTime(), "APPROVED");
+            ViewInternshipDto internship = positionBean.getViewInternshipDetails(internshipId);
 
-        cal.set(2025, Calendar.NOVEMBER, 15);
-        ApplicationDetailsDto app3 = new ApplicationDetailsDto(3L, "Ana Georgescu",null,null, cal.getTime(), "REJECTED");
+            if (internship == null) {
+                LOG.warning("Internship not found with ID: " + internshipId);
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Internship not found");
+                return;
+            }
 
-        List<ApplicationDetailsDto> applications = new ArrayList<>();
-        applications.add(app1);
-        applications.add(app2);
-        applications.add(app3);
+            request.setAttribute("internship", internship);
+            request.getRequestDispatcher("/WEB-INF/pages/viewInternship.jsp").forward(request, response);
 
-        cal.set(2025, Calendar.DECEMBER, 31);
-        PositionDto position = new PositionDto(
-                1L,
-                "Software Engineering Intern",
-                "Work on developing software solutions for our enterprise clients. You will be part of a dynamic team working with modern technologies including Java, Spring Boot, and React. This is a great opportunity to gain hands-on experience in a professional environment.",
-                "- Strong knowledge of Java and OOP principles\n- Familiarity with web development (HTML, CSS, JavaScript)\n- Understanding of databases (SQL)\n- Good communication skills\n- Ability to work in a team\n- Previous internship experience is a plus",
-                cal.getTime(),
-                5,
-                applications,
-                Status.APPROVED
-        );
-
-        CompanyProfileDto companyProfile = new CompanyProfileDto(1L, "TechCorp Solutions", "www.techcorp.com", "Software Development","deniiiii");
-        UserDto companyRep = new UserDto(1L, "Ana", "Ionescu", "ana.ionescu@techcorp.com", Status.APPROVED, companyProfile);
-
-        ViewInternshipDto internship = new ViewInternshipDto(position, companyRep);
-
-        request.setAttribute("internship", internship);
-        request.getRequestDispatcher("/WEB-INF/pages/viewInternship.jsp").forward(request, response);
-    }
-
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+        } catch (NumberFormatException e) {
+            LOG.warning("Invalid internship ID format: " + idParam);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid internship ID");
+        } catch (Exception e) {
+            LOG.severe("Error loading internship details: " + e.getMessage());
+            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error loading internship details");
+        }
     }
 }
+

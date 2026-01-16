@@ -81,9 +81,6 @@ public class FileBean {
         }
     }
 
-    /**
-     * Upload a CV for a student by student ID
-     */
     public void uploadStudentCV(Long studentId, String filename, String fileType, byte[] content) {
         LOG.info("uploadStudentCV - studentId: " + studentId + ", filename: " + filename);
         try {
@@ -121,9 +118,6 @@ public class FileBean {
         }
     }
 
-    /**
-     * Upload a photo for a student by email
-     */
     public void uploadStudentPhotoByEmail(String email, String filename, String fileType, byte[] content) {
         LOG.info("uploadStudentPhotoByEmail - email: " + email + ", filename: " + filename);
         try {
@@ -167,9 +161,6 @@ public class FileBean {
         }
     }
 
-    /**
-     * Upload a CV for a student by email
-     */
     public void uploadStudentCVByEmail(String email, String filename, String fileType, byte[] content) {
         LOG.info("uploadStudentCVByEmail - email: " + email + ", filename: " + filename);
         try {
@@ -213,9 +204,6 @@ public class FileBean {
         }
     }
 
-    /**
-     * Get photo by student ID
-     */
     public FileDto getPhotoByStudentId(Long studentId) {
         LOG.info("getPhotoByStudentId - studentId: " + studentId);
         try {
@@ -254,9 +242,6 @@ public class FileBean {
         }
     }
 
-    /**
-     * Get photo by student email
-     */
     public FileDto findPhotoByEmail(String email) {
         LOG.info("findPhotoByEmail - email: " + email);
         try {
@@ -267,20 +252,22 @@ public class FileBean {
             }
 
             if (!(user instanceof Student)) {
-                LOG.warning("User with email " + email + " is not a student");
                 return null;
             }
 
             Student student = (Student) user;
 
-            List<File> files = student.getFiles();
-            File photo = files.stream()
-                    .filter(file -> file.getFileType() != null && file.getFileType().startsWith("image/"))
+            // Use JPA query to find photo directly
+            File photo = entityManager.createQuery(
+                    "SELECT f FROM File f WHERE f.student.id = :studentId AND f.fileType LIKE 'image/%'", File.class)
+                    .setParameter("studentId", student.getId())
+                    .setMaxResults(1)
+                    .getResultStream()
                     .findFirst()
                     .orElse(null);
 
             if (photo == null) {
-                LOG.warning("No photo found for student with email: " + email);
+                LOG.info("No photo found for student with email: " + email);
                 return null;
             }
 
@@ -296,9 +283,6 @@ public class FileBean {
         }
     }
 
-    /**
-     * Get CV by student ID
-     */
     public FileDto getCVByStudentId(Long studentId) {
         LOG.info("getCVByStudentId - studentId: " + studentId);
         try {
@@ -337,9 +321,6 @@ public class FileBean {
         }
     }
 
-    /**
-     * Get CV by student email
-     */
     public FileDto findCVByEmail(String email) {
         LOG.info("findCVByEmail - email: " + email);
         try {
@@ -350,20 +331,23 @@ public class FileBean {
             }
 
             if (!(user instanceof Student)) {
-                LOG.warning("User with email " + email + " is not a student");
+                // Not a student - this is normal for department reps and company reps
                 return null;
             }
 
             Student student = (Student) user;
 
-            List<File> files = student.getFiles();
-            File cv = files.stream()
-                    .filter(file -> file.getFileType() != null && !file.getFileType().startsWith("image/"))
+            // Use JPA query to find CV directly
+            File cv = entityManager.createQuery(
+                    "SELECT f FROM File f WHERE f.student.id = :studentId AND f.fileType NOT LIKE 'image/%'", File.class)
+                    .setParameter("studentId", student.getId())
+                    .setMaxResults(1)
+                    .getResultStream()
                     .findFirst()
                     .orElse(null);
 
             if (cv == null) {
-                LOG.warning("No CV found for student with email: " + email);
+                LOG.info("No CV found for student with email: " + email);
                 return null;
             }
 
