@@ -138,12 +138,84 @@ public class PositionBean {
     }
 
     public void deletePosition(Long positionId) {
+        LOG.info("Deleting position with ID: " + positionId);
         try {
             Position position = entityManager.find(Position.class, positionId);
             if (position != null) {
+                // Step 1: Delete all messages associated with applications of this position
+                int deletedMessages = entityManager.createQuery(
+                        "DELETE FROM Message m WHERE m.application.id IN " +
+                        "(SELECT a.id FROM Application a WHERE a.position.id = :positionId)")
+                        .setParameter("positionId", positionId)
+                        .executeUpdate();
+                LOG.info("Deleted " + deletedMessages + " messages for position " + positionId);
+
+                // Step 2: Delete all applications associated with this position
+                int deletedApplications = entityManager.createQuery(
+                        "DELETE FROM Application a WHERE a.position.id = :positionId")
+                        .setParameter("positionId", positionId)
+                        .executeUpdate();
+                LOG.info("Deleted " + deletedApplications + " applications for position " + positionId);
+
+                // Step 3: Now delete the position itself
                 entityManager.remove(position);
+                LOG.info("Successfully deleted position " + positionId);
+            } else {
+                LOG.warning("Position not found with ID: " + positionId);
             }
         } catch (Exception ex) {
+            LOG.severe("Error deleting position " + positionId + ": " + ex.getMessage());
+            ex.printStackTrace();
+            throw new EJBException(ex);
+        }
+    }
+
+    public List<PositionDetailsDto> findAllInFacultyPositions() {
+        LOG.info("=== findAllInFacultyPositions START ===");
+        try {
+            // First, get all approved positions
+            TypedQuery<Position> allQuery = entityManager.createQuery(
+                    "SELECT p FROM Position p WHERE p.status = :status ORDER BY p.applicationDeadline",
+                    Position.class);
+            allQuery.setParameter("status", Status.APPROVED);
+            List<Position> allPositions = allQuery.getResultList();
+            LOG.info("Total approved positions: " + allPositions.size());
+
+            // Filter manually for department representative positions
+            List<Position> inFacultyPositions = new ArrayList<>();
+            for (Position p : allPositions) {
+                LOG.info("Checking position: ID=" + p.getId() + ", Title=" + p.getTitle() +
+                        ", User=" + (p.getUser() != null ? p.getUser().getEmail() : "NULL"));
+
+                if (p.getUser() != null) {
+                    String userEmail = p.getUser().getEmail();
+
+                    // Check if user has DEPARTMENT_REPRESENTATIVE role
+                    TypedQuery<Long> roleQuery = entityManager.createQuery(
+                            "SELECT COUNT(r) FROM Role r WHERE r.userEmail = :email AND r.roleName = :role",
+                            Long.class);
+                    roleQuery.setParameter("email", userEmail);
+                    roleQuery.setParameter("role", "DEPARTMENT_REPRESENTATIVE");
+
+                    Long count = roleQuery.getSingleResult();
+                    LOG.info("  User " + userEmail + " has DEPARTMENT_REPRESENTATIVE role: " + (count > 0));
+
+                    if (count > 0) {
+                        inFacultyPositions.add(p);
+                        LOG.info("  -> Added to in-faculty positions!");
+                    }
+                }
+            }
+
+            LOG.info("Found " + inFacultyPositions.size() + " in-faculty positions after filtering");
+
+            List<PositionDetailsDto> result = copyPositionsToDtoDetails(inFacultyPositions);
+            LOG.info("Returning " + result.size() + " DTOs");
+            LOG.info("=== findAllInFacultyPositions END ===");
+            return result;
+        } catch (Exception ex) {
+            LOG.severe("Error finding in-faculty positions: " + ex.getMessage());
+            ex.printStackTrace();
             throw new EJBException(ex);
         }
     }
@@ -226,6 +298,7 @@ public class PositionBean {
 //        }
 //    }
 //
+
     private List<PositionDetailsDto> copyPositionsToDtoDetails(List<Position> positions) {
         List<PositionDetailsDto> dtos = new ArrayList<>();
         for (Position p : positions) {
@@ -348,6 +421,27 @@ public class PositionBean {
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
+
+    /**
+     * Update position status (for approve/reject internships)
+     */
+    public void updatePositionStatus(Long positionId, Status status) {
+        LOG.info("Updating position status - positionId: " + positionId + ", status: " + status);
+        try {
+            Position position = entityManager.find(Position.class, positionId);
+            if (position == null) {
+                LOG.warning("Position not found with ID: " + positionId);
+                throw new EJBException("Position not found with ID: " + positionId);
+            }
+
+            position.setStatus(status);
+            entityManager.merge(position);
+            LOG.info("Successfully updated position " + positionId + " status to " + status);
+        } catch (Exception ex) {
+            LOG.severe("Error updating position status: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }

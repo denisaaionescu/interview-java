@@ -1,5 +1,6 @@
 package com.inginerie.software.servlets;
 
+import com.inginerie.software.common.Status;
 import com.inginerie.software.common.ViewInternshipDto;
 import com.inginerie.software.ejb.PositionBean;
 import jakarta.inject.Inject;
@@ -56,5 +57,31 @@ public class ViewInternship extends HttpServlet {
         }
 
     }
-}
 
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String action = request.getParameter("action");
+        String positionIdParam = request.getParameter("positionId");
+
+        if (("approve".equals(action) || "reject".equals(action)) && positionIdParam != null && !positionIdParam.isEmpty()) {
+            try {
+                Long positionId = Long.parseLong(positionIdParam);
+                Status newStatus = "approve".equals(action) ? Status.APPROVED : Status.REJECTED;
+
+                positionBean.updatePositionStatus(positionId, newStatus);
+                LOG.info("Position " + positionId + " status changed to " + newStatus);
+
+                response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + positionId);
+                return;
+            } catch (NumberFormatException e) {
+                LOG.warning("Invalid position ID format: " + positionIdParam);
+            } catch (Exception e) {
+                LOG.severe("Error updating position status: " + e.getMessage());
+            }
+        }
+
+        response.sendRedirect(request.getContextPath() + "/Internships");
+    }
+}

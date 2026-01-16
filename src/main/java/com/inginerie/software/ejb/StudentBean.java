@@ -10,6 +10,8 @@ import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
+import jakarta.ejb.TransactionAttribute;
+import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
@@ -210,7 +212,7 @@ public class StudentBean {
         userRole.setRoleName(role);
         entityManager.persist(userRole);
     }
-  
+
     public void createStudent(String firstName, String lastName, String email, String passwordHash,
                               String major, int year) {
         try {
@@ -285,14 +287,43 @@ public class StudentBean {
         }
     }
 
+    @TransactionAttribute(TransactionAttributeType.REQUIRED)
     public void deleteStudent(Long id) {
+        LOG.info("Deleting student with ID: " + id);
         try {
             Student student = entityManager.find(Student.class, id);
-            if (student != null) {
-                entityManager.remove(student);
+            if (student == null) {
+                LOG.warning("Student not found with ID: " + id);
+                return;
             }
+
+            // Delete roles associated with this user's email
+            String email = student.getEmail();
+            if (email != null) {
+                entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
+                        .setParameter("email", email)
+                        .executeUpdate();
+            }
+
+            // Clear relationships
+            if (student.getPositions() != null) {
+                student.getPositions().clear();
+            }
+            if (student.getApplications() != null) {
+                student.getApplications().clear();
+            }
+            if (student.getFiles() != null) {
+                student.getFiles().clear();
+            }
+
+            entityManager.flush();
+            entityManager.remove(student);
+            entityManager.flush();
+
+            LOG.info("Successfully deleted student with ID: " + id);
         } catch (Exception ex) {
-            throw new EJBException(ex);
+            LOG.severe("Error deleting student with ID " + id + ": " + ex.getMessage());
+            throw new EJBException("Failed to delete student: " + ex.getMessage(), ex);
         }
     }
 

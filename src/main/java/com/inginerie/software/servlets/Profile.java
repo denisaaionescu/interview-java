@@ -102,8 +102,35 @@ public class Profile extends HttpServlet {
         String userEmail = request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : null;
 
         if (userEmail == null) {
-            LOG.warning("No authenticated user found for photo upload");
+            LOG.warning("No authenticated user found");
             response.sendRedirect(request.getContextPath() + "/Profile");
+            return;
+        }
+
+        // Check for approve/reject actions
+        String action = request.getParameter("action");
+
+        if ("approve".equals(action) || "reject".equals(action)) {
+            // Handle company profile approval/rejection
+            String userIdParam = request.getParameter("userId");
+
+            if (userIdParam != null && !userIdParam.isEmpty()) {
+                try {
+                    Long userId = Long.parseLong(userIdParam);
+                    Status newStatus = "approve".equals(action) ? Status.APPROVED : Status.REJECTED;
+
+                    userBean.updateUserStatus(userId, newStatus);
+                    LOG.info("User " + userId + " status changed to " + newStatus + " by " + userEmail);
+
+                    response.sendRedirect(request.getContextPath() + "/Profile?id=" + userId);
+                    return;
+                } catch (NumberFormatException e) {
+                    LOG.warning("Invalid user ID format: " + userIdParam);
+                } catch (Exception e) {
+                    LOG.severe("Error updating user status: " + e.getMessage());
+                }
+            }
+            response.sendRedirect(request.getContextPath() + "/Companies");
             return;
         }
 

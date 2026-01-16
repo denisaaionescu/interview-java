@@ -24,7 +24,7 @@ public class User {
     @Column(name = "first_name")
     private String firstName;
 
-    @OneToMany(mappedBy = "user", orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Position> positions = new ArrayList<>();
 
     @Column(name = "last_name")

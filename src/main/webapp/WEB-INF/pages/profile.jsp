@@ -36,9 +36,17 @@
                         <div class="title-button">
                             <h1 class="profile-title">${profile.user.companyProfile.name}</h1>
                             <div class="profile-actions">
-                                <c:if test="${pageContext.request.isUserInRole('ADMIN') && profile.user.status == 'PENDING'}">
-                                    <t:button type="accept" text="Accept" link="Profile"/>
-                                    <t:button type="reject" text="Reject" link="Profile"/>
+                                <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && profile.user.status == 'PENDING'}">
+                                    <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                        <input type="hidden" name="action" value="approve">
+                                        <input type="hidden" name="userId" value="${profile.user.id}">
+                                        <button type="submit" class="default-btn accept">Accept</button>
+                                    </form>
+                                    <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                        <input type="hidden" name="action" value="reject">
+                                        <input type="hidden" name="userId" value="${profile.user.id}">
+                                        <button type="submit" class="default-btn reject">Reject</button>
+                                    </form>
                                 </c:if>
                                 <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
                                     <t:button type="delete" text="Delete" link="Companies"/>

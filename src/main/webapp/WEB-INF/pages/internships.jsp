@@ -64,7 +64,7 @@
             </div>
 
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-                <button class="default-btn" type="submit">Delete Internships</button>
+                <button class="default-btn" type="submit" name="action" value="delete">Delete Internships</button>
             </c:if>
         </form>
 
