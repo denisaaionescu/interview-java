@@ -519,4 +519,33 @@ public class StudentBean {
             throw new EJBException(ex);
         }
     }
+
+    public List<ExportGradesDto> getStudentsWithGrades() {
+        LOG.info("getStudentsWithGrades");
+        try {
+            TypedQuery<Student> query = entityManager.createQuery(
+                    "SELECT s FROM Student s ORDER BY s.lastName", Student.class);
+            List<Student> students = query.getResultList();
+
+            List<ExportGradesDto> exportGradesDtoList = new ArrayList<>();
+            for (Student student : students) {
+                Integer grade = null;
+                if (student.getApplications() != null && !student.getApplications().isEmpty()) {
+                    grade = student.getApplications().getFirst().getFinalGrade();
+                }
+
+                ExportGradesDto dto = new ExportGradesDto(
+                        student.getFirstName(),
+                        student.getLastName(),
+                        grade
+                );
+                exportGradesDtoList.add(dto);
+            }
+
+            return exportGradesDtoList;
+        } catch (Exception ex) {
+            LOG.severe("Error retrieving students with grades: " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
 }

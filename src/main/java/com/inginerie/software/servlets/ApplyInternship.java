@@ -2,6 +2,7 @@ package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
 import com.inginerie.software.ejb.ApplicationBean;
+import com.inginerie.software.ejb.FileBean;
 import com.inginerie.software.ejb.StudentBean;
 import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;
@@ -28,6 +29,9 @@ public class ApplyInternship extends HttpServlet {
 
     @Inject
     ApplicationBean applicationBean;
+
+    @Inject
+    FileBean fileBean;
 
 
     private static final Logger LOG = Logger.getLogger(ApplyInternship.class.getName());
@@ -67,7 +71,7 @@ public class ApplyInternship extends HttpServlet {
 
             try (InputStream fileContent = cvPart.getInputStream()) {
                 byte[] cvBytes = fileContent.readAllBytes();
-                studentBean.uploadStudentCV(studentId, fileName, cvContentType, cvBytes);
+                fileBean.uploadStudentCV(studentId, fileName, cvContentType, cvBytes);
                 LOG.info("CV uploaded successfully for user email: " + email);
             } catch (Exception e) {
                 LOG.severe("Error uploading CV: " + e.getMessage());
