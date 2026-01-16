@@ -24,11 +24,11 @@ public class Message {
     private String content;
 
     @Column(name = "sender_id")
-    private String senderId;
+    private Long senderId;
 
-    public String getSenderId() {return senderId;}
+    public Long getSenderId() {return senderId;}
 
-    public void setSenderId(String senderId) {this.senderId = senderId;}
+    public void setSenderId(Long senderId) {this.senderId = senderId;}
 
     public Application getApplication() {
         return application;

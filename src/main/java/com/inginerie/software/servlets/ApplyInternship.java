@@ -1,55 +1,46 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.ejb.ApplicationBean;
+import com.inginerie.software.ejb.StudentBean;
+import com.inginerie.software.ejb.UserBean;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 
 import java.io.IOException;
-import java.util.List;
+import java.io.InputStream;
+import java.util.logging.Logger;
 
 @WebServlet(name = "ApplyInternship", value = "/ApplyInternship")
+@MultipartConfig
 public class ApplyInternship extends HttpServlet {
+    @Inject
+    UserBean userBean;
+
+    @Inject
+    StudentBean studentBean;
+
+    @Inject
+    ApplicationBean applicationBean;
+
+
+    private static final Logger LOG = Logger.getLogger(ApplyInternship.class.getName());
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        Long internshipId = Long.parseLong(request.getParameter("id"));
+        Long userID = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
 
-        // TODO: Replace mock data with real Bean call
-        // Get internship ID from request
-        // Long internshipId = Long.parseLong(request.getParameter("id"));
-        // Get logged in student from session
-        // User currentUser = (User) session.getAttribute("user");
-        // StudentDto student = studentBean.getStudentProfile(currentUser.getId());
+        StudentDto student = studentBean.findStudentById(userID);
+        UserDto user = userBean.findUserById(userID);
 
-        String internshipId = request.getParameter("id");
-
-        UserDto user = new UserDto(
-                1L,
-                "Maria",
-                "Popescu",
-                "maria.popescu@student.upt.ro",
-                Status.APPROVED,
-                null
-        );
-
-        FileDto cvFile = new FileDto(
-                1L,
-                "Maria_Popescu_CV.pdf",
-                "application/pdf",
-                new byte[0]
-        );
-
-        StudentDto student = new StudentDto(
-                1L,
-                2,
-                "Passionate about software development and eager to learn new technologies.",
-                "Computer Science",
-                null,  // pfp
-                cvFile, // cv
-                null
-        );
 
         request.setAttribute("user", user);
         request.setAttribute("student", student);
@@ -61,14 +52,35 @@ public class ApplyInternship extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // TODO: Handle form submission
-        // Get internship ID
-        String internshipId = request.getParameter("internshipId");
-        // Get description (if updated)
-        // String description = request.getParameter("description");
+        Long internshipId = Long.parseLong(request.getParameter("internshipId"));
+        // Get form parameters from multipart request
+        String email = request.getParameter("email");
+        Long studentId = userBean.getUserIdByEmail(email);
+
         // Handle CV file upload
-        // Part filePart = request.getPart("cvFile");
-        // Create application and save to database
+        Part cvPart = request.getPart("cvFile");
+        if (cvPart != null && cvPart.getSize() > 0) {
+            LOG.info("Processing CV upload for user email: " + email);
+
+            String cvContentType = cvPart.getContentType();
+            String fileName = cvPart.getSubmittedFileName();
+
+            try (InputStream fileContent = cvPart.getInputStream()) {
+                byte[] cvBytes = fileContent.readAllBytes();
+                studentBean.uploadStudentCV(studentId, fileName, cvContentType, cvBytes);
+                LOG.info("CV uploaded successfully for user email: " + email);
+            } catch (Exception e) {
+                LOG.severe("Error uploading CV: " + e.getMessage());
+                throw new ServletException("Error uploading CV", e);
+            }
+        }
+
+        // Get the message content from the form
+        String messageContent = request.getParameter("messageContent");
+
+        // Create application with message
+        applicationBean.createApplicationWithMessage(internshipId, studentId, messageContent);
+
 
         response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + internshipId);
     }
