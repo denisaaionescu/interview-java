@@ -165,7 +165,7 @@
                                 <span class="detail-label">CV</span>
                                 <c:if test="${profile.student.cv != null}">
                                     <span class="detail-value">
-                                        <a href="Profile=${profile.student.cv.id}" class="file-link">
+                                        <a href="ViewCv?id=${profile.student.cv.id}" class="file-link" target="_blank">
                                                 ${profile.student.cv.fileName}
                                         </a>
                                     </span>

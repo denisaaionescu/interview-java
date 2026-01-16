@@ -1,0 +1,30 @@
+package com.inginerie.software.ejb;
+
+import com.inginerie.software.entities.Application;
+import com.inginerie.software.entities.Message;
+import jakarta.ejb.Stateless;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+import java.util.Date;
+import java.util.logging.Logger;
+
+@Stateless
+public class MessageBean {
+    private static final Logger LOG = Logger.getLogger(MessageBean.class.getName());
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    public void createMessage(String content, Date sendDate, Long senderId, Long applicationId) {
+        Message message = new Message();
+        message.setContent(content);
+        message.setSentDate(sendDate);
+        message.setSenderId(senderId);
+        Application application = entityManager.find(Application.class, applicationId);
+        message.setApplication(application);
+        application.getMessages().add(message);
+
+        entityManager.persist(message);
+    }
+}

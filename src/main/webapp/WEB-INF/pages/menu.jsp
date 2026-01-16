@@ -34,8 +34,7 @@
 
         <div class="profile-picture-wrapper">
             <span class="profile-initial">
-<%--                TODO--%>
-<%--                ${user.firstName.charAt(0)}--%>
+               ${user.firstName.charAt(0)}
                 M
             </span>
             <img src="${pageContext.request.contextPath}/UserPhoto?id=${user.id}"
@@ -46,11 +45,11 @@
         </div>
 
         <div class="profile-dropdown">
+            <c:if test="${!pageContext.request.isUserInRole('ADMIN')}">
             <a class="dropdown-btn profile-link" href="${pageContext.request.contextPath}/Profile">
-<%--                TODO--%>
-<%--                ${user.firstName} ${user.lastName}--%>
-                Maria Popescu Gina
+              ${user.firstName} ${user.lastName}
             </a>
+            </c:if>
             <a class="dropdown-btn logout-btn" href="${pageContext.request.contextPath}/Logout">
                 Logout
             </a>

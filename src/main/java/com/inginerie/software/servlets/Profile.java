@@ -1,6 +1,7 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.ejb.FileBean;
 import com.inginerie.software.ejb.StudentBean;
 import com.inginerie.software.ejb.UserBean;
 import com.inginerie.software.entities.Student;
@@ -29,50 +30,14 @@ public class Profile extends HttpServlet {
 
     @Inject
     private UserBean userBean;
+
+    @Inject
+    private FileBean fileBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//TODO   În mod normal, într-o aplicație reală, ar arăta așa:
-//
-//  @Override
-//  protected void doGet(HttpServletRequest request, HttpServletResponse response)
-//          throws ServletException, IOException {
-//
-//      HttpSession session = request.getSession();
-//      User currentUser = (User) session.getAttribute("user"); // sau "loggedInUser"
-//
-//      if (currentUser == null) {
-//          // Redirect la login dacă nu e nimeni logat
-//          response.sendRedirect("Login");
-//          return;
-//      }
-//
-//      ProfileDto profile;
-//
-//      // Verifică rolul utilizatorului din sesiune
-//      if (currentUser.getRole() == Role.COMPANY) {
-//          // Încarcă profilul companiei bazat pe currentUser.getId()
-//          profile = companyBean.getCompanyProfile(currentUser.getId());
-//      } else if (currentUser.getRole() == Role.STUDENT) {
-//          // Încarcă profilul studentului bazat pe currentUser.getId()
-//          profile = studentBean.getStudentProfile(currentUser.getId());
-//      } else {
-//          // Department sau alt rol
-//          response.sendError(HttpServletResponse.SC_FORBIDDEN);
-//          return;
-//      }
-//
-//      request.setAttribute("profile", profile);
-//      request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
-//  }
-//
-//  Pașii:
-//  1. Obții sesiunea: request.getSession()
-//  2. Extragi utilizatorul logat din sesiune: session.getAttribute("user")
-//  3. Verifici rolul: currentUser.getRole()
-//  4. Încarci profilul corespunzător din baza de date folosind Bean-uri
-//
-        // Get the authenticated user's email from the principal
+        // Get the authenticated user's email
         String userEmail = request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : null;
 
         if (userEmail == null) {
@@ -81,40 +46,59 @@ public class Profile extends HttpServlet {
             return;
         }
 
-        LOG.info("Loading profile for user email: " + userEmail);
+        // Check if we're viewing another user's profile (e.g., student viewing company profile)
+        String userIdParam = request.getParameter("id");
+        boolean isViewingOtherProfile = userIdParam != null && !userIdParam.isEmpty();
 
-        ProfileDto profile;
+        String targetEmail = userEmail; // Default: view own profile
 
-        // Check user role and load appropriate profile from database
-        if (request.isUserInRole("COMPANY_REPRESENTATIVE") || request.isUserInRole("ADMIN")) {
-            // Load company profile from database
-            profile = userBean.getCompanyProfileByEmail(userEmail);
-            if (profile == null) {
-                LOG.warning("Company profile not found for email: " + userEmail);
-                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
-                return;
-            }
-        } else {
-            // Load student profile from database
-            profile = studentBean.getStudentProfileByEmail(userEmail);
-            if (profile == null) {
-                LOG.warning("Student profile not found for email: " + userEmail);
-                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
+        if (isViewingOtherProfile) {
+            try {
+                Long targetUserId = Long.parseLong(userIdParam);
+                // Get email of the user we want to view
+                UserDto targetUserDto = userBean.findUserById(targetUserId);
+                if (targetUserDto != null) {
+                    targetEmail = targetUserDto.getEmail();
+                    LOG.info("Viewing profile of user: " + targetEmail);
+                } else {
+                    LOG.warning("User not found with ID: " + targetUserId);
+                    response.sendError(HttpServletResponse.SC_NOT_FOUND, "User not found");
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                LOG.warning("Invalid user ID format: " + userIdParam);
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID");
                 return;
             }
         }
 
+        ProfileDto profile;
+
+        // Load profile based on target user's email
+        profile = studentBean.getStudentProfileByEmail(targetEmail);
+
+        if (profile == null) {
+            // If not a student, try loading as company/department representative
+            profile = userBean.getCompanyProfileByEmail(targetEmail);
+        }
+
+        if (profile == null) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
+            return;
+        }
+
+        // Set attribute to indicate if viewing own profile (for edit permissions)
+        request.setAttribute("isOwnProfile", targetEmail.equals(userEmail));
         request.setAttribute("profile", profile);
         request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
     }
-
 
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Get the authenticated user's email from the principal
+        // Get the authenticated user's email
         String userEmail = request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : null;
 
         if (userEmail == null) {
@@ -122,8 +106,6 @@ public class Profile extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/Profile");
             return;
         }
-
-        LOG.info("Processing request for user email: " + userEmail);
 
         // Check if this is a multipart request (file upload) or regular form (description update)
         String contentType = request.getContentType();
@@ -178,7 +160,7 @@ public class Profile extends HttpServlet {
 
             try (InputStream fileContent = photoPart.getInputStream()) {
                 byte[] photoBytes = fileContent.readAllBytes();
-                studentBean.uploadStudentPhotoByEmail(userEmail, fileName, photoContentType, photoBytes);
+                fileBean.uploadStudentPhotoByEmail(userEmail, fileName, photoContentType, photoBytes);
                 LOG.info("Photo uploaded successfully for user email: " + userEmail);
             } catch (Exception e) {
                 LOG.severe("Error uploading photo: " + e.getMessage());
@@ -195,7 +177,7 @@ public class Profile extends HttpServlet {
 
             try (InputStream fileContent = cvPart.getInputStream()) {
                 byte[] cvBytes = fileContent.readAllBytes();
-                studentBean.uploadStudentCV(student.getId(), fileName, cvContentType, cvBytes);
+                fileBean.uploadStudentCVByEmail(userEmail, fileName, cvContentType, cvBytes);
                 LOG.info("CV uploaded successfully for user email: " + userEmail);
             } catch (Exception e) {
                 LOG.severe("Error uploading CV: " + e.getMessage());
@@ -203,7 +185,6 @@ public class Profile extends HttpServlet {
             }
         }
 
-        // Redirect înapoi la pagina de profil
         response.sendRedirect(request.getContextPath() + "/Profile");
     }
 }
