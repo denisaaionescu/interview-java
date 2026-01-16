@@ -10,11 +10,19 @@
         <div class="internship-header">
             <div class="title-buttons-container">
                 <h1 class="internship-title">${internship.internshipDetails.title}</h1>
-                <c:if test="${pageContext.request.isUserInRole('ADMIN')}">
+                <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <div class="accept-delete">
                         <c:if test="${internship.internshipDetails.status == 'PENDING'}">
-                            <t:button type="accept" text="Accept Position" link="Internships"/>
-                            <t:button type="reject" text="Reject Position" link="Internships"/>
+                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                                <input type="hidden" name="action" value="approve">
+                                <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
+                                <button type="submit" class="default-btn accept">Accept Position</button>
+                            </form>
+                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                                <input type="hidden" name="action" value="reject">
+                                <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
+                                <button type="submit" class="default-btn reject">Reject Position</button>
+                            </form>
                         </c:if>
                         <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
                         <t:button type="delete" text="Delete Position" link="Internships"/>

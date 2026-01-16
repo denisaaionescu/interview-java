@@ -282,4 +282,25 @@ public class UserBean {
             throw new EJBException(ex);
         }
     }
+
+    /**
+     * Update user status (for approve/reject company profiles)
+     */
+    public void updateUserStatus(Long userId, Status status) {
+        LOG.info("Updating user status - userId: " + userId + ", status: " + status);
+        try {
+            User user = entityManager.find(User.class, userId);
+            if (user == null) {
+                LOG.warning("User not found with ID: " + userId);
+                throw new EJBException("User not found with ID: " + userId);
+            }
+
+            user.setStatus(status);
+            entityManager.merge(user);
+            LOG.info("Successfully updated user " + userId + " status to " + status);
+        } catch (Exception ex) {
+            LOG.severe("Error updating user status: " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
 }

@@ -174,6 +174,25 @@ public class ApplicationBean {
         }
     }
 
+    /**
+     * Delete all PENDING applications for a student when they get assigned to an internship
+     */
+    public void deletePendingApplicationsByStudentId(Long studentId) {
+        LOG.info("Deleting all PENDING applications for student ID: " + studentId);
+        try {
+            int deletedCount = entityManager.createQuery(
+                    "DELETE FROM Application a WHERE a.student.id = :studentId AND a.status = :status")
+                    .setParameter("studentId", studentId)
+                    .setParameter("status", Status.PENDING)
+                    .executeUpdate();
+
+            LOG.info("Deleted " + deletedCount + " PENDING applications for student ID: " + studentId);
+        } catch (Exception ex) {
+            LOG.severe("Error deleting PENDING applications for student " + studentId + ": " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
+
     public void createApplicationWithMessage(Long internshipId, Long studentId, String messageContent) {
         ApplicationDto appDto = createApplication(internshipId, studentId, null, null, Status.PENDING, new Date(), null);
         messageBean.createMessage(messageContent, new Date(), studentId, appDto.getId());

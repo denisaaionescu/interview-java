@@ -105,7 +105,7 @@ public class Students extends HttpServlet {
         try {
             if ("delete".equals(action)) {
                 // Delete selected students
-                String[] studentIds = request.getParameterValues("studentIds");
+                String[] studentIds = request.getParameterValues("selectedStudentIds");
 
                 if (studentIds != null && studentIds.length > 0) {
                     int deletedCount = 0;
@@ -142,6 +142,11 @@ public class Students extends HttpServlet {
                         for (String studentIdStr : studentIds) {
                             try {
                                 Long studentId = Long.parseLong(studentIdStr);
+
+                                // Delete all PENDING applications for this student
+                                applicationBean.deletePendingApplicationsByStudentId(studentId);
+
+                                // Create APPROVED application for the selected internship
                                 applicationBean.createApplication(
                                         positionId,
                                         studentId,
@@ -152,6 +157,7 @@ public class Students extends HttpServlet {
                                         null
                                 );
                                 assignedCount++;
+                                LOG.info("Assigned student " + studentId + " to internship " + positionId);
                             } catch (NumberFormatException e) {
                                 LOG.warning("Invalid student ID: " + studentIdStr);
                             } catch (Exception e) {

@@ -136,12 +136,27 @@ public class PositionBean {
     }
 
     public void deletePosition(Long positionId) {
+        LOG.info("Deleting position with ID: " + positionId);
         try {
             Position position = entityManager.find(Position.class, positionId);
             if (position != null) {
+                // Delete all applications associated with this position
+                // This is done explicitly to ensure all messages are deleted first
+                int deletedApplications = entityManager.createQuery(
+                        "DELETE FROM Application a WHERE a.position.id = :positionId")
+                        .setParameter("positionId", positionId)
+                        .executeUpdate();
+
+                LOG.info("Deleted " + deletedApplications + " applications for position " + positionId);
+
+                // Now delete the position itself
                 entityManager.remove(position);
+                LOG.info("Successfully deleted position " + positionId);
+            } else {
+                LOG.warning("Position not found with ID: " + positionId);
             }
         } catch (Exception ex) {
+            LOG.severe("Error deleting position " + positionId + ": " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
@@ -317,6 +332,27 @@ public class PositionBean {
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
+
+    /**
+     * Update position status (for approve/reject internships)
+     */
+    public void updatePositionStatus(Long positionId, Status status) {
+        LOG.info("Updating position status - positionId: " + positionId + ", status: " + status);
+        try {
+            Position position = entityManager.find(Position.class, positionId);
+            if (position == null) {
+                LOG.warning("Position not found with ID: " + positionId);
+                throw new EJBException("Position not found with ID: " + positionId);
+            }
+
+            position.setStatus(status);
+            entityManager.merge(position);
+            LOG.info("Successfully updated position " + positionId + " status to " + status);
+        } catch (Exception ex) {
+            LOG.severe("Error updating position status: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
