@@ -1,5 +1,6 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.PositionDetailsDto;
 import com.inginerie.software.common.PositionDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.entities.Application;
@@ -145,28 +146,73 @@ public class PositionBean {
         }
     }
 
-    public List<com.inginerie.software.common.PositionDetailsDto> findAllInFacultyPositions() {
-        LOG.info("findAllInFacultyPositions");
+    public List<PositionDetailsDto> findAllInFacultyPositions() {
+        LOG.info("=== findAllInFacultyPositions START ===");
         try {
-            TypedQuery<Position> query = entityManager.createQuery(
-                    "SELECT p FROM Position p WHERE p.user IS NULL AND p.status = :status ORDER BY p.applicationDeadline",
+            // First, get all approved positions
+            TypedQuery<Position> allQuery = entityManager.createQuery(
+                    "SELECT p FROM Position p WHERE p.status = :status ORDER BY p.applicationDeadline",
                     Position.class);
-            query.setParameter("status", Status.APPROVED);
-            List<Position> positions = query.getResultList();
+            allQuery.setParameter("status", Status.APPROVED);
+            List<Position> allPositions = allQuery.getResultList();
+            LOG.info("Total approved positions: " + allPositions.size());
 
-            List<com.inginerie.software.common.PositionDetailsDto> dtos = new ArrayList<>();
-            for (Position p : positions) {
-                dtos.add(new com.inginerie.software.common.PositionDetailsDto(
-                        p.getId(),
-                        p.getTitle(),
-                        "In-Faculty Position",
-                        p.getApplicationDeadline(),
-                        p.getStatus()
-                ));
+            // Filter manually for department representative positions
+            List<Position> inFacultyPositions = new ArrayList<>();
+            for (Position p : allPositions) {
+                LOG.info("Checking position: ID=" + p.getId() + ", Title=" + p.getTitle() +
+                        ", User=" + (p.getUser() != null ? p.getUser().getEmail() : "NULL"));
+
+                if (p.getUser() != null) {
+                    String userEmail = p.getUser().getEmail();
+
+                    // Check if user has DEPARTMENT_REPRESENTATIVE role
+                    TypedQuery<Long> roleQuery = entityManager.createQuery(
+                            "SELECT COUNT(r) FROM Role r WHERE r.userEmail = :email AND r.roleName = :role",
+                            Long.class);
+                    roleQuery.setParameter("email", userEmail);
+                    roleQuery.setParameter("role", "DEPARTMENT_REPRESENTATIVE");
+
+                    Long count = roleQuery.getSingleResult();
+                    LOG.info("  User " + userEmail + " has DEPARTMENT_REPRESENTATIVE role: " + (count > 0));
+
+                    if (count > 0) {
+                        inFacultyPositions.add(p);
+                        LOG.info("  -> Added to in-faculty positions!");
+                    }
+                }
             }
-            return dtos;
+
+            LOG.info("Found " + inFacultyPositions.size() + " in-faculty positions after filtering");
+
+            List<PositionDetailsDto> result = copyPositionsToDtoDetails(inFacultyPositions);
+            LOG.info("Returning " + result.size() + " DTOs");
+            LOG.info("=== findAllInFacultyPositions END ===");
+            return result;
         } catch (Exception ex) {
+            LOG.severe("Error finding in-faculty positions: " + ex.getMessage());
+            ex.printStackTrace();
             throw new EJBException(ex);
         }
     }
+
+    private List<PositionDetailsDto> copyPositionsToDtoDetails(List<Position> positions) {
+        List<PositionDetailsDto> dtos = new ArrayList<>();
+        for (Position p : positions) {
+            String companyName = "In-Faculty Position";
+            if (p.getUser() != null && p.getUser().getCompanyProfile() != null) {
+                companyName = p.getUser().getCompanyProfile().getName();
+            }
+
+            dtos.add(new PositionDetailsDto(
+                    p.getId(),
+                    p.getTitle(),
+                    companyName,
+                    p.getApplicationDeadline(),
+                    p.getStatus()
+            ));
+        }
+        return dtos;
+    }
+
 }

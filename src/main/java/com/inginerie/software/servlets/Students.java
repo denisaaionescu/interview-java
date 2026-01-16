@@ -88,8 +88,8 @@ public class Students extends HttpServlet {
             request.setAttribute("students", students);
 
             // Get in-faculty positions (department positions)
-            List<PositionDetailsDto> internships = positionBean.findAllInFacultyPositions();
-            request.setAttribute("internships", internships);
+                List<PositionDetailsDto> internships = positionBean.findAllInFacultyPositions();
+                request.setAttribute("internships", internships);
 
             request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
         }
@@ -106,22 +106,18 @@ public class Students extends HttpServlet {
             if ("delete".equals(action)) {
                 // Delete selected students
                 String[] studentIds = request.getParameterValues("studentIds");
-                LOG.info("Delete action triggered. Student IDs: " + (studentIds != null ? String.join(", ", studentIds) : "none"));
 
                 if (studentIds != null && studentIds.length > 0) {
                     int deletedCount = 0;
                     for (String studentIdStr : studentIds) {
                         try {
                             Long studentId = Long.parseLong(studentIdStr);
-                            LOG.info("Attempting to delete student ID: " + studentId);
                             studentBean.deleteStudent(studentId);
                             deletedCount++;
-                            LOG.info("Successfully deleted student ID: " + studentId);
                         } catch (NumberFormatException e) {
                             LOG.warning("Invalid student ID format: " + studentIdStr);
                         } catch (Exception e) {
                             LOG.severe("Failed to delete student " + studentIdStr + ": " + e.getMessage());
-                            e.printStackTrace();
                         }
                     }
 
@@ -135,9 +131,8 @@ public class Students extends HttpServlet {
                 }
 
             } else if ("assign".equals(action)) {
-                // Assign selected students to an internship
-                String[] studentIds = request.getParameterValues("studentIds");
-                String positionIdStr = request.getParameter("positionId");
+                String[] studentIds = request.getParameterValues("selectedStudentIds");
+                String positionIdStr = request.getParameter("internshipId");
 
                 if (studentIds != null && studentIds.length > 0 && positionIdStr != null && !positionIdStr.isEmpty()) {
                     try {
@@ -147,7 +142,6 @@ public class Students extends HttpServlet {
                         for (String studentIdStr : studentIds) {
                             try {
                                 Long studentId = Long.parseLong(studentIdStr);
-                                // Create application with APPROVED status for in-faculty positions
                                 applicationBean.createApplication(
                                         positionId,
                                         studentId,
