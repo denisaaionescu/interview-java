@@ -12,8 +12,9 @@ public class PositionDto {
     private Integer numberOfSlots;
     private List<ApplicationDetailsDto> applications;
     private Status status;
+    private Long userId;
 
-    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, Integer numberOfSlots, List<ApplicationDetailsDto> applications, Status status) {
+    public PositionDto(Long id, String title, String description, String requirements, Date applicationDeadline, Integer numberOfSlots, List<ApplicationDetailsDto> applications, Status status, Long userId) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -22,10 +23,16 @@ public class PositionDto {
         this.numberOfSlots = numberOfSlots;
         this.applications = applications;
         this.status = status;
+        this.userId = userId;
     }
 
     public Long getId() {
         return id;
+    }
+
+
+    public Long getUserId() {
+        return userId;
     }
 
     public void setId(Long id) {

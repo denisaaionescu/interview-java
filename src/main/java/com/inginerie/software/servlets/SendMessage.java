@@ -36,7 +36,7 @@ public class SendMessage extends HttpServlet {
 
             messageBean.createMessage(content, date, userID, applicationId);
 
-            response.sendRedirect(request.getContextPath() + "/viewApplication?id=" + applicationId);
+            response.sendRedirect(request.getContextPath() + "/ViewApplication?id=" + applicationId);
 
         } catch (NumberFormatException | NullPointerException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid Application ID");

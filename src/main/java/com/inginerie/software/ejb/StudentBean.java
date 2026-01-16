@@ -130,7 +130,7 @@ public class StudentBean {
         );
     }
 
-    private StudentDto copyStudentToDtoWithApplications(Student student) {
+    public StudentDto copyStudentToDtoWithApplications(Student student) {
         // Get profile picture (image files)
         FileDto pfp = student.getFiles().stream()
                 .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))

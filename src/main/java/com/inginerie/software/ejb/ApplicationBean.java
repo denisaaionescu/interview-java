@@ -1,6 +1,7 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.ApplicationDto;
+import com.inginerie.software.common.MessageDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.Message;
@@ -26,6 +27,9 @@ public class ApplicationBean {
     EntityManager entityManager;
 
     @Inject
+    StudentBean studentBean;
+
+    @Inject
     MessageBean messageBean;
 
     public List<ApplicationDto> findAllApplications() {
@@ -48,8 +52,6 @@ public class ApplicationBean {
         }
     }
 
-
-
     private ApplicationDto copyApplicationToDto(Application app) {
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
         Status applicationStatus = app.getStatus();
@@ -61,8 +63,8 @@ public class ApplicationBean {
                 app.getInterviewSummary(),
                 app.getFinalGrade(),
                 app.getApplicationDate(),
-                null,
-                null
+                app.getStudent() != null ? studentBean.copyStudentToDtoWithApplications(app.getStudent()) : null,
+                new ArrayList<MessageDto>(messageBean.copyMessagesToDtoList(app.getMessages()))
         );
     }
 
@@ -113,6 +115,7 @@ public class ApplicationBean {
             entityManager.persist(app);
             entityManager.flush();
             return copyApplicationToDto(app);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -175,7 +178,8 @@ public class ApplicationBean {
     }
 
     public void createApplicationWithMessage(Long internshipId, Long studentId, String messageContent) {
-        ApplicationDto appDto = createApplication(internshipId, studentId, null, null, Status.PENDING, new Date(), null);
-        messageBean.createMessage(messageContent, new Date(), studentId, appDto.getId());
+        ApplicationDto dto = createApplication(internshipId, studentId, null,
+                null, Status.PENDING, new Date(), new ArrayList<>());
+        messageBean.createMessage(messageContent, new Date(), studentId, dto.getId());
     }
 }
