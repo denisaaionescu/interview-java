@@ -38,10 +38,13 @@
                 <c:forEach var="student" items="${students}">
                     <div class="table-row" data-status="${student.hasInternship}">
                         <div class="student-name">
+                            <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
                             <input type="checkbox" name="selectedStudentIds" value="${student.userId}">
+                            </c:if>
                             <a href="${pageContext.request.contextPath}/Profile?id=${student.userId}">
                                     ${student.firstName} ${student.lastName}
                             </a>
+
                         </div>
                         <div class="student-email">${student.email}</div>
                         <div class="student-major">${student.major}</div>
@@ -53,15 +56,22 @@
                     </div>
                 </c:forEach>
             </div>
+            <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
             <div class="assign-delete">
+
                 <select name="internshipId" class="default-select">
+
                     <option value="" disabled selected>Choose Internship...</option>
+
                     <c:forEach var="internship" items="${internships}">
                         <option value="${internship.id}">${internship.title}</option>
                     </c:forEach>
                 </select>
+                </c:if>
+                <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
                 <button type="submit" name="action" class="default-btn" value="assign">Assign to Internship</button>
                 <button type="submit" name="action" class="default-btn" value="delete">Delete selected</button>
+                </c:if>
             </div>
         </form>
 
