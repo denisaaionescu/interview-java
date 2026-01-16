@@ -142,16 +142,22 @@ public class PositionBean {
         try {
             Position position = entityManager.find(Position.class, positionId);
             if (position != null) {
-                // Delete all applications associated with this position
-                // This is done explicitly to ensure all messages are deleted first
+                // Step 1: Delete all messages associated with applications of this position
+                int deletedMessages = entityManager.createQuery(
+                        "DELETE FROM Message m WHERE m.application.id IN " +
+                        "(SELECT a.id FROM Application a WHERE a.position.id = :positionId)")
+                        .setParameter("positionId", positionId)
+                        .executeUpdate();
+                LOG.info("Deleted " + deletedMessages + " messages for position " + positionId);
+
+                // Step 2: Delete all applications associated with this position
                 int deletedApplications = entityManager.createQuery(
                         "DELETE FROM Application a WHERE a.position.id = :positionId")
                         .setParameter("positionId", positionId)
                         .executeUpdate();
-
                 LOG.info("Deleted " + deletedApplications + " applications for position " + positionId);
 
-                // Now delete the position itself
+                // Step 3: Now delete the position itself
                 entityManager.remove(position);
                 LOG.info("Successfully deleted position " + positionId);
             } else {
@@ -159,6 +165,7 @@ public class PositionBean {
             }
         } catch (Exception ex) {
             LOG.severe("Error deleting position " + positionId + ": " + ex.getMessage());
+            ex.printStackTrace();
             throw new EJBException(ex);
         }
     }
