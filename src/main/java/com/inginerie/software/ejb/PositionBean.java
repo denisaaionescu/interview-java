@@ -47,7 +47,8 @@ public class PositionBean {
                     p.getApplicationDeadline(),
                     p.getAvailableSlots(),
                     null,
-                    p.getStatus()
+                    p.getStatus(),
+                    p.getUser() != null ? p.getUser().getId() : null
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -65,7 +66,8 @@ public class PositionBean {
                     p.getApplicationDeadline(),
                     p.getAvailableSlots(),
                     null,
-                    p.getStatus()
+                    p.getStatus(),
+                    p.getUser() != null ? p.getUser().getId() : null
             ));
         }
         return dtos;
@@ -141,6 +143,32 @@ public class PositionBean {
             if (position != null) {
                 entityManager.remove(position);
             }
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public PositionDto findPositionByTitle(String title) {
+        try {
+            TypedQuery<Position> query = entityManager.createQuery(
+                    "SELECT p FROM Position p WHERE p.title = :title", Position.class);
+            query.setParameter("title", title);
+            List<Position> positions = query.getResultList();
+            if (positions.isEmpty()) {
+                return null;
+            }
+            Position p = positions.get(0);
+            return new PositionDto(
+                    p.getId(),
+                    p.getTitle(),
+                    p.getDescription(),
+                    p.getRequirements(),
+                    p.getApplicationDeadline(),
+                    p.getAvailableSlots(),
+                    null,
+                    p.getStatus(),
+                    p.getUser() != null ? p.getUser().getId() : null
+            );
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -284,7 +312,8 @@ public class PositionBean {
                     position.getApplicationDeadline(),
                     position.getAvailableSlots(),
                     applicationDtos,
-                    position.getStatus()
+                    position.getStatus(),
+                    position.getUser() != null ? position.getUser().getId() : null
             );
 
             // 3. Fetch User (company/department representative) for this position
