@@ -55,6 +55,7 @@ public class ViewInternship extends HttpServlet {
             LOG.severe("Error loading internship details: " + e.getMessage());
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error loading internship details");
         }
+
     }
 
     @Override

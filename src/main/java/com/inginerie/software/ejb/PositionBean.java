@@ -47,7 +47,8 @@ public class PositionBean {
                     p.getApplicationDeadline(),
                     p.getAvailableSlots(),
                     null,
-                    p.getStatus()
+                    p.getStatus(),
+                    p.getUser() != null ? p.getUser().getId() : null
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -65,7 +66,8 @@ public class PositionBean {
                     p.getApplicationDeadline(),
                     p.getAvailableSlots(),
                     null,
-                    p.getStatus()
+                    p.getStatus(),
+                    p.getUser() != null ? p.getUser().getId() : null
             ));
         }
         return dtos;
@@ -211,6 +213,85 @@ public class PositionBean {
         }
     }
 
+    public PositionDto findPositionByTitle(String title) {
+        try {
+            TypedQuery<Position> query = entityManager.createQuery(
+                    "SELECT p FROM Position p WHERE p.title = :title", Position.class);
+            query.setParameter("title", title);
+            List<Position> positions = query.getResultList();
+            if (positions.isEmpty()) {
+                return null;
+            }
+            Position p = positions.get(0);
+            return new PositionDto(
+                    p.getId(),
+                    p.getTitle(),
+                    p.getDescription(),
+                    p.getRequirements(),
+                    p.getApplicationDeadline(),
+                    p.getAvailableSlots(),
+                    null,
+                    p.getStatus(),
+                    p.getUser() != null ? p.getUser().getId() : null
+            );
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+//    public List<InternshipDetailsDto> findInternshipsForUser(Long userId, String role) {
+//        try {
+//            List<Object[]> rows;
+//
+//            if ("DEPARTMENT_REPRESENTATIVE".equals(role)) {
+//                rows = entityManager.createQuery("""
+//                            SELECT DISTINCT p, cp.name
+//                            FROM Position p
+//                            JOIN p.applications a
+//                            JOIN a.student s
+//                            JOIN s.companyProfile cp
+//                        """, Object[].class).getResultList();
+//            } else if ("STUDENT".equals(role)) {
+//
+//                rows = entityManager.createQuery("""
+//                                    SELECT DISTINCT p, cp.name
+//                                    FROM Position p
+//                                    JOIN p.applications a
+//                                    JOIN a.student s
+//                                    JOIN s.companyProfile cp
+//                                    WHERE p.status = :status
+//                                """, Object[].class)
+//                        .setParameter("status", Status.APPROVED.name())
+//                        .getResultList();
+//
+//            } else if ("COMPANY_REPRESENTATIVE".equals(role)) {
+//
+//                rows = entityManager.createQuery("""
+//                                    SELECT DISTINCT p, cp.name
+//                                    FROM Position p
+//                                    JOIN p.applications a
+//                                    JOIN a.student s
+//                                    JOIN s.companyProfile cp
+//                                    WHERE cp.id = (
+//                                        SELECT u2.companyProfile.id
+//                                        FROM User u2
+//                                        WHERE u2.id = :uid
+//                                    )
+//                                """, Object[].class)
+//                        .setParameter("uid", userId)
+//                        .getResultList();
+//
+//            } else {
+//                return new ArrayList<>();
+//            }
+//
+//            return copyRowsToInternshipDetails(rows);
+//
+//        } catch (Exception ex) {
+//            throw new EJBException(ex);
+//        }
+//    }
+//
+
     private List<PositionDetailsDto> copyPositionsToDtoDetails(List<Position> positions) {
         List<PositionDetailsDto> dtos = new ArrayList<>();
         for (Position p : positions) {
@@ -281,8 +362,8 @@ public class PositionBean {
                         studentFullName,
                         position.getTitle(),
                         position.getUser() != null && position.getUser().getCompanyProfile() != null
-                                ? position.getUser().getCompanyProfile().getName()
-                                : "In-Faculty Position",
+                            ? position.getUser().getCompanyProfile().getName()
+                            : "In-Faculty Position",
                         app.getApplicationDate(),
                         app.getStatus() != null ? app.getStatus().toString() : "PENDING"
                 ));
@@ -297,7 +378,8 @@ public class PositionBean {
                     position.getApplicationDeadline(),
                     position.getAvailableSlots(),
                     applicationDtos,
-                    position.getStatus()
+                    position.getStatus(),
+                    position.getUser() != null ? position.getUser().getId() : null
             );
 
             // 3. Fetch User (company/department representative) for this position

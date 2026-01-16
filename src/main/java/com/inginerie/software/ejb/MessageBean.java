@@ -1,12 +1,15 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.MessageDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.Message;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.logging.Logger;
 
 @Stateless
@@ -26,5 +29,23 @@ public class MessageBean {
         application.getMessages().add(message);
 
         entityManager.persist(message);
+    }
+
+    public List<MessageDto> copyMessagesToDtoList(List<Message> messages) {
+        List<MessageDto> messageDtos = new ArrayList<>();
+        for (Message message : messages) {
+            MessageDto dto = copyMessageToDto(message);
+            messageDtos.add(dto);
+        }
+        return messageDtos;
+    }
+
+    private MessageDto copyMessageToDto(Message message) {
+        return new MessageDto(
+                message.getId(),
+                message.getSenderId(),
+                message.getContent(),
+                message.getSentDate()
+        );
     }
 }

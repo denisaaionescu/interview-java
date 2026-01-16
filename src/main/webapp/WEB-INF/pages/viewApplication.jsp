@@ -49,7 +49,7 @@
             <c:choose>
                 <%--Application Sidebar (for companies)--%>
                 <%--TODO--%>
-                <c:when test="false">
+                <c:when test="${!pageContext.request.isUserInRole('STUDENT')}">
 
                     <aside class="sidebar">
                         <div class="sidebar-card">

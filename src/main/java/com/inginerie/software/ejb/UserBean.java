@@ -92,7 +92,14 @@ public class UserBean {
                     u.getLastName(),
                     u.getEmail(),
                     u.getStatus(),
-                    null
+                    u.getCompanyProfile() != null ? new CompanyProfileDto(
+                            u.getCompanyProfile().getId(),
+                            u.getCompanyProfile().getName(),
+                            u.getCompanyProfile().getDomain(),
+                            u.getCompanyProfile().getWebsite(),
+                            u.getCompanyProfile().getDescription()
+                    ) : null
+
             );
         } catch (Exception ex) {
             throw new EJBException(ex);

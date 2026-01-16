@@ -53,7 +53,9 @@ public class AddInternship extends HttpServlet {
 
         Long userId = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
 
-        positionBean.createPosition(title, description, requirements, numberOfPositions, applicationDeadline, userId, Status.PENDING);
+        Status status = request.isUserInRole("DEPARTMENT_REPRESENTATIVE") ? Status.APPROVED : Status.PENDING;
+
+        positionBean.createPosition(title, description, requirements, numberOfPositions, applicationDeadline, userId, status);
 
         response.sendRedirect(request.getContextPath() + "/Internships");
     }
