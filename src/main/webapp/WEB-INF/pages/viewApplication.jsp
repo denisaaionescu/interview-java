@@ -85,7 +85,7 @@
                             <div class="detail-item">
                                 <label>CV</label>
                                 <p class="detail-value file-link"><a
-                                        href="${pageContext.request.contextPath}/DownloadCV?studentId=${user.id}">Download
+                                        href="${pageContext.request.contextPath}/ViewCv?id=${user.id}">Download
                                     CV</a></p>
                             </div>
 

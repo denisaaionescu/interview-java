@@ -201,4 +201,18 @@ public class ApplicationBean {
                 null, Status.PENDING, new Date(), new ArrayList<>());
         messageBean.createMessage(messageContent, new Date(), studentId, dto.getId());
     }
+
+    public boolean hasStudentApplied(Long positionId, Long studentId) {
+        try {
+            TypedQuery<Long> query = entityManager.createQuery(
+                    "SELECT COUNT(a) FROM Application a WHERE a.position.id = :positionId AND a.student.id = :studentId",
+                    Long.class);
+            query.setParameter("positionId", positionId);
+            query.setParameter("studentId", studentId);
+            Long count = query.getSingleResult();
+            return count > 0;
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
 }

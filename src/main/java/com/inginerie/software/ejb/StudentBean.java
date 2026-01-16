@@ -92,7 +92,7 @@ public class StudentBean {
             Student student = entityManager.find(Student.class, id);
             if (student == null) return null;
 
-            return copyStudentToDto(student);
+            return copyStudentToDtoWithApplications(student);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

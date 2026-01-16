@@ -1,10 +1,7 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
-import com.inginerie.software.ejb.ApplicationBean;
-import com.inginerie.software.ejb.FileBean;
-import com.inginerie.software.ejb.StudentBean;
-import com.inginerie.software.ejb.UserBean;
+import com.inginerie.software.ejb.*;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -33,6 +30,8 @@ public class ApplyInternship extends HttpServlet {
     @Inject
     FileBean fileBean;
 
+    @Inject
+    PositionBean positionBean;
 
     private static final Logger LOG = Logger.getLogger(ApplyInternship.class.getName());
 
@@ -60,6 +59,15 @@ public class ApplyInternship extends HttpServlet {
         // Get form parameters from multipart request
         String email = request.getParameter("email");
         Long studentId = userBean.getUserIdByEmail(email);
+        StudentDto student = studentBean.findStudentById(studentId);
+
+        // Check if student has already applied to this internship
+        if (applicationBean.hasStudentApplied(internshipId, studentId)) {
+            LOG.warning("Student with ID " + studentId + " has already applied to internship " + internshipId);
+            response.sendRedirect(request.getContextPath() + "/Internships");
+            return;
+        }
+
 
         // Handle CV file upload
         Part cvPart = request.getPart("cvFile");
