@@ -8,6 +8,7 @@ public class PositionDetailsDto {
     private String companyName;
     private Date applicationDeadline;
     private Status status;
+    private Long userId;
 
     public PositionDetailsDto(Long id, String title, String companyName, Date applicationDeadline, Status status) {
         this.id = id;
@@ -55,5 +56,13 @@ public class PositionDetailsDto {
 
     public void setStatus(Status status) {
         this.status = status;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

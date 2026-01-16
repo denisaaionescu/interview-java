@@ -493,8 +493,7 @@ public class StudentBean {
             }
 
             if (!(user instanceof Student)) {
-                LOG.warning("User with email " + email + " is not a student");
-                return null;
+                    return null;
             }
 
             Student student = (Student) user;

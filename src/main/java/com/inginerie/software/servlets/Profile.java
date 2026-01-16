@@ -33,6 +33,7 @@ public class Profile extends HttpServlet {
 
     @Inject
     private FileBean fileBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -45,28 +46,52 @@ public class Profile extends HttpServlet {
             return;
         }
 
-        ProfileDto profile;
+        // Check if we're viewing another user's profile (e.g., student viewing company profile)
+        String userIdParam = request.getParameter("id");
+        boolean isViewingOtherProfile = userIdParam != null && !userIdParam.isEmpty();
 
-        // Check user role and load appropriate profile from database
-        if (request.isUserInRole("COMPANY_REPRESENTATIVE") || request.isUserInRole("DEPARTMENT_REPRESENTATIVE") || request.isUserInRole("ADMIN")) {
-            profile = userBean.getCompanyProfileByEmail(userEmail);
-            if (profile == null) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
-                return;
-            }
-        } else {
-            // Load student profile from database
-            profile = studentBean.getStudentProfileByEmail(userEmail);
-            if (profile == null) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
+        String targetEmail = userEmail; // Default: view own profile
+
+        if (isViewingOtherProfile) {
+            try {
+                Long targetUserId = Long.parseLong(userIdParam);
+                // Get email of the user we want to view
+                UserDto targetUserDto = userBean.findUserById(targetUserId);
+                if (targetUserDto != null) {
+                    targetEmail = targetUserDto.getEmail();
+                    LOG.info("Viewing profile of user: " + targetEmail);
+                } else {
+                    LOG.warning("User not found with ID: " + targetUserId);
+                    response.sendError(HttpServletResponse.SC_NOT_FOUND, "User not found");
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                LOG.warning("Invalid user ID format: " + userIdParam);
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID");
                 return;
             }
         }
 
+        ProfileDto profile;
+
+        // Load profile based on target user's email
+        profile = studentBean.getStudentProfileByEmail(targetEmail);
+
+        if (profile == null) {
+            // If not a student, try loading as company/department representative
+            profile = userBean.getCompanyProfileByEmail(targetEmail);
+        }
+
+        if (profile == null) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
+            return;
+        }
+
+        // Set attribute to indicate if viewing own profile (for edit permissions)
+        request.setAttribute("isOwnProfile", targetEmail.equals(userEmail));
         request.setAttribute("profile", profile);
         request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
     }
-
 
 
     @Override

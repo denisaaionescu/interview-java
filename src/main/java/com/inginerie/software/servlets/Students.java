@@ -70,9 +70,6 @@ public class Students extends HttpServlet {
             request.setAttribute("currentPage", currentPage);
             request.setAttribute("studentCount", studentCount);
             request.setAttribute("students", students);
-        request.setAttribute("totalPages", totalPages);
-        request.setAttribute("currentPage", currentPage);
-        request.setAttribute("studentCount", studentCount);
 
 //        TODO: function shall return the department positions
         List<PositionDetailsDto> internships = new ArrayList<>();
