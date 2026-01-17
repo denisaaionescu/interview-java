@@ -8,23 +8,61 @@
     <div class="table-wrapper">
         <div class="actions-container">
             <div class="search-box">
-                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
+                <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
                 <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
             </div>
+    <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
+            <button class="delete-btn" type="submit" name="action" value="delete">
+                    <div class="delete-btn-content">
+                        <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
+                        <span>Delete All Students</span>
+                    </div>
+                </button>
+            </c:if>
         </div>
 
         <div class="filter-options">
             <span class="filter-label">Filter by internship status:</span>
-            <div class="filter-buttons-group">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="true">Assigned</button>
-                <button class="filter-btn" data-filter="false">Unassigned</button>
+            <div class="filter-row">
+                <div class="filter-buttons-group">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="true">Assigned</button>
+                    <button class="filter-btn" data-filter="false">Unassigned</button>
+                </div>
+                <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                    <div class="buttons-group">
+                        <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
+                              class="import-form">
+                            <label for="excel-upload" class="action-btn">
+                                <div class="action-btn-content">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                    <span>Import Students</span>
+                                </div>
+                            </label>
+                            <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
+                                   onchange="this.form.submit()" style="display: none;">
+                        </form>
+                        <a href="${pageContext.request.contextPath}/ExportStudentsGrades" class="action-btn">
+                            <div class="action-btn-content">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Export Grades</span>
+                            </div>
+                        </a>
+                    </div>
+                </c:if>
             </div>
         </div>
+
 
         <form method="POST" action="${pageContext.request.contextPath}/Students">
             <div class="table-header">
@@ -38,9 +76,6 @@
                 <c:forEach var="student" items="${students}">
                     <div class="table-row" data-status="${student.hasInternship}">
                         <div class="student-name">
-                            <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
-                            <input type="checkbox" name="selectedStudentIds" value="${student.userId}">
-                            </c:if>
                             <a href="${pageContext.request.contextPath}/Profile?id=${student.userId}">
                                     ${student.firstName} ${student.lastName}
                             </a>
@@ -56,46 +91,9 @@
                     </div>
                 </c:forEach>
             </div>
-            <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
-            <div class="assign-delete">
-
-                <select name="internshipId" class="default-select">
-
-                    <option value="" disabled selected>Choose Internship...</option>
-
-                    <c:forEach var="internship" items="${internships}">
-                        <option value="${internship.id}">${internship.title}</option>
-                    </c:forEach>
-                </select>
-                </c:if>
-                <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
-                <button type="submit" name="action" class="default-btn" value="assign">Assign to Internship</button>
-                <button type="submit" name="action" class="default-btn" value="delete">Delete selected</button>
-                </c:if>
-            </div>
         </form>
 
         <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}"/>
-
-        <div class="actions-buttons">
-            <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
-                  class="import-form">
-                <div class="import-button">
-                    <label for="excel-upload" class="default-btn import-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17 8 12 3 7 8"></polyline>
-                            <line x1="12" y1="3" x2="12" y2="15"></line>
-                        </svg>
-                        Import Students
-                    </label>
-                    <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
-                           onchange="this.form.submit()" style="display: none;">
-                </div>
-            </form>
-            <t:button text="Export Grades" link="ExportStudentsGrades"/>
-        </div>
 
     </div>
 

@@ -25,7 +25,7 @@
                             </form>
                         </c:if>
                         <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
-                        <t:button type="delete" text="Delete Position" link="Internships"/>
+                            <t:button type="delete" text="Delete Position" link="Internships"/>
                         </c:if>
                     </div>
                 </c:if>

@@ -20,10 +20,10 @@
                         <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput" onchange="document.getElementById('photoForm').submit();">
                     </form>
                     <div class="den">
-                    <div class="profile-info">
-                        <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
-                        <div class="profile-subtitle">${profile.user.email}</div>
-                    </div>
+                        <div class="profile-info">
+                            <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
+                            <div class="profile-subtitle">${profile.user.email}</div>
+                        </div>
                         <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
                             <t:button type="delete" text="Delete" link="Students"/>
                         </c:if>
