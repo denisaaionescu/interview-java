@@ -13,7 +13,6 @@ public class UserProfileDto {
     private final String email;
     private final Status status;
     private final CompanyProfileDto companyProfile;
-
     private final List<PositionProfileDto> positions;
 
     public UserProfileDto(Long id, String firstName, String lastName, String email, Status status, CompanyProfileDto companyProfile, List<PositionProfileDto> positions) {

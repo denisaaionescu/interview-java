@@ -1,7 +1,7 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
-import com.inginerie.software.common.application.ApplicationDetailsDto;
+import com.inginerie.software.common.application.ApplicationProfileDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
@@ -347,16 +347,15 @@ public class PositionBean {
             List<Application> applications = appQuery.getResultList();
 
             // Convert applications to DTOs
-            List<ApplicationDetailsDto> applicationDtos = new ArrayList<>();
+            List<ApplicationProfileDto> applicationDtos = new ArrayList<>();
             for (Application app : applications) {
                 String studentFullName = "Unknown Student";
                 if (app.getStudent() != null) {
                     studentFullName = app.getStudent().getFirstName() + " " + app.getStudent().getLastName();
                 }
 
-                applicationDtos.add(new ApplicationDetailsDto(
+                applicationDtos.add(new ApplicationProfileDto(
                         app.getId(),
-                        studentFullName,
                         position.getTitle(),
                         position.getUser() != null && position.getUser().getCompanyProfile() != null
                             ? position.getUser().getCompanyProfile().getName()

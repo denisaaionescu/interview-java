@@ -1,6 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.application.ApplicationDto;
+import com.inginerie.software.common.application.ApplicationViewDto;
 import com.inginerie.software.common.application.MessageDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.entities.Application;
@@ -32,7 +32,7 @@ public class ApplicationBean {
     @Inject
     MessageBean messageBean;
 
-    public List<ApplicationDto> findAllApplications() {
+    public List<ApplicationViewDto> findAllApplications() {
         try {
             TypedQuery<Application> query = entityManager.createQuery("SELECT a FROM Application a", Application.class);
             List<Application> applications = query.getResultList();
@@ -42,7 +42,7 @@ public class ApplicationBean {
         }
     }
 
-    public ApplicationDto findApplicationById(Long id) {
+    public ApplicationViewDto findApplicationById(Long id) {
         try {
             Application app = entityManager.find(Application.class, id);
             if (app == null) return null;
@@ -52,33 +52,34 @@ public class ApplicationBean {
         }
     }
 
-    private ApplicationDto copyApplicationToDto(Application app) {
+    private ApplicationViewDto copyApplicationToDto(Application app) {
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
         Status applicationStatus = app.getStatus();
-
-        return new ApplicationDto(
+//      TODO
+        return new ApplicationViewDto(
                 app.getId(),
-                positionTitle,
                 app.getStatus(),
+                app.getApplicationDate(),
                 app.getInterviewSummary(),
                 app.getFinalGrade(),
-                app.getApplicationDate(),
-                app.getStudent() != null ? studentBean.copyStudentToDtoWithApplications(app.getStudent()) : null,
-                new ArrayList<MessageDto>(messageBean.copyMessagesToDtoList(app.getMessages()))
+                new ArrayList<MessageDto>(messageBean.copyMessagesToDtoList(app.getMessages())),
+                positionTitle,
+                null,
+                null
         );
     }
 
-    private List<ApplicationDto> copyApplicationsToDto(List<Application> applications) {
-        List<ApplicationDto> dtos = new ArrayList<>();
+    private List<ApplicationViewDto> copyApplicationsToDto(List<Application> applications) {
+        List<ApplicationViewDto> dtos = new ArrayList<>();
         for (Application app : applications) {
             dtos.add(copyApplicationToDto(app));
         }
         return dtos;
     }
 
-    public ApplicationDto createApplication(Long positionId, Long studentId, Integer finalGrade,
-                                  String interviewSummary, Status status, Date applicationDate,
-                                  List<Long> messageIds) {
+    public ApplicationViewDto createApplication(Long positionId, Long studentId, Integer finalGrade,
+                                                String interviewSummary, Status status, Date applicationDate,
+                                                List<Long> messageIds) {
         try {
             if (positionId == null || studentId == null) {
                 throw new EJBException("positionId and studentId are required");
@@ -197,9 +198,10 @@ public class ApplicationBean {
     }
 
     public void createApplicationWithMessage(Long internshipId, Long studentId, String messageContent) {
-        ApplicationDto dto = createApplication(internshipId, studentId, null,
+        ApplicationViewDto dto = createApplication(internshipId, studentId, null,
                 null, Status.PENDING, new Date(), new ArrayList<>());
-        messageBean.createMessage(messageContent, new Date(), studentId, dto.getId());
+//        TODO
+        messageBean.createMessage(messageContent, new Date(), studentId, dto.getApplicationId());
     }
 
     public boolean hasStudentApplied(Long positionId, Long studentId) {

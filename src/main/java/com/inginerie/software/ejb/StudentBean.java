@@ -2,7 +2,7 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
 
-import com.inginerie.software.common.application.ApplicationDetailsDto;
+import com.inginerie.software.common.application.ApplicationProfileDto;
 import com.inginerie.software.common.student.*;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
@@ -151,7 +151,7 @@ public class StudentBean {
                 .orElse(null);
 
         // Get applications
-        List<ApplicationDetailsDto> applications = student.getApplications().stream()
+        List<ApplicationProfileDto> applications = student.getApplications().stream()
                 .map(app -> {
                     String companyName = "N/A";
                     if (app.getPosition() != null && app.getPosition().getUser() != null) {
@@ -161,9 +161,8 @@ public class StudentBean {
                         }
                     }
 
-                    return new ApplicationDetailsDto(
+                    return new ApplicationProfileDto(
                             app.getId(),
-                            student.getFirstName() + " " + student.getLastName(),
                             app.getPosition() != null ? app.getPosition().getTitle() : "N/A",
                             companyName,
                             app.getApplicationDate(),

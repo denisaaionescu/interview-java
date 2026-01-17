@@ -1,7 +1,7 @@
 package com.inginerie.software.common.position;
 
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.application.ApplicationDetailsDto;
+import com.inginerie.software.common.application.ApplicationProfileDto;
 
 import java.util.Date;
 import java.util.List;
@@ -14,16 +14,16 @@ public class PositionViewDto {
     private final Date positionApplicationDeadline;
     private final Integer positionNumberOfSlots;
     private final Status positionStatus;
-    private final List<ApplicationDetailsDto> positionApplications;
+    private final List<ApplicationProfileDto> positionApplications;
 
-//    company details
+    //    company details
     private final Long representativeId;
     private final String companyName;
     private final String representativeFirstName;
     private final String getRepresentativeLastName;
     private final String representativeEmail;
 
-    public PositionViewDto(Long positionId, String positionTitle, String positionDescription, String positionRequirements, Date positionApplicationDeadline, Integer positionNumberOfSlots, Status positionStatus, List<ApplicationDetailsDto> positionApplications, Long representativeId, String companyName, String representativeFirstName, String getRepresentativeLastName, String representativeEmail) {
+    public PositionViewDto(Long positionId, String positionTitle, String positionDescription, String positionRequirements, Date positionApplicationDeadline, Integer positionNumberOfSlots, Status positionStatus, List<ApplicationProfileDto> positionApplications, Long representativeId, String companyName, String representativeFirstName, String getRepresentativeLastName, String representativeEmail) {
         this.positionId = positionId;
         this.positionTitle = positionTitle;
         this.positionDescription = positionDescription;
@@ -67,7 +67,7 @@ public class PositionViewDto {
         return positionStatus;
     }
 
-    public List<ApplicationDetailsDto> getPositionApplications() {
+    public List<ApplicationProfileDto> getPositionApplications() {
         return positionApplications;
     }
 
