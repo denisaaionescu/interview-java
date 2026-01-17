@@ -11,13 +11,15 @@
                 <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
                 <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
             </div>
-    <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
-            <button class="delete-btn" type="submit" name="action" value="delete">
-                    <div class="delete-btn-content">
-                        <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
-                        <span>Delete All Students</span>
-                    </div>
-                </button>
+    <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+            <form method="POST" action="${pageContext.request.contextPath}/Students" class="delete-form">
+                    <button class="delete-btn" type="submit" name="action" value="deleteAll">
+                        <div class="delete-btn-content">
+                            <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
+                            <span>Delete All Students</span>
+                        </div>
+                    </button>
+                </form>
             </c:if>
         </div>
 

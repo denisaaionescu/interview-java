@@ -21,12 +21,14 @@
                         <span>Add Internship</span>
                     </div>
                 </a>
-                    <button class="delete-btn" type="submit" name="action" value="delete">
-                        <div class="delete-btn-content">
-                            <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
-                            <span>Delete  All Internships</span>
-                        </div>
-                    </button>
+                    <form method="POST" action="${pageContext.request.contextPath}/Internships" class="delete-form">
+                        <button class="delete-btn" type="submit" name="action" value="deleteAll">
+                            <div class="delete-btn-content">
+                                <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
+                                <span>Delete All Internships</span>
+                            </div>
+                        </button>
+                    </form>
                 </div>
             </c:if>
         </div>

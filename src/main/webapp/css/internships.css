@@ -192,6 +192,10 @@
     filter: brightness(0);
 }
 
+.delete-form {
+    display: flex;
+}
+
 .default-btn {
     margin-top: 20px;
 }

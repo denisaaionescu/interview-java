@@ -24,7 +24,7 @@
                             <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
                             <div class="profile-subtitle">${profile.user.email}</div>
                         </div>
-                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
+                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                             <t:button type="delete" text="Delete" link="Students"/>
                         </c:if>
                     </div>
@@ -48,7 +48,7 @@
                                         <button type="submit" class="default-btn reject">Reject</button>
                                     </form>
                                 </c:if>
-                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
+                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                                     <t:button type="delete" text="Delete" link="Companies"/>
                                     <t:button text="Edit profile" link="EditCompanyProfile" type="edit"/>
                                 </c:if>

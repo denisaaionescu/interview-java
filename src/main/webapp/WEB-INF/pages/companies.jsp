@@ -14,12 +14,14 @@
             </div>
         </div>
         <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-            <button class="delete-btn" type="submit" name="action" value="delete">
-                <div class="delete-btn-content">
-                    <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
-                    <span>Delete  All Companies</span>
-                </div>
-            </button>
+            <form method="POST" action="${pageContext.request.contextPath}/Companies" class="delete-form">
+                <button class="delete-btn" type="submit" name="action" value="deleteAll">
+                    <div class="delete-btn-content">
+                        <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
+                        <span>Delete All Companies</span>
+                    </div>
+                </button>
+            </form>
         </c:if>
         </div>
         <form>
