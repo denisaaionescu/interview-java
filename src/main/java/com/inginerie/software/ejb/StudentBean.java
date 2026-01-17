@@ -126,6 +126,8 @@ public class StudentBean {
 
         return new StudentProfileDto(
                 student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
                 student.getYear(),
                 student.getDescription(),
                 student.getMajor(),
@@ -173,6 +175,8 @@ public class StudentBean {
 
         return new StudentProfileDto(
                 student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
                 student.getYear(),
                 student.getDescription(),
                 student.getMajor(),

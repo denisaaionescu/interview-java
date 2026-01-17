@@ -6,6 +6,8 @@ import java.util.List;
 
 public class StudentProfileDto {
     private final Long id;
+    private final String firstName;
+    private final String lastName;
     private final int year;
     private final String description;
     private final String major;
@@ -13,14 +15,24 @@ public class StudentProfileDto {
     private final FileDto cv;
     private final List<ApplicationProfileDto> applications;
 
-    public StudentProfileDto(Long id, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationProfileDto> applications) {
+    public StudentProfileDto(Long id, String firstName, String lastName, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationProfileDto> applications) {
         this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.year = year;
         this.description = description;
         this.major = major;
         this.profilePicture = profilePicture;
         this.cv = cv;
         this.applications = applications;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
     }
 
     public Long getId() {
