@@ -3,6 +3,7 @@ package com.inginerie.software.servlets;
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.application.ApplicationDto;
 import com.inginerie.software.common.position.PositionProfileDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.ApplicationBean;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.UserBean;
@@ -47,7 +48,7 @@ public class ViewApplication extends HttpServlet {
 
         PositionProfileDto positionProfileDto = positionBean.findPositionByTitle(positionTitle);
 //        TODO
-        UserDto user = userBean.findUserById(applicationDto.getStudent().getId());
+        UserProfileDto user = userBean.findUserById(applicationDto.getStudent().getId());
 //        UserDto user = userBean.findUserById(positionDto.getUserId());
 
 

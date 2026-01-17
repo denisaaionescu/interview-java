@@ -6,6 +6,7 @@ import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.position.PositionViewDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Position;
@@ -234,6 +235,7 @@ public class PositionBean {
             throw new EJBException(ex);
         }
     }
+//        TODO
 //    public List<InternshipDetailsDto> findInternshipsForUser(Long userId, String role) {
 //        try {
 //            List<Object[]> rows;
@@ -373,7 +375,8 @@ public class PositionBean {
             );
 
             // 3. Fetch User (company/department representative) for this position
-            UserDto userDto = null;
+            //        TODO
+            UserProfileDto userProfileDto = null;
             if (position.getUser() != null) {
                 User user = position.getUser();
                 CompanyProfileDto companyProfileDto = null;
@@ -389,13 +392,15 @@ public class PositionBean {
                     );
                 }
 
-                userDto = new UserDto(
+                //        TODO
+                userProfileDto = new UserProfileDto(
                         user.getId(),
                         user.getFirstName(),
                         user.getLastName(),
                         user.getEmail(),
                         user.getStatus(),
-                        companyProfileDto
+                        companyProfileDto,
+                        null
                 );
             }
 

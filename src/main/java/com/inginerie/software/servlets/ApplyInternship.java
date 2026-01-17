@@ -2,6 +2,7 @@ package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.student.StudentProfileDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.*;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -43,7 +44,8 @@ public class ApplyInternship extends HttpServlet {
         Long userID = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
 
         StudentProfileDto student = studentBean.findStudentById(userID);
-        UserDto user = userBean.findUserById(userID);
+//        TODO
+        UserProfileDto user = userBean.findUserById(userID);
 
 
         request.setAttribute("user", user);

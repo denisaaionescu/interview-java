@@ -59,13 +59,15 @@ public class EditCompanyProfile extends HttpServlet {
                 "TechCorp Solutions is a leading software development company specializing in enterprise solutions and innovative technologies."
         );
 
-        UserDto user = new UserDto(
+//        TODO
+        UserProfileDto user = new UserProfileDto(
                 2L,
                 "Ana",
                 "Ionescu",
                 "ana.ionescu@techcorp.com",
                 Status.APPROVED,
-                companyProfile
+                companyProfile,
+                null
         );
 
         List<PositionTableDto> positions = new ArrayList<>();

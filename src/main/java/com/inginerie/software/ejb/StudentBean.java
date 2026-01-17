@@ -532,12 +532,14 @@ public class StudentBean {
             Student student = (Student) user;
 
             // Create UserDto
-            UserDto userDto = new UserDto(
+            //        TODO
+            UserProfileDto userProfileDto = new UserProfileDto(
                     student.getId(),
                     student.getFirstName(),
                     student.getLastName(),
                     student.getEmail(),
                     student.getStatus(),
+                    null,
                     null
             );
 
