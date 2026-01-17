@@ -1,6 +1,6 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.PositionDetailsDto;
+import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.UserBean;
@@ -52,17 +52,17 @@ public class Internships extends HttpServlet {
         }
 
         // Get all positions from database
-        List<PositionDetailsDto> allInternships = positionBean.findAllPositionsDetails();
+        List<PositionTableDto> allInternships = positionBean.findAllPositionsDetails();
 
         // Filter based on user role
         String userEmail = request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : null;
-        List<PositionDetailsDto> filteredInternships = filterInternshipsByRole(allInternships, request, userEmail);
+        List<PositionTableDto> filteredInternships = filterInternshipsByRole(allInternships, request, userEmail);
 
         // Sort: PENDING first, then others by deadline
-        List<PositionDetailsDto> pendingInternships = new ArrayList<>();
-        List<PositionDetailsDto> otherInternships = new ArrayList<>();
+        List<PositionTableDto> pendingInternships = new ArrayList<>();
+        List<PositionTableDto> otherInternships = new ArrayList<>();
 
-        for (PositionDetailsDto internship : filteredInternships) {
+        for (PositionTableDto internship : filteredInternships) {
             if (internship.getStatus() == Status.PENDING) {
                 pendingInternships.add(internship);
             } else {
@@ -86,7 +86,7 @@ public class Internships extends HttpServlet {
         });
 
         // Combine: PENDING first, then others
-        List<PositionDetailsDto> sortedInternships = new ArrayList<>();
+        List<PositionTableDto> sortedInternships = new ArrayList<>();
         sortedInternships.addAll(pendingInternships);
         sortedInternships.addAll(otherInternships);
 
@@ -94,7 +94,7 @@ public class Internships extends HttpServlet {
 
         // Extract unique company names for filtering
         Set<String> companiesNamesSet = new TreeSet<>();
-        for (PositionDetailsDto internship : filteredInternships) {
+        for (PositionTableDto internship : filteredInternships) {
             if (internship.getCompanyName() != null && !internship.getCompanyName().isEmpty()) {
                 companiesNamesSet.add(internship.getCompanyName());
             }
@@ -112,7 +112,7 @@ public class Internships extends HttpServlet {
         // Get paginated subset
         int startIndex = (currentPage - 1) * pageSize;
         int endIndex = Math.min(startIndex + pageSize, totalInternships);
-        List<PositionDetailsDto> paginatedInternships = filteredInternships.subList(startIndex, endIndex);
+        List<PositionTableDto> paginatedInternships = filteredInternships.subList(startIndex, endIndex);
 
         // Set attributes for JSP
         request.setAttribute("currentPage", currentPage);
@@ -129,17 +129,17 @@ public class Internships extends HttpServlet {
      * - STUDENT: only APPROVED internships
      * - COMPANY_REPRESENTATIVE: only their own internships
      */
-    private List<PositionDetailsDto> filterInternshipsByRole(List<PositionDetailsDto> internships,
-                                                              HttpServletRequest request,
-                                                              String userEmail) {
-        List<PositionDetailsDto> filtered = new ArrayList<>();
+    private List<PositionTableDto> filterInternshipsByRole(List<PositionTableDto> internships,
+                                                           HttpServletRequest request,
+                                                           String userEmail) {
+        List<PositionTableDto> filtered = new ArrayList<>();
 
         if (request.isUserInRole("DEPARTMENT_REPRESENTATIVE") || request.isUserInRole("ADMIN")) {
             // Department representatives and admins see all internships
             return new ArrayList<>(internships);
         } else if (request.isUserInRole("STUDENT")) {
             // Students see only approved internships
-            for (PositionDetailsDto internship : internships) {
+            for (PositionTableDto internship : internships) {
                 if (internship.getStatus() == Status.APPROVED) {
                     filtered.add(internship);
                 }
@@ -148,11 +148,10 @@ public class Internships extends HttpServlet {
             // Company representatives see only their own internships
             if (userEmail != null) {
                 Long userId = userBean.getUserIdByEmail(userEmail);
-                for (PositionDetailsDto internship : internships) {
+                for (PositionTableDto internship : internships) {
                     // Check if this internship belongs to the current company
-                    if (internship.getUserId() != null && internship.getUserId().equals(userId)) {
-                        filtered.add(internship);
-                    }
+//                    TODO
+
                 }
             }
         }

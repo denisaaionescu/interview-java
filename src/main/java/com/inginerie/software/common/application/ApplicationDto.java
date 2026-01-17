@@ -1,4 +1,8 @@
-package com.inginerie.software.common;
+package com.inginerie.software.common.application;
+
+import com.inginerie.software.common.MessageDto;
+import com.inginerie.software.common.Status;
+import com.inginerie.software.common.student.StudentDto;
 
 import java.util.Date;
 import java.util.List;

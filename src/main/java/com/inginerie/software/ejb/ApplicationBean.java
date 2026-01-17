@@ -1,6 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.ApplicationDto;
+import com.inginerie.software.common.application.ApplicationDto;
 import com.inginerie.software.common.MessageDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.entities.Application;

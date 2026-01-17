@@ -1,4 +1,4 @@
-package com.inginerie.software.common;
+package com.inginerie.software.common.company;
 
 public class  CompanyProfileDto {
     private Long id;

@@ -1,13 +1,17 @@
 package com.inginerie.software.common;
 
+import com.inginerie.software.common.application.ApplicationDetailsDto;
+import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.student.StudentDto;
+
 import java.util.List;
 
 public class ProfileDto {
     private UserDto user;
-    private List<PositionDetailsDto> positions;
+    private List<PositionTableDto> positions;
     private StudentDto student;
 
-    public ProfileDto(UserDto user, List<PositionDetailsDto> positions) {
+    public ProfileDto(UserDto user, List<PositionTableDto> positions) {
         this.user = user;
         this.positions = positions;
     }
@@ -33,11 +37,11 @@ public class ProfileDto {
         this.student = student;
     }
 
-    public List<PositionDetailsDto> getPositions() {
+    public List<PositionTableDto> getPositions() {
         return positions;
     }
 
-    public void setPositions(List<PositionDetailsDto> positions) {
+    public void setPositions(List<PositionTableDto> positions) {
         this.positions = positions;
     }
 }

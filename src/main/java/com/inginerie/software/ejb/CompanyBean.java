@@ -1,6 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.CompanyProfileDto;
+import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;

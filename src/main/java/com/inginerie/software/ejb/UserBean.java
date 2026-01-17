@@ -1,7 +1,7 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.CompanyProfileDto;
-import com.inginerie.software.common.PositionDetailsDto;
+import com.inginerie.software.common.company.CompanyProfileDto;
+import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.ProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
@@ -161,8 +161,8 @@ public class UserBean {
             );
 
             // Get positions for this user
-            List<PositionDetailsDto> positions = user.getPositions().stream()
-                    .map(pos -> new PositionDetailsDto(
+            List<PositionTableDto> positions = user.getPositions().stream()
+                    .map(pos -> new PositionTableDto(
                             pos.getId(),
                             pos.getTitle(),
                             cp.getName(),

@@ -1,24 +1,19 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.common.application.ApplicationDto;
+import com.inginerie.software.common.position.PositionDto;
 import com.inginerie.software.ejb.ApplicationBean;
 import com.inginerie.software.ejb.PositionBean;
-import com.inginerie.software.ejb.StudentBean;
 import com.inginerie.software.ejb.UserBean;
-import com.inginerie.software.entities.Application;
 import jakarta.inject.Inject;
-import jakarta.jws.soap.SOAPBinding;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 @WebServlet(name = "ViewApplication", value = "/ViewApplication")
 public class ViewApplication extends HttpServlet {

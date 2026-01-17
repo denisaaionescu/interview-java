@@ -1,4 +1,7 @@
-package com.inginerie.software.common;
+package com.inginerie.software.common.student;
+
+import com.inginerie.software.common.application.ApplicationDetailsDto;
+import com.inginerie.software.common.FileDto;
 
 import java.util.List;
 

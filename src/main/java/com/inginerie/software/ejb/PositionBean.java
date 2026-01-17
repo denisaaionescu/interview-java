@@ -1,6 +1,11 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.common.application.ApplicationDetailsDto;
+import com.inginerie.software.common.company.CompanyProfileDto;
+import com.inginerie.software.common.position.PositionDto;
+import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.position.ViewPositionDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Position;
@@ -12,7 +17,6 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
@@ -170,7 +174,7 @@ public class PositionBean {
         }
     }
 
-    public List<PositionDetailsDto> findAllInFacultyPositions() {
+    public List<PositionTableDto> findAllInFacultyPositions() {
         LOG.info("=== findAllInFacultyPositions START ===");
         try {
             // First, get all approved positions
@@ -209,7 +213,7 @@ public class PositionBean {
 
             LOG.info("Found " + inFacultyPositions.size() + " in-faculty positions after filtering");
 
-            List<PositionDetailsDto> result = copyPositionsToDtoDetails(inFacultyPositions);
+            List<PositionTableDto> result = copyPositionsToDtoDetails(inFacultyPositions);
             LOG.info("Returning " + result.size() + " DTOs");
             LOG.info("=== findAllInFacultyPositions END ===");
             return result;
@@ -299,8 +303,8 @@ public class PositionBean {
 //    }
 //
 
-    private List<PositionDetailsDto> copyPositionsToDtoDetails(List<Position> positions) {
-        List<PositionDetailsDto> dtos = new ArrayList<>();
+    private List<PositionTableDto> copyPositionsToDtoDetails(List<Position> positions) {
+        List<PositionTableDto> dtos = new ArrayList<>();
         for (Position p : positions) {
             String companyName = "In-Faculty Position";
             Long userId = null;
@@ -312,20 +316,19 @@ public class PositionBean {
                 }
             }
 
-            PositionDetailsDto dto = new PositionDetailsDto(
+            PositionTableDto dto = new PositionTableDto(
                     p.getId(),
                     p.getTitle(),
                     companyName,
                     p.getApplicationDeadline(),
                     p.getStatus()
             );
-            dto.setUserId(userId);
             dtos.add(dto);
         }
         return dtos;
     }
 
-    public List<PositionDetailsDto> findAllPositionsDetails() {
+    public List<PositionTableDto> findAllPositionsDetails() {
         LOG.info("findAllPositionsDetails");
         try {
             TypedQuery<Position> query = entityManager.createQuery(
@@ -339,7 +342,7 @@ public class PositionBean {
         }
     }
 
-    public ViewInternshipDto getViewInternshipDetails(Long positionId) {
+    public ViewPositionDto getViewInternshipDetails(Long positionId) {
         LOG.info("getViewInternshipDetails - positionId: " + positionId);
         try {
             // 1. Fetch Position entity by ID
@@ -417,7 +420,7 @@ public class PositionBean {
             }
 
             // 5. Return ViewInternshipDto
-            return new ViewInternshipDto(positionDto, userDto);
+            return new ViewPositionDto(positionDto, userDto);
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());

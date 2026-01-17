@@ -1,5 +1,7 @@
 package com.inginerie.software.common;
 
+import com.inginerie.software.common.company.CompanyProfileDto;
+
 public class UserDto {
     private Long id;
     private String firstName;

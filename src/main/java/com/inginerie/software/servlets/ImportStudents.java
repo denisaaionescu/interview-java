@@ -1,6 +1,6 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.StudentCreationDto;
+import com.inginerie.software.common.student.StudentCreationDto;
 import com.inginerie.software.ejb.StudentBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
-import org.apache.poi.ss.usermodel.*;
 
 import java.io.IOException;
 import java.io.InputStream;

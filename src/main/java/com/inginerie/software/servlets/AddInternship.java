@@ -1,9 +1,6 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.PositionDetailsDto;
-import com.inginerie.software.common.PositionDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.ViewInternshipDto;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;
@@ -14,7 +11,6 @@ import jakarta.servlet.annotation.*;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
 import java.util.Date;
 
 @WebServlet(name = "AddInternship", value = "/AddInternship")

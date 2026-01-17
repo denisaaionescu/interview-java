@@ -1,6 +1,8 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.common.company.CompanyProfileDto;
+import com.inginerie.software.common.position.PositionTableDto;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -65,7 +67,7 @@ public class EditCompanyProfile extends HttpServlet {
                 companyProfile
         );
 
-        List<PositionDetailsDto> positions = new ArrayList<>();
+        List<PositionTableDto> positions = new ArrayList<>();
 
         return new ProfileDto(user, positions);
     }
