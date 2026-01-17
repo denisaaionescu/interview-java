@@ -1,6 +1,6 @@
 package com.inginerie.software.common;
 
-public class CompanyDetails {
+public class TableCompanyDetails {
     private final Long id;
     private final String representativeFirstName;
     private final String representativeLastName;
@@ -8,7 +8,7 @@ public class CompanyDetails {
     private final Status companyStatus;
     private final CompanyProfile companyProfile;
 
-    public CompanyDetails(Long id, String representativeFirstName, String representativeLastName, String representativeEmail, Status companyStatus, CompanyProfile companyProfile) {
+    public TableCompanyDetails(Long id, String representativeFirstName, String representativeLastName, String representativeEmail, Status companyStatus, CompanyProfile companyProfile) {
         this.id = id;
         this.representativeFirstName = representativeFirstName;
         this.representativeLastName = representativeLastName;

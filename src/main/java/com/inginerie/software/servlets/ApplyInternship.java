@@ -42,7 +42,7 @@ public class ApplyInternship extends HttpServlet {
         Long userID = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
 
         StudentDto student = studentBean.findStudentById(userID);
-        CompanyDetails user = userBean.findUserById(userID);
+        TableCompanyDetails user = userBean.findUserById(userID);
 
 
         request.setAttribute("user", user);

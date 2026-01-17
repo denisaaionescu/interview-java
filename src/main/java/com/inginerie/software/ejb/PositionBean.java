@@ -388,7 +388,7 @@ public class PositionBean {
             );
 
             // 3. Fetch User (company/department representative) for this position
-            CompanyDetails companyDetails = null;
+            TableCompanyDetails tableCompanyDetails = null;
             if (position.getUser() != null) {
                 User user = position.getUser();
                 CompanyProfile companyProfile = null;
@@ -403,7 +403,7 @@ public class PositionBean {
                     );
                 }
 
-                companyDetails = new CompanyDetails(
+                tableCompanyDetails = new TableCompanyDetails(
                         user.getId(),
                         user.getFirstName(),
                         user.getLastName(),
@@ -414,7 +414,7 @@ public class PositionBean {
             }
 
             // 5. Return ViewInternshipDto
-            return new ViewInternshipDto(positionDto, companyDetails);
+            return new ViewInternshipDto(positionDto, tableCompanyDetails);
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());

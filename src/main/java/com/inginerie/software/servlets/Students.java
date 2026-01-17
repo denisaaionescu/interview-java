@@ -2,7 +2,7 @@ package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.PositionDetailsDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.StudentDetailsDto;
+import com.inginerie.software.common.TableStudentDetails;
 import com.inginerie.software.ejb.ApplicationBean;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.StudentBean;
@@ -80,7 +80,7 @@ public class Students extends HttpServlet {
                 currentPage = totalPages;
             }
 
-            List<StudentDetailsDto> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
+            List<TableStudentDetails> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
 
             request.setAttribute("totalPages", totalPages);
             request.setAttribute("currentPage", currentPage);

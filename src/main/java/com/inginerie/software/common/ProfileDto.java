@@ -3,25 +3,25 @@ package com.inginerie.software.common;
 import java.util.List;
 
 public class ProfileDto {
-    private CompanyDetails user;
+    private TableCompanyDetails user;
     private List<PositionDetailsDto> positions;
     private StudentDto student;
 
-    public ProfileDto(CompanyDetails user, List<PositionDetailsDto> positions) {
+    public ProfileDto(TableCompanyDetails user, List<PositionDetailsDto> positions) {
         this.user = user;
         this.positions = positions;
     }
 
-    public ProfileDto(CompanyDetails user, StudentDto student, List<ApplicationDetailsDto> applications) {
+    public ProfileDto(TableCompanyDetails user, StudentDto student, List<ApplicationDetailsDto> applications) {
         this.user = user;
         this.student = student;
     }
 
-    public CompanyDetails getUser() {
+    public TableCompanyDetails getUser() {
         return user;
     }
 
-    public void setUser(CompanyDetails user) {
+    public void setUser(TableCompanyDetails user) {
         this.user = user;
     }
 

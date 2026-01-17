@@ -55,7 +55,7 @@ public class EditCompanyProfile extends HttpServlet {
                 "TechCorp Solutions is a leading software development company specializing in enterprise solutions and innovative technologies."
         );
 
-        CompanyDetails user = new CompanyDetails(
+        TableCompanyDetails user = new TableCompanyDetails(
                 2L,
                 "Ana",
                 "Ionescu",

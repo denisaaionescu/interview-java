@@ -44,7 +44,7 @@ public class ViewApplication extends HttpServlet {
         String positionTitle = applicationDto.getPositionTitle();
 
         PositionDto positionDto = positionBean.findPositionByTitle(positionTitle);
-        CompanyDetails user = userBean.findUserById(positionDto.getUserId());
+        TableCompanyDetails user = userBean.findUserById(positionDto.getUserId());
 
 
 //        Date date = new Date();

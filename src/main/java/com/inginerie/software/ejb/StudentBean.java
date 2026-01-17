@@ -51,7 +51,7 @@ public class StudentBean {
         }
     }
 
-    public List<StudentDetailsDto> findAllStudentsDetails() {
+    public List<TableStudentDetails> findAllStudentsDetails() {
         LOG.info("findAllStudentsDetails");
         try {
             TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
@@ -62,7 +62,7 @@ public class StudentBean {
         }
     }
 
-    public List<StudentDetailsDto> findAllStudentsDetailsPaginated(int page, int pageSize) {
+    public List<TableStudentDetails> findAllStudentsDetailsPaginated(int page, int pageSize) {
         LOG.info("findAllStudentsDetailsPaginated - page: " + page + ", pageSize: " + pageSize);
         try {
             TypedQuery<Student> query =
@@ -180,28 +180,27 @@ public class StudentBean {
         );
     }
 
-    private List<StudentDetailsDto> copyStudentsToDetailsDto(List<Student> students) {
-        List<StudentDetailsDto> dtos = new ArrayList<>();
+    private List<TableStudentDetails> copyStudentsToDetailsDto(List<Student> students) {
+        List<TableStudentDetails> dtos = new ArrayList<>();
         for (Student student : students) {
             dtos.add(copyStudentToDetailsDto(student));
         }
         return dtos;
     }
 
-    private StudentDetailsDto copyStudentToDetailsDto(Student student) {
+    private TableStudentDetails copyStudentToDetailsDto(Student student) {
         // Check if student has any applications with approved status
         boolean hasInternship = student.getApplications().stream()
                 .anyMatch(app -> app.getStatus() != null &&
                         app.getStatus() == Status.APPROVED);
 
-        return new StudentDetailsDto(
+        return new TableStudentDetails(
                 student.getId(),
                 student.getFirstName(),
                 student.getLastName(),
                 student.getEmail(),
                 student.getMajor(),
-                hasInternship,
-                student.getDescription()
+                hasInternship
         );
     }
 
@@ -530,7 +529,7 @@ public class StudentBean {
             Student student = (Student) user;
 
             // Create UserDto
-            CompanyDetails companyDetails = new CompanyDetails(
+            TableCompanyDetails tableCompanyDetails = new TableCompanyDetails(
                     student.getId(),
                     student.getFirstName(),
                     student.getLastName(),
@@ -543,7 +542,7 @@ public class StudentBean {
             StudentDto studentDto = copyStudentToDtoWithApplications(student);
 
             // Create ProfileDto
-            return new ProfileDto(companyDetails, studentDto, studentDto.getApplications());
+            return new ProfileDto(tableCompanyDetails, studentDto, studentDto.getApplications());
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);
