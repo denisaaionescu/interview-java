@@ -20,10 +20,10 @@ public class PositionViewDto {
     private final Long representativeId;
     private final String companyName;
     private final String representativeFirstName;
-    private final String getRepresentativeLastName;
+    private final String representativeLastName;
     private final String representativeEmail;
 
-    public PositionViewDto(Long positionId, String positionTitle, String positionDescription, String positionRequirements, Date positionApplicationDeadline, Integer positionNumberOfSlots, Status positionStatus, List<ApplicationProfileDto> positionApplications, Long representativeId, String companyName, String representativeFirstName, String getRepresentativeLastName, String representativeEmail) {
+    public PositionViewDto(Long positionId, String positionTitle, String positionDescription, String positionRequirements, Date positionApplicationDeadline, Integer positionNumberOfSlots, Status positionStatus, List<ApplicationProfileDto> positionApplications, Long representativeId, String companyName, String representativeFirstName, String representativeLastName, String representativeEmail) {
         this.positionId = positionId;
         this.positionTitle = positionTitle;
         this.positionDescription = positionDescription;
@@ -35,7 +35,7 @@ public class PositionViewDto {
         this.representativeId = representativeId;
         this.companyName = companyName;
         this.representativeFirstName = representativeFirstName;
-        this.getRepresentativeLastName = getRepresentativeLastName;
+        this.representativeLastName = representativeLastName;
         this.representativeEmail = representativeEmail;
     }
 
@@ -83,8 +83,8 @@ public class PositionViewDto {
         return representativeFirstName;
     }
 
-    public String getGetRepresentativeLastName() {
-        return getRepresentativeLastName;
+    public String getRepresentativeLastName() {
+        return representativeLastName;
     }
 
     public String getRepresentativeEmail() {
