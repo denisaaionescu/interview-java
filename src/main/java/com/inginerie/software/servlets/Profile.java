@@ -1,6 +1,7 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.FileBean;
 import com.inginerie.software.ejb.StudentBean;
 import com.inginerie.software.ejb.UserBean;
@@ -72,7 +73,7 @@ public class Profile extends HttpServlet {
             }
         }
 
-        ProfileDto profile;
+        UserProfileDto profile;
 
         // Load profile based on target user's email
         profile = studentBean.getStudentProfileByEmail(targetEmail);

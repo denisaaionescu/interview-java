@@ -2,7 +2,7 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
-import com.inginerie.software.common.ProfileDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.UserDto;
 import com.inginerie.software.entities.CompanyProfile;
@@ -126,7 +126,7 @@ public class UserBean {
         }
     }
 
-    public ProfileDto getCompanyProfileByEmail(String email) {
+    public UserProfileDto getCompanyProfileByEmail(String email) {
         LOG.info("getCompanyProfileByEmail - email: " + email);
         try {
             User user = findUserByEmail(email);
@@ -172,7 +172,9 @@ public class UserBean {
                     .toList();
 
             // Create ProfileDto
-            return new ProfileDto(userDto, positions);
+//            TODO
+            return null;
+//            return new UserProfileDto(userDto, positions);
         } catch (Exception ex) {
             LOG.severe("Error retrieving company profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);

@@ -3,6 +3,7 @@ package com.inginerie.software.servlets;
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -21,7 +22,7 @@ public class EditCompanyProfile extends HttpServlet {
             throws ServletException, IOException {
 
 
-        ProfileDto profile = createCompanyProfile();
+        UserProfileDto profile = createCompanyProfile();
         
         request.setAttribute("profile", profile);
         request.getRequestDispatcher("/WEB-INF/pages/editCompanyProfile.jsp").forward(request, response);
@@ -47,7 +48,7 @@ public class EditCompanyProfile extends HttpServlet {
         response.sendRedirect(request.getContextPath() + "/Profile?type=company");
     }
     // Load current company profile data
-    private ProfileDto createCompanyProfile() {
+    private UserProfileDto createCompanyProfile() {
         Calendar cal = Calendar.getInstance();
 
         CompanyProfileDto companyProfile = new CompanyProfileDto(
@@ -69,6 +70,8 @@ public class EditCompanyProfile extends HttpServlet {
 
         List<PositionTableDto> positions = new ArrayList<>();
 
-        return new ProfileDto(user, positions);
+//        TODO
+        return null;
+//        return new UserProfileDto(user, positions);
     }
 }

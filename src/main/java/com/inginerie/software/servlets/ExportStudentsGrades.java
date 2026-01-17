@@ -1,8 +1,7 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.ExportGradesDto;
+import com.inginerie.software.common.student.ExportGradesDto;
 import com.inginerie.software.ejb.StudentBean;
-import jakarta.faces.event.ExceptionQueuedEvent;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -14,7 +13,6 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.ArrayList;
 import java.util.List;
 
 @WebServlet(name = "ExportStudentsGrades", value = "/ExportStudentsGrades")

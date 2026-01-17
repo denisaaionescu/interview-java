@@ -1,7 +1,7 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.position.ViewPositionDto;
+import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.ejb.PositionBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -37,7 +37,7 @@ public class ViewInternship extends HttpServlet {
             Long internshipId = Long.parseLong(idParam);
             LOG.info("Fetching internship details for ID: " + internshipId);
 
-            ViewPositionDto internship = positionBean.getViewInternshipDetails(internshipId);
+            PositionViewDto internship = positionBean.getViewInternshipDetails(internshipId);
 
             if (internship == null) {
                 LOG.warning("Internship not found with ID: " + internshipId);

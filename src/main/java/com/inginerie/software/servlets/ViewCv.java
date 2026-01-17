@@ -1,6 +1,6 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.FileDto;
+import com.inginerie.software.common.student.FileDto;
 import com.inginerie.software.ejb.FileBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;

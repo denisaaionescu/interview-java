@@ -1,6 +1,6 @@
 package com.inginerie.software.common.student;
 
-public class StudentCreationDto {
+public class StudentInputDto {
     private final Long userId;
     private final String firstName;
     private final String lastName;
@@ -10,7 +10,7 @@ public class StudentCreationDto {
     private final int year;
 
 
-    public StudentCreationDto(Long userId, String firstName, String lastName, String email, String passwordHash, String major, int year) {
+    public StudentInputDto(Long userId, String firstName, String lastName, String email, String passwordHash, String major, int year) {
         this.userId = userId;
         this.firstName = firstName;
         this.lastName = lastName;

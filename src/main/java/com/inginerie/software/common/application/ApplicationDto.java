@@ -1,8 +1,7 @@
 package com.inginerie.software.common.application;
 
-import com.inginerie.software.common.MessageDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.student.StudentDto;
+import com.inginerie.software.common.student.StudentProfileDto;
 
 import java.util.Date;
 import java.util.List;
@@ -14,10 +13,10 @@ public class ApplicationDto {
     private String interviewSummary;
     private Integer finalGrade;
     private Date applicationDate;
-    private StudentDto student;
+    private StudentProfileDto student;
     private List<MessageDto> messages;
 
-    public ApplicationDto(Long id, String positionTitle, Status applicationStatus, String interviewSummary, Integer finalGrade, Date applicationDate, StudentDto student, List<MessageDto> messages) {
+    public ApplicationDto(Long id, String positionTitle, Status applicationStatus, String interviewSummary, Integer finalGrade, Date applicationDate, StudentProfileDto student, List<MessageDto> messages) {
         this.id = id;
         this.positionTitle = positionTitle;
         this.applicationStatus = applicationStatus;
@@ -36,11 +35,11 @@ public class ApplicationDto {
         this.messages = messages;
     }
 
-    public StudentDto getStudent() {
+    public StudentProfileDto getStudent() {
         return student;
     }
 
-    public void setStudent(StudentDto student) {
+    public void setStudent(StudentProfileDto student) {
         this.student = student;
     }
 

@@ -3,9 +3,9 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.application.ApplicationDetailsDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
-import com.inginerie.software.common.position.PositionDto;
+import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
-import com.inginerie.software.common.position.ViewPositionDto;
+import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Position;
@@ -28,7 +28,7 @@ public class PositionBean {
     @PersistenceContext
     EntityManager entityManager;
 
-    public List<PositionDto> findAllPositions() {
+    public List<PositionProfileDto> findAllPositions() {
         try {
             TypedQuery<Position> query = entityManager.createQuery(
                     "SELECT p FROM Position p", Position.class);
@@ -39,39 +39,29 @@ public class PositionBean {
         }
     }
 
-    public PositionDto findPositionById(Long id) {
+    public PositionProfileDto findPositionById(Long id) {
         try {
             Position p = entityManager.find(Position.class, id);
             if (p == null) return null;
-            return new PositionDto(
+            return new PositionProfileDto(
                     p.getId(),
                     p.getTitle(),
-                    p.getDescription(),
-                    p.getRequirements(),
-                    p.getApplicationDeadline(),
-                    p.getAvailableSlots(),
                     null,
-                    p.getStatus(),
-                    p.getUser() != null ? p.getUser().getId() : null
+                    p.getStatus()
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
 
-    public List<PositionDto> copyPositionsToDto(List<Position> positions) {
-        List<PositionDto> dtos = new ArrayList<>();
+    public List<PositionProfileDto> copyPositionsToDto(List<Position> positions) {
+        List<PositionProfileDto> dtos = new ArrayList<>();
         for (Position p : positions) {
-            dtos.add(new PositionDto(
+            dtos.add(new PositionProfileDto(
                     p.getId(),
                     p.getTitle(),
-                    p.getDescription(),
-                    p.getRequirements(),
-                    p.getApplicationDeadline(),
-                    p.getAvailableSlots(),
                     null,
-                    p.getStatus(),
-                    p.getUser() != null ? p.getUser().getId() : null
+                    p.getStatus()
             ));
         }
         return dtos;
@@ -224,7 +214,7 @@ public class PositionBean {
         }
     }
 
-    public PositionDto findPositionByTitle(String title) {
+    public PositionProfileDto findPositionByTitle(String title) {
         try {
             TypedQuery<Position> query = entityManager.createQuery(
                     "SELECT p FROM Position p WHERE p.title = :title", Position.class);
@@ -234,16 +224,11 @@ public class PositionBean {
                 return null;
             }
             Position p = positions.get(0);
-            return new PositionDto(
+            return new PositionProfileDto(
                     p.getId(),
                     p.getTitle(),
-                    p.getDescription(),
-                    p.getRequirements(),
-                    p.getApplicationDeadline(),
-                    p.getAvailableSlots(),
                     null,
-                    p.getStatus(),
-                    p.getUser() != null ? p.getUser().getId() : null
+                    p.getStatus()
             );
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -301,7 +286,7 @@ public class PositionBean {
 //            throw new EJBException(ex);
 //        }
 //    }
-//
+
 
     private List<PositionTableDto> copyPositionsToDtoDetails(List<Position> positions) {
         List<PositionTableDto> dtos = new ArrayList<>();
@@ -342,7 +327,7 @@ public class PositionBean {
         }
     }
 
-    public ViewPositionDto getViewInternshipDetails(Long positionId) {
+    public PositionViewDto getViewInternshipDetails(Long positionId) {
         LOG.info("getViewInternshipDetails - positionId: " + positionId);
         try {
             // 1. Fetch Position entity by ID
@@ -380,16 +365,11 @@ public class PositionBean {
             }
 
             // Create PositionDto with applications
-            PositionDto positionDto = new PositionDto(
+            PositionProfileDto positionProfileDto = new PositionProfileDto(
                     position.getId(),
                     position.getTitle(),
-                    position.getDescription(),
-                    position.getRequirements(),
-                    position.getApplicationDeadline(),
-                    position.getAvailableSlots(),
-                    applicationDtos,
-                    position.getStatus(),
-                    position.getUser() != null ? position.getUser().getId() : null
+                    null,
+                    position.getStatus()
             );
 
             // 3. Fetch User (company/department representative) for this position
@@ -420,7 +400,9 @@ public class PositionBean {
             }
 
             // 5. Return ViewInternshipDto
-            return new ViewPositionDto(positionDto, userDto);
+//            TODO:
+//            return new ViewPositionDto(positionDto, userDto);
+            return null;
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());

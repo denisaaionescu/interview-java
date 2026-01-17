@@ -3,9 +3,8 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.*;
 
 import com.inginerie.software.common.application.ApplicationDetailsDto;
-import com.inginerie.software.common.student.StudentCreationDto;
-import com.inginerie.software.common.student.StudentDto;
-import com.inginerie.software.common.student.StudentTableDto;
+import com.inginerie.software.common.student.*;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
 import com.inginerie.software.entities.Role;
@@ -45,7 +44,7 @@ public class StudentBean {
     @Inject
     private FileBean fileBean;
 
-    public List<StudentDto> findAllStudents() {
+    public List<StudentProfileDto> findAllStudents() {
         try {
             TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
             List<Student> students = query.getResultList();
@@ -91,7 +90,7 @@ public class StudentBean {
         }
     }
 
-    public StudentDto findStudentById(Long id) {
+    public StudentProfileDto findStudentById(Long id) {
         try {
             Student student = entityManager.find(Student.class, id);
             if (student == null) return null;
@@ -102,15 +101,15 @@ public class StudentBean {
         }
     }
 
-    private List<StudentDto> copyStudentsToDto(List<Student> students) {
-        List<StudentDto> dtos = new ArrayList<>();
+    private List<StudentProfileDto> copyStudentsToDto(List<Student> students) {
+        List<StudentProfileDto> dtos = new ArrayList<>();
         for (Student student : students) {
             dtos.add(copyStudentToDto(student));
         }
         return dtos;
     }
 
-    private StudentDto copyStudentToDto(Student student) {
+    private StudentProfileDto copyStudentToDto(Student student) {
         // Get profile picture (image files)
         FileDto pfp = student.getFiles().stream()
                 .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
@@ -125,7 +124,7 @@ public class StudentBean {
                 .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
                 .orElse(null);
 
-        return new StudentDto(
+        return new StudentProfileDto(
                 student.getId(),
                 student.getYear(),
                 student.getDescription(),
@@ -136,7 +135,7 @@ public class StudentBean {
         );
     }
 
-    public StudentDto copyStudentToDtoWithApplications(Student student) {
+    public StudentProfileDto copyStudentToDtoWithApplications(Student student) {
         // Get profile picture (image files)
         FileDto pfp = student.getFiles().stream()
                 .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
@@ -173,7 +172,7 @@ public class StudentBean {
                 })
                 .toList();
 
-        return new StudentDto(
+        return new StudentProfileDto(
                 student.getId(),
                 student.getYear(),
                 student.getDescription(),
@@ -351,8 +350,8 @@ public class StudentBean {
         }
     }
 
-    public List<StudentCreationDto> parseExcelFile(InputStream inputStream, String fileName) throws IOException {
-        List<StudentCreationDto> students = new ArrayList<>();
+    public List<StudentInputDto> parseExcelFile(InputStream inputStream, String fileName) throws IOException {
+        List<StudentInputDto> students = new ArrayList<>();
         Workbook workbook = null;
 
         try {
@@ -386,7 +385,7 @@ public class StudentBean {
 
                 // Expected columns: FirstName, LastName, Email, Password Hash, major, Year
 
-                StudentCreationDto student = new StudentCreationDto(
+                StudentInputDto student = new StudentInputDto(
                         null,
                         getCellValueAsString(row.getCell(0)),
                         getCellValueAsString(row.getCell(1)),
@@ -517,7 +516,7 @@ public class StudentBean {
         }
     }
 
-    public ProfileDto getStudentProfileByEmail(String email) {
+    public UserProfileDto getStudentProfileByEmail(String email) {
         LOG.info("getStudentProfileByEmail - email: " + email);
         try {
             User user = userBean.findUserByEmail(email);
@@ -543,10 +542,12 @@ public class StudentBean {
             );
 
             // Create StudentDto with applications
-            StudentDto studentDto = copyStudentToDtoWithApplications(student);
+            StudentProfileDto studentProfileDto = copyStudentToDtoWithApplications(student);
 
             // Create ProfileDto
-            return new ProfileDto(userDto, studentDto, studentDto.getApplications());
+//            TODO
+            return null;
+//            return new ProfileDto(userDto, studentProfileDto, studentProfileDto.getApplications());
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);
