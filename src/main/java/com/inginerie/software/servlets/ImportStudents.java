@@ -1,6 +1,6 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.StudentCreationDto;
+import com.inginerie.software.common.student.StudentInputDto;
 import com.inginerie.software.ejb.StudentBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
-import org.apache.poi.ss.usermodel.*;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -41,13 +40,13 @@ public class ImportStudents extends HttpServlet {
         InputStream inputStream = filePart.getInputStream();
 
         try {
-            List<StudentCreationDto> students = studentBean.parseExcelFile(inputStream, fileName);
+            List<StudentInputDto> students = studentBean.parseExcelFile(inputStream, fileName);
 
             int successCount = 0;
             int failCount = 0;
             List<String> errors = new ArrayList<>();
 
-            for (StudentCreationDto studentData : students) {
+            for (StudentInputDto studentData : students) {
                 try {
                     studentBean.createStudent( //TODO fix to create user
                             studentData.getFirstName(),

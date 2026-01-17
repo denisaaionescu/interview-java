@@ -39,9 +39,9 @@
                     <div class="table-row" data-status="${student.hasInternship}">
                         <div class="student-name">
                             <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
-                            <input type="checkbox" name="selectedStudentIds" value="${student.userId}">
+                            <input type="checkbox" name="selectedStudentIds" value="${student.id}">
                             </c:if>
-                            <a href="${pageContext.request.contextPath}/Profile?id=${student.userId}">
+                            <a href="${pageContext.request.contextPath}/Profile?id=${student.id}">
                                     ${student.firstName} ${student.lastName}
                             </a>
 

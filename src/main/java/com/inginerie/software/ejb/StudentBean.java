@@ -2,6 +2,9 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
 
+import com.inginerie.software.common.application.ApplicationProfileDto;
+import com.inginerie.software.common.student.*;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
 import com.inginerie.software.entities.Role;
@@ -41,7 +44,7 @@ public class StudentBean {
     @Inject
     private FileBean fileBean;
 
-    public List<StudentDto> findAllStudents() {
+    public List<StudentProfileDto> findAllStudents() {
         try {
             TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
             List<Student> students = query.getResultList();
@@ -51,7 +54,7 @@ public class StudentBean {
         }
     }
 
-    public List<StudentDetailsDto> findAllStudentsDetails() {
+    public List<StudentTableDto> findAllStudentsDetails() {
         LOG.info("findAllStudentsDetails");
         try {
             TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
@@ -62,7 +65,7 @@ public class StudentBean {
         }
     }
 
-    public List<StudentDetailsDto> findAllStudentsDetailsPaginated(int page, int pageSize) {
+    public List<StudentTableDto> findAllStudentsDetailsPaginated(int page, int pageSize) {
         LOG.info("findAllStudentsDetailsPaginated - page: " + page + ", pageSize: " + pageSize);
         try {
             TypedQuery<Student> query =
@@ -87,7 +90,7 @@ public class StudentBean {
         }
     }
 
-    public StudentDto findStudentById(Long id) {
+    public StudentProfileDto findStudentById(Long id) {
         try {
             Student student = entityManager.find(Student.class, id);
             if (student == null) return null;
@@ -98,15 +101,15 @@ public class StudentBean {
         }
     }
 
-    private List<StudentDto> copyStudentsToDto(List<Student> students) {
-        List<StudentDto> dtos = new ArrayList<>();
+    private List<StudentProfileDto> copyStudentsToDto(List<Student> students) {
+        List<StudentProfileDto> dtos = new ArrayList<>();
         for (Student student : students) {
             dtos.add(copyStudentToDto(student));
         }
         return dtos;
     }
 
-    private StudentDto copyStudentToDto(Student student) {
+    private StudentProfileDto copyStudentToDto(Student student) {
         // Get profile picture (image files)
         FileDto pfp = student.getFiles().stream()
                 .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
@@ -121,8 +124,11 @@ public class StudentBean {
                 .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
                 .orElse(null);
 
-        return new StudentDto(
+        return new StudentProfileDto(
                 student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getEmail(),
                 student.getYear(),
                 student.getDescription(),
                 student.getMajor(),
@@ -132,7 +138,7 @@ public class StudentBean {
         );
     }
 
-    public StudentDto copyStudentToDtoWithApplications(Student student) {
+    public StudentProfileDto copyStudentToDtoWithApplications(Student student) {
         // Get profile picture (image files)
         FileDto pfp = student.getFiles().stream()
                 .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
@@ -148,7 +154,7 @@ public class StudentBean {
                 .orElse(null);
 
         // Get applications
-        List<ApplicationDetailsDto> applications = student.getApplications().stream()
+        List<ApplicationProfileDto> applications = student.getApplications().stream()
                 .map(app -> {
                     String companyName = "N/A";
                     if (app.getPosition() != null && app.getPosition().getUser() != null) {
@@ -158,9 +164,8 @@ public class StudentBean {
                         }
                     }
 
-                    return new ApplicationDetailsDto(
+                    return new ApplicationProfileDto(
                             app.getId(),
-                            student.getFirstName() + " " + student.getLastName(),
                             app.getPosition() != null ? app.getPosition().getTitle() : "N/A",
                             companyName,
                             app.getApplicationDate(),
@@ -169,8 +174,11 @@ public class StudentBean {
                 })
                 .toList();
 
-        return new StudentDto(
+        return new StudentProfileDto(
                 student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getEmail(),
                 student.getYear(),
                 student.getDescription(),
                 student.getMajor(),
@@ -180,28 +188,27 @@ public class StudentBean {
         );
     }
 
-    private List<StudentDetailsDto> copyStudentsToDetailsDto(List<Student> students) {
-        List<StudentDetailsDto> dtos = new ArrayList<>();
+    private List<StudentTableDto> copyStudentsToDetailsDto(List<Student> students) {
+        List<StudentTableDto> dtos = new ArrayList<>();
         for (Student student : students) {
             dtos.add(copyStudentToDetailsDto(student));
         }
         return dtos;
     }
 
-    private StudentDetailsDto copyStudentToDetailsDto(Student student) {
+    private StudentTableDto copyStudentToDetailsDto(Student student) {
         // Check if student has any applications with approved status
         boolean hasInternship = student.getApplications().stream()
                 .anyMatch(app -> app.getStatus() != null &&
                         app.getStatus() == Status.APPROVED);
 
-        return new StudentDetailsDto(
+        return new StudentTableDto(
                 student.getId(),
                 student.getFirstName(),
                 student.getLastName(),
                 student.getEmail(),
                 student.getMajor(),
-                hasInternship,
-                student.getDescription()
+                hasInternship
         );
     }
 
@@ -348,8 +355,8 @@ public class StudentBean {
         }
     }
 
-    public List<StudentCreationDto> parseExcelFile(InputStream inputStream, String fileName) throws IOException {
-        List<StudentCreationDto> students = new ArrayList<>();
+    public List<StudentInputDto> parseExcelFile(InputStream inputStream, String fileName) throws IOException {
+        List<StudentInputDto> students = new ArrayList<>();
         Workbook workbook = null;
 
         try {
@@ -383,7 +390,7 @@ public class StudentBean {
 
                 // Expected columns: FirstName, LastName, Email, Password Hash, major, Year
 
-                StudentCreationDto student = new StudentCreationDto(
+                StudentInputDto student = new StudentInputDto(
                         null,
                         getCellValueAsString(row.getCell(0)),
                         getCellValueAsString(row.getCell(1)),
@@ -514,7 +521,7 @@ public class StudentBean {
         }
     }
 
-    public ProfileDto getStudentProfileByEmail(String email) {
+    public UserProfileDto getStudentProfileByEmail(String email) {
         LOG.info("getStudentProfileByEmail - email: " + email);
         try {
             User user = userBean.findUserByEmail(email);
@@ -530,20 +537,24 @@ public class StudentBean {
             Student student = (Student) user;
 
             // Create UserDto
-            UserDto userDto = new UserDto(
+            //        TODO
+            UserProfileDto userProfileDto = new UserProfileDto(
                     student.getId(),
                     student.getFirstName(),
                     student.getLastName(),
                     student.getEmail(),
                     student.getStatus(),
+                    null,
                     null
             );
 
             // Create StudentDto with applications
-            StudentDto studentDto = copyStudentToDtoWithApplications(student);
+            StudentProfileDto studentProfileDto = copyStudentToDtoWithApplications(student);
 
             // Create ProfileDto
-            return new ProfileDto(userDto, studentDto, studentDto.getApplications());
+//            TODO
+            return null;
+//            return new ProfileDto(userDto, studentProfileDto, studentProfileDto.getApplications());
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);

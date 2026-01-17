@@ -1,12 +1,9 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.CompanyProfileDto;
+import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.ejb.CompanyBean;
 import com.inginerie.software.ejb.UserBean;
-import com.inginerie.software.entities.CompanyProfile;
 import jakarta.inject.Inject;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

@@ -1,24 +1,19 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.*;
+import com.inginerie.software.common.application.ApplicationViewDto;
+import com.inginerie.software.common.position.PositionProfileDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.ApplicationBean;
 import com.inginerie.software.ejb.PositionBean;
-import com.inginerie.software.ejb.StudentBean;
 import com.inginerie.software.ejb.UserBean;
-import com.inginerie.software.entities.Application;
 import jakarta.inject.Inject;
-import jakarta.jws.soap.SOAPBinding;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 @WebServlet(name = "ViewApplication", value = "/ViewApplication")
 public class ViewApplication extends HttpServlet {
@@ -46,12 +41,14 @@ public class ViewApplication extends HttpServlet {
 //        MOCK DATA
 
         Long applicationId = Long.parseLong(request.getParameter("id"));
-        ApplicationDto applicationDto = applicationBean.findApplicationById(applicationId);
+        ApplicationViewDto applicationViewDto = applicationBean.findApplicationById(applicationId);
 
-        String positionTitle = applicationDto.getPositionTitle();
+        String positionTitle = applicationViewDto.getPositionTitle();
 
-        PositionDto positionDto = positionBean.findPositionByTitle(positionTitle);
-        UserDto user = userBean.findUserById(positionDto.getUserId());
+        PositionProfileDto positionProfileDto = positionBean.findPositionByTitle(positionTitle);
+//        TODO
+        UserProfileDto user = userBean.findUserById(applicationViewDto.getStudent().getId());
+//        UserDto user = userBean.findUserById(positionDto.getUserId());
 
 
 //        Date date = new Date();
@@ -70,7 +67,7 @@ public class ViewApplication extends HttpServlet {
 //        UserDto userProfile = new UserDto(1L, "Mircea", "Popescu", "mirceaPopescu@gmail.com", null, new CompanyProfileDto(1L, "Google", "www.google.com", "Domeniu", null));
 
         request.setAttribute("user", user);
-        request.setAttribute("application", applicationDto);
+        request.setAttribute("application", applicationViewDto);
         request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);
     }
 

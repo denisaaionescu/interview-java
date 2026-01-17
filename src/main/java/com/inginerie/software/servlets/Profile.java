@@ -1,6 +1,7 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.FileBean;
 import com.inginerie.software.ejb.StudentBean;
 import com.inginerie.software.ejb.UserBean;
@@ -56,9 +57,10 @@ public class Profile extends HttpServlet {
             try {
                 Long targetUserId = Long.parseLong(userIdParam);
                 // Get email of the user we want to view
-                UserDto targetUserDto = userBean.findUserById(targetUserId);
-                if (targetUserDto != null) {
-                    targetEmail = targetUserDto.getEmail();
+                // TODO
+                UserProfileDto targetUserProfileDto = userBean.findUserById(targetUserId);
+                if (targetUserProfileDto != null) {
+                    targetEmail = targetUserProfileDto.getEmail();
                     LOG.info("Viewing profile of user: " + targetEmail);
                 } else {
                     LOG.warning("User not found with ID: " + targetUserId);
@@ -72,7 +74,7 @@ public class Profile extends HttpServlet {
             }
         }
 
-        ProfileDto profile;
+        UserProfileDto profile;
 
         // Load profile based on target user's email
         profile = studentBean.getStudentProfileByEmail(targetEmail);

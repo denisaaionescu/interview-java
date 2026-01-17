@@ -1,27 +1,26 @@
-package com.inginerie.software.common;
+package com.inginerie.software.common.student;
 
-public class StudentCreationDto {
-    private final Long userId;
+public class StudentApplicationViewDto {
+    private final Long id;
     private final String firstName;
     private final String lastName;
     private final String email;
-    private final String passwordHash;
     private final String major;
-    private final int year;
+    private final String year;
+    private final FileDto cv;
 
-
-    public StudentCreationDto(Long userId, String firstName, String lastName, String email, String passwordHash, String major, int year) {
-        this.userId = userId;
+    public StudentApplicationViewDto(Long id, String firstName, String lastName, String email, String major, String year, FileDto cv) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.passwordHash = passwordHash;
         this.major = major;
         this.year = year;
+        this.cv = cv;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getId() {
+        return id;
     }
 
     public String getFirstName() {
@@ -36,15 +35,15 @@ public class StudentCreationDto {
         return email;
     }
 
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
     public String getMajor() {
         return major;
     }
 
-    public int getYear() {
+    public String getYear() {
         return year;
+    }
+
+    public FileDto getCv() {
+        return cv;
     }
 }

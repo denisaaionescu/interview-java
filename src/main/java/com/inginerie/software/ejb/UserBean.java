@@ -1,10 +1,9 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.CompanyProfileDto;
-import com.inginerie.software.common.PositionDetailsDto;
-import com.inginerie.software.common.ProfileDto;
+import com.inginerie.software.common.company.CompanyProfileDto;
+import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.UserDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.User;
@@ -31,8 +30,8 @@ public class UserBean {
 
     @Inject
     PasswordBean passwordBean;
-
-    public List<UserDto> findAllUsers() {
+    //        TODO
+    public List<UserProfileDto> findAllUsers() {
         LOG.info("findAllUsers");
         try {
             TypedQuery<User> typedQuery =
@@ -43,8 +42,8 @@ public class UserBean {
             throw new EJBException(ex);
         }
     }
-
-    public List<UserDto> findAllUsersWithCompanyProfile() {
+    //        TODO
+    public List<UserProfileDto> findAllUsersWithCompanyProfile() {
         LOG.info("findAllUsersWithCompanyProfile");
         try {
             TypedQuery<User> typedQuery =
@@ -55,8 +54,8 @@ public class UserBean {
             throw new EJBException(ex);
         }
     }
-
-    public List<UserDto> findAllUsersWithCompanyProfilePaginated(int page, int pageSize) {
+    //        TODO
+    public List<UserProfileDto> findAllUsersWithCompanyProfilePaginated(int page, int pageSize) {
         LOG.info("findAllUsersWithCompanyProfilePaginated - page: " + page + ", pageSize: " + pageSize);
         try {
             TypedQuery<User> typedQuery =
@@ -81,12 +80,13 @@ public class UserBean {
         }
     }
 
-    public UserDto findUserById(Long id) {
+    //        TODO
+    public UserProfileDto findUserById(Long id) {
         try {
             User u = entityManager.find(User.class, id);
             if (u == null) return null;
-
-            return new UserDto(
+            //        TODO
+            return new UserProfileDto(
                     u.getId(),
                     u.getFirstName(),
                     u.getLastName(),
@@ -98,7 +98,8 @@ public class UserBean {
                             u.getCompanyProfile().getDomain(),
                             u.getCompanyProfile().getWebsite(),
                             u.getCompanyProfile().getDescription()
-                    ) : null
+                    ) : null,
+                    null
 
             );
         } catch (Exception ex) {
@@ -126,7 +127,7 @@ public class UserBean {
         }
     }
 
-    public ProfileDto getCompanyProfileByEmail(String email) {
+    public UserProfileDto getCompanyProfileByEmail(String email) {
         LOG.info("getCompanyProfileByEmail - email: " + email);
         try {
             User user = findUserByEmail(email);
@@ -151,18 +152,20 @@ public class UserBean {
             );
 
             // Create UserDto
-            UserDto userDto = new UserDto(
+            //        TODO
+            UserProfileDto userProfileDto = new UserProfileDto(
                     user.getId(),
                     user.getFirstName(),
                     user.getLastName(),
                     user.getEmail(),
                     user.getStatus(),
-                    companyProfileDto
+                    companyProfileDto,
+                    null
             );
 
             // Get positions for this user
-            List<PositionDetailsDto> positions = user.getPositions().stream()
-                    .map(pos -> new PositionDetailsDto(
+            List<PositionTableDto> positions = user.getPositions().stream()
+                    .map(pos -> new PositionTableDto(
                             pos.getId(),
                             pos.getTitle(),
                             cp.getName(),
@@ -172,15 +175,18 @@ public class UserBean {
                     .toList();
 
             // Create ProfileDto
-            return new ProfileDto(userDto, positions);
+//            TODO
+            return null;
+//            return new UserProfileDto(userDto, positions);
         } catch (Exception ex) {
             LOG.severe("Error retrieving company profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
 
-    private List<UserDto> copyUsersToDto(List<User> users) {
-        List<UserDto> userDtos = new ArrayList<>();
+    //        TODO
+    private List<UserProfileDto> copyUsersToDto(List<User> users) {
+        List<UserProfileDto> userProfileDtos = new ArrayList<>();
 
         for (User user : users) {
             CompanyProfileDto companyProfileDto = null;
@@ -195,18 +201,19 @@ public class UserBean {
                 );
             }
 
-            UserDto userDto = new UserDto(
+            UserProfileDto userProfileDto = new UserProfileDto(
                     user.getId(),
                     user.getFirstName(),
                     user.getLastName(),
                     user.getEmail(),
                     user.getStatus(),
-                    companyProfileDto
+                    companyProfileDto,
+                    null
             );
-            userDtos.add(userDto);
+            userProfileDtos.add(userProfileDto);
         }
 
-        return userDtos;
+        return userProfileDtos;
     }
 
     private void assignRoleToUser(String userEmail, String role) {
