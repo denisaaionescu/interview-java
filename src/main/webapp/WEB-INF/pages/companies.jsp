@@ -45,11 +45,11 @@
                         </div>
 
                         <div class="representative-name">
-                            <span>${companyRepresentative.firstName} ${companyRepresentative.lastName}</span>
+                            <span>${companyRepresentative.representativeFirstName} ${companyRepresentative.representativeLastName}</span>
                         </div>
 
                         <div class="representative-email">
-                            <span>${companyRepresentative.email}</span>
+                            <span>${companyRepresentative.representativeEmail}</span>
                         </div>
                     </div>
                 </c:if>

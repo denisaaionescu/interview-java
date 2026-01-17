@@ -58,7 +58,7 @@ public class Profile extends HttpServlet {
                 // Get email of the user we want to view
                 CompanyDetails targetCompanyDetails = userBean.findUserById(targetUserId);
                 if (targetCompanyDetails != null) {
-                    targetEmail = targetCompanyDetails.representativeEmail();
+                    targetEmail = targetCompanyDetails.getRepresentativeEmail();
                     LOG.info("Viewing profile of user: " + targetEmail);
                 } else {
                     LOG.warning("User not found with ID: " + targetUserId);

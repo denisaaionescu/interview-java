@@ -226,10 +226,10 @@ public class UserBean {
             if (companyProfile != null) {
                 entityManager.flush();
                 companyBean.createCompanyProfile(
-                        companyProfile.name(),
-                        companyProfile.domain(),
-                        companyProfile.website(),
-                        companyProfile.description(),
+                        companyProfile.getName(),
+                        companyProfile.getDomain(),
+                        companyProfile.getWebsite(),
+                        companyProfile.getDescription(),
                         user.getId());
             }
 
