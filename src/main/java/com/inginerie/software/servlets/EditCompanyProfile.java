@@ -48,15 +48,14 @@ public class EditCompanyProfile extends HttpServlet {
     private ProfileDto createCompanyProfile() {
         Calendar cal = Calendar.getInstance();
 
-        CompanyProfileDto companyProfile = new CompanyProfileDto(
-                1L,
+        CompanyProfile companyProfile = new CompanyProfile(
                 "TechCorp Solutions",
-                "www.techcorp.com",
                 "Software Development",
+                "www.techcorp.com",
                 "TechCorp Solutions is a leading software development company specializing in enterprise solutions and innovative technologies."
         );
 
-        UserDto user = new UserDto(
+        CompanyDetails user = new CompanyDetails(
                 2L,
                 "Ana",
                 "Ionescu",

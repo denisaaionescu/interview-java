@@ -1,13 +1,10 @@
 package com.inginerie.software.common;
 
-import java.util.Date;
-import java.util.List;
-
 public class ViewInternshipDto {
     private PositionDto internshipDetails;
-    private UserDto companyRepresentative;
+    private CompanyDetails companyRepresentative;
 
-    public ViewInternshipDto(PositionDto internshipDetails, UserDto companyRepresentative) {
+    public ViewInternshipDto(PositionDto internshipDetails, CompanyDetails companyRepresentative) {
         this.internshipDetails = internshipDetails;
         this.companyRepresentative = companyRepresentative;
     }
@@ -20,11 +17,11 @@ public class ViewInternshipDto {
         this.internshipDetails = internshipDetails;
     }
 
-    public UserDto getCompanyRepresentative() {
+    public CompanyDetails getCompanyRepresentative() {
         return companyRepresentative;
     }
 
-    public void setCompanyRepresentative(UserDto companyRepresentative) {
+    public void setCompanyRepresentative(CompanyDetails companyRepresentative) {
         this.companyRepresentative = companyRepresentative;
     }
 }

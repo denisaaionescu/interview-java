@@ -1,12 +1,9 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.CompanyProfileDto;
+import com.inginerie.software.common.CompanyProfile;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.ejb.CompanyBean;
 import com.inginerie.software.ejb.UserBean;
-import com.inginerie.software.entities.CompanyProfile;
 import jakarta.inject.Inject;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -43,9 +40,9 @@ public class SignUp extends HttpServlet {
         String website = request.getParameter("companyWebsite");
         String description = request.getParameter("companyDescription");
 
-        CompanyProfileDto companyProfileDto = new CompanyProfileDto(null, nameCompany, website, domain, description);
+        CompanyProfile companyProfile = new CompanyProfile(nameCompany, website, domain, description);
 
-        userBean.createUser(firstName, lastName, email, password, companyProfileDto, status, role);
+        userBean.createUser(firstName, lastName, email, password, companyProfile, status, role);
 
         response.sendRedirect(request.getContextPath()+"/Login");
     }

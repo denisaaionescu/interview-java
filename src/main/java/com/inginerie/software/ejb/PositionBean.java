@@ -2,7 +2,6 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
 import com.inginerie.software.entities.Application;
-import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Position;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
@@ -12,7 +11,6 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
@@ -390,15 +388,14 @@ public class PositionBean {
             );
 
             // 3. Fetch User (company/department representative) for this position
-            UserDto userDto = null;
+            CompanyDetails companyDetails = null;
             if (position.getUser() != null) {
                 User user = position.getUser();
-                CompanyProfileDto companyProfileDto = null;
+                CompanyProfile companyProfile = null;
 
                 if (user.getCompanyProfile() != null) {
-                    CompanyProfile cp = user.getCompanyProfile();
-                    companyProfileDto = new CompanyProfileDto(
-                            cp.getId(),
+                    com.inginerie.software.entities.CompanyProfile cp = user.getCompanyProfile();
+                    companyProfile = new CompanyProfile(
                             cp.getName(),
                             cp.getDomain(),
                             cp.getWebsite(),
@@ -406,18 +403,18 @@ public class PositionBean {
                     );
                 }
 
-                userDto = new UserDto(
+                companyDetails = new CompanyDetails(
                         user.getId(),
                         user.getFirstName(),
                         user.getLastName(),
                         user.getEmail(),
                         user.getStatus(),
-                        companyProfileDto
+                        companyProfile
                 );
             }
 
             // 5. Return ViewInternshipDto
-            return new ViewInternshipDto(positionDto, userDto);
+            return new ViewInternshipDto(positionDto, companyDetails);
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());

@@ -530,7 +530,7 @@ public class StudentBean {
             Student student = (Student) user;
 
             // Create UserDto
-            UserDto userDto = new UserDto(
+            CompanyDetails companyDetails = new CompanyDetails(
                     student.getId(),
                     student.getFirstName(),
                     student.getLastName(),
@@ -543,7 +543,7 @@ public class StudentBean {
             StudentDto studentDto = copyStudentToDtoWithApplications(student);
 
             // Create ProfileDto
-            return new ProfileDto(userDto, studentDto, studentDto.getApplications());
+            return new ProfileDto(companyDetails, studentDto, studentDto.getApplications());
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);

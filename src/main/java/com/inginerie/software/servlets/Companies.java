@@ -1,6 +1,6 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.UserDto;
+import com.inginerie.software.common.CompanyDetails;
 import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -48,7 +48,7 @@ public class Companies extends HttpServlet {
             currentPage = totalPages;
         }
 
-        List<UserDto> companiesRepresentatives = userBean.findAllUsersWithCompanyProfilePaginated(currentPage, pageSize);
+        List<CompanyDetails> companiesRepresentatives = userBean.findAllUsersWithCompanyProfilePaginated(currentPage, pageSize);
 
         request.setAttribute("totalPages", totalPages);
         request.setAttribute("currentPage", currentPage);
