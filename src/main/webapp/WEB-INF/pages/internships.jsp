@@ -15,19 +15,9 @@
             </div>
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <div class="add-delete-buttons">
-                <a href="${pageContext.request.contextPath}/AddInternship" class="add-btn">
-                    <div class="add-btn-content">
-                        <img src="${pageContext.request.contextPath}/assets/plus.png" alt="" class="plus-icon">
-                        <span>Add Internship</span>
-                    </div>
-                </a>
+                <t:button text="Add Internship" cssClass="add-btn" icon="add" href="AddInternship"/>
                     <form method="POST" action="${pageContext.request.contextPath}/Internships" class="delete-form">
-                        <button class="delete-btn" type="submit" name="action" value="deleteAll">
-                            <div class="delete-btn-content">
-                                <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
-                                <span>Delete All Internships</span>
-                            </div>
-                        </button>
+                        <t:button text="Delete All Internships" cssClass="delete-btn" icon="delete" action="deleteAll"/>
                     </form>
                 </div>
             </c:if>

@@ -14,18 +14,16 @@
                     <div class="accept-delete">
                         <c:if test="${internship.internshipDetails.status == 'PENDING'}">
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
-                                <input type="hidden" name="action" value="approve">
                                 <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
-                                <button type="submit" class="default-btn accept">Accept Position</button>
+                                <t:button text="Accept Position" cssClass="default-btn accept" action="approve"/>
                             </form>
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
-                                <input type="hidden" name="action" value="reject">
                                 <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
-                                <button type="submit" class="default-btn reject">Reject Position</button>
+                                <t:button text="Reject Position" cssClass="default-btn reject" action="reject"/>
                             </form>
                         </c:if>
                         <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
-                            <t:button type="delete" text="Delete Position" link="Internships"/>
+                            <t:button text="Delete Position" cssClass="default-btn delete" href="Internships"/>
                         </c:if>
                     </div>
                 </c:if>
@@ -79,9 +77,7 @@
                                                 </div>
                                             </div>
 
-                                            <a href="ViewApplication?id=${app.id}" class="view-app-btn">
-                                                View Application
-                                            </a>
+                                            <t:button text="View Application" cssClass="view-app-btn" href="ViewApplication?id=${app.id}"/>
                                         </div>
 
                                     </c:forEach>
@@ -143,7 +139,7 @@
                         </span>
                     </div>
                     <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.internshipDetails.applicationDeadline.time}">
-                        <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}" class="apply-btn">Apply Now</a>
+                        <t:button text="Apply Now" cssClass="apply-btn" href="ApplyInternship?id=${internship.internshipDetails.id}"/>
                     </c:if>
                 </div>
             </aside>

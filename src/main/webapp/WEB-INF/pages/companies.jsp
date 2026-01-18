@@ -15,12 +15,7 @@
         </div>
         <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
             <form method="POST" action="${pageContext.request.contextPath}/Companies" class="delete-form">
-                <button class="delete-btn" type="submit" name="action" value="deleteAll">
-                    <div class="delete-btn-content">
-                        <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
-                        <span>Delete All Companies</span>
-                    </div>
-                </button>
+                <t:button text="Delete All Companies" cssClass="delete-btn" icon="delete" action="deleteAll"/>
             </form>
         </c:if>
         </div>

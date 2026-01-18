@@ -49,8 +49,8 @@
             </div>
 
             <div class="form-actions">
-                <a href="${pageContext.request.contextPath}/Profile?type=company" class="cancel-btn">Cancel</a>
-                <button type="submit" class="submit-btn">Save Changes</button>
+                <t:button text="Cancel" cssClass="cancel-btn" href="Profile?id=${profile.user.id}"/>
+                <t:button text="Save Changes" cssClass="submit-btn"/>
             </div>
         </form>
     </div>

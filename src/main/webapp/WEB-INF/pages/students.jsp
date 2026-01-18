@@ -13,12 +13,7 @@
             </div>
     <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
             <form method="POST" action="${pageContext.request.contextPath}/Students" class="delete-form">
-                    <button class="delete-btn" type="submit" name="action" value="deleteAll">
-                        <div class="delete-btn-content">
-                            <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
-                            <span>Delete All Students</span>
-                        </div>
-                    </button>
+                    <t:button text="Delete All Students" cssClass="delete-btn" icon="delete" action="deleteAll"/>
                 </form>
             </c:if>
         </div>
@@ -35,31 +30,11 @@
                     <div class="buttons-group">
                         <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
                               class="import-form">
-                            <label for="excel-upload" class="action-btn">
-                                <div class="action-btn-content">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                         stroke="currentColor" stroke-width="2">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                        <polyline points="17 8 12 3 7 8"></polyline>
-                                        <line x1="12" y1="3" x2="12" y2="15"></line>
-                                    </svg>
-                                    <span>Import Students</span>
-                                </div>
-                            </label>
+                            <t:button text="Import Students" cssClass="action-btn" icon="import" forId="excel-upload"/>
                             <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
                                    onchange="this.form.submit()" style="display: none;">
                         </form>
-                        <a href="${pageContext.request.contextPath}/ExportStudentsGrades" class="action-btn">
-                            <div class="action-btn-content">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                     stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                <span>Export Grades</span>
-                            </div>
-                        </a>
+                        <t:button text="Export Grades" cssClass="action-btn" icon="export" href="ExportStudentsGrades"/>
                     </div>
                 </c:if>
             </div>

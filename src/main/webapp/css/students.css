@@ -108,69 +108,6 @@
     gap: 10px;
 }
 
-.action-btn {
-    background-color: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 12px;
-    color: white;
-    padding: 12px 20px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.action-btn-content {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.action-btn:hover {
-    background-color: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
-    text-decoration: none;
-}
-
-.action-btn:hover svg {
-    stroke: #000000;
-}
-
-.delete-btn {
-    background-color: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 12px;
-    color: white;
-    padding: 12px 20px;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.delete-btn-content {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.minus-icon {
-    width: 20px;
-    height: 20px;
-}
-
-.delete-btn:hover {
-    background-color: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
-}
-
-.delete-btn:hover .minus-icon {
-    filter: brightness(0);
-}
-
 .delete-form {
     display: flex;
 }

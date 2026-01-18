@@ -38,8 +38,8 @@
             </div>
 
             <div class="form-actions">
-                <a href="${pageContext.request.contextPath}/Internships" class="cancel-btn">Cancel</a>
-                <button type="submit" class="submit-btn">Publish Internship</button>
+                <t:button text="Cancel" cssClass="cancel-btn" href="Internships"/>
+                <t:button text="Publish Internship" cssClass="submit-btn"/>
             </div>
         </form>
     </div>
