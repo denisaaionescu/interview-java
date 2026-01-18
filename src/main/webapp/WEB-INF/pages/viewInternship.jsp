@@ -1,4 +1,4 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html" pageEncoding="UTF-8" %>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -13,19 +13,21 @@
                 <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <div class="accept-delete">
                         <c:if test="${internship.internshipDetails.status == 'PENDING'}">
-                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
+                                  style="display: inline;">
                                 <input type="hidden" name="action" value="approve">
                                 <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
                                 <button type="submit" class="default-btn accept">Accept Position</button>
                             </form>
-                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
+                                  style="display: inline;">
                                 <input type="hidden" name="action" value="reject">
                                 <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
                                 <button type="submit" class="default-btn reject">Reject Position</button>
                             </form>
                         </c:if>
                         <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
-                        <t:button type="delete" text="Delete Position" link="Internships"/>
+                            <t:button type="delete" text="Delete Position" link="Internships"/>
                         </c:if>
                     </div>
                 </c:if>
@@ -70,7 +72,8 @@
                                                 </span>
                                                 <div class="application-meta">
                                                     <span class="app-date">
-                                                        Applied on <fmt:formatDate value="${app.applicationDate}" pattern="dd MMM yyyy"/>
+                                                        Applied on <fmt:formatDate value="${app.applicationDate}"
+                                                                                   pattern="dd MMM yyyy"/>
                                                     </span>
                                                     <span style="color: rgba(255,255,255,0.2); margin: 0 5px;">|</span>
                                                     <span class="status-text status-${app.status}">
@@ -93,60 +96,34 @@
             </div>
 
             <aside class="sidebar">
-                <div class="sidebar-card">
-                    <h3 class="sidebar-title">Position Details</h3>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Available Slots</span>
-                        <span class="detail-value">${internship.internshipDetails.numberOfSlots}</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Application Deadline</span>
-                        <span class="detail-value">
-                            <fmt:formatDate value="${internship.internshipDetails.applicationDeadline}" pattern="dd MMM yyyy"/>
-                        </span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Company</span>
-                        <span class="detail-value">${internship.companyRepresentative.companyProfile.name}</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Domain</span>
-                        <span class="detail-value">${internship.companyRepresentative.companyProfile.domain}</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Website</span>
-                        <span class="detail-value">
-                            <a href="http://${internship.companyRepresentative.companyProfile.website}" target="_blank" class="website-link">
-                                    ${internship.companyRepresentative.companyProfile.website}
-                            </a>
-                        </span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Contact Person</span>
-                        <span class="detail-value">
-                            ${internship.companyRepresentative.firstName} ${internship.companyRepresentative.lastName}
-                        </span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Contact Email</span>
-                        <span class="detail-value">
-                            <a href="mailto:${internship.companyRepresentative.email}" class="email-link">
-                                    ${internship.companyRepresentative.email}
-                            </a>
-                        </span>
-                    </div>
+                <t:sidebar title="Position Details">
+                    <t:sidebarItem label="available slots" value="${internship.internshipDetails.numberOfSlots}"/>
+                    <t:sidebarItem label="location">
+                        <fmt:formatDate value="${internship.internshipDetails.applicationDeadline}"
+                                        pattern="dd MMM yyyy"/>
+                    </t:sidebarItem>
+                    <t:sidebarItem label="company" value="${internship.companyRepresentative.companyProfile.name}"/>
+                    <t:sidebarItem label="domain" value="${internship.companyRepresentative.companyProfile.domain}"/>
+                    <t:sidebarItem
+                            label="website"
+                            value="${internship.companyRepresentative.companyProfile.website}"
+                            href="https://${internship.companyRepresentative.companyProfile.website}"/>
+                    <t:sidebarItem
+                            label="contanct person"
+                            value="${internship.companyRepresentative.firstName} ${internship.companyRepresentative.lastName}"/>
+                    <t:sidebarItem
+                            label="contact email"
+                            value="${internship.companyRepresentative.email}"
+                            href="mailto:${internship.companyRepresentative.email}"/>
+                    <%--Only students can apply to internships--%>
                     <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.internshipDetails.applicationDeadline.time}">
-                        <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}" class="apply-btn">Apply Now</a>
+                        <t:sidebarButton
+                                value="Apply Now"
+                                href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}"/>
                     </c:if>
-                </div>
+                </t:sidebar>
             </aside>
+
         </div>
     </div>
 </t:pageTemplateWithMenu>
