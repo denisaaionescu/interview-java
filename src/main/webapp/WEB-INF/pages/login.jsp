@@ -11,12 +11,12 @@
             <h1>LOGIN TO YOUR ACCOUNT </h1>
             <form class="form-signin" method="POST" action="j_security_check">
                 <div style="display: flex; flex-direction: column;gap:5px ">
-                <label for="username" style="color: white;">Email</label>
-                <input type="text" id="username" name="j_username" class="custom-input" placeholder="Enter your email" required autofocus />
+                    <label for="username" style="color: white;">Email</label>
+                    <input type="text" id="username" name="j_username" class="custom-input" placeholder="Enter your email" required autofocus />
                 </div>
                 <div style="display: flex; flex-direction: column;gap:5px ">
-                <label for="password" style="color: white; margin-bottom: 4px">Password</label>
-                <input type="password" id="password" name="j_password" class="custom-input" placeholder="Enter your password" required />
+                    <label for="password" style="color: white; margin-bottom: 4px">Password</label>
+                    <input type="password" id="password" name="j_password" class="custom-input" placeholder="Enter your password" required />
                 </div>
                 <button class="btn-submit" type="submit" style="border: 1px solid #fff;">Log In</button>
             </form>

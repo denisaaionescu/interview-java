@@ -20,12 +20,12 @@
                         <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput" onchange="document.getElementById('photoForm').submit();">
                     </form>
                     <div class="den">
-                    <div class="profile-info">
-                        <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
-                        <div class="profile-subtitle">${profile.user.email}</div>
-                    </div>
-                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
-                            <t:button type="delete" text="Delete" link="Students"/>
+                        <div class="profile-info">
+                            <h1 class="profile-title">${profile.user.firstName} ${profile.user.lastName}</h1>
+                            <div class="profile-subtitle">${profile.user.email}</div>
+                        </div>
+                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                            <t:button text="Delete" cssClass="default-btn delete" href="Students"/>
                         </c:if>
                     </div>
                 </div>
@@ -38,19 +38,17 @@
                             <div class="profile-actions">
                                 <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && profile.user.status == 'PENDING'}">
                                     <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                        <input type="hidden" name="action" value="approve">
                                         <input type="hidden" name="userId" value="${profile.user.id}">
-                                        <button type="submit" class="default-btn accept">Accept</button>
+                                        <t:button text="Accept" cssClass="default-btn accept" action="approve"/>
                                     </form>
                                     <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                        <input type="hidden" name="action" value="reject">
                                         <input type="hidden" name="userId" value="${profile.user.id}">
-                                        <button type="submit" class="default-btn reject">Reject</button>
+                                        <t:button text="Reject" cssClass="default-btn reject" action="reject"/>
                                     </form>
                                 </c:if>
-                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
-                                    <t:button type="delete" text="Delete" link="Companies"/>
-                                    <t:button text="Edit profile" link="EditCompanyProfile" type="edit"/>
+                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                                    <t:button text="Delete" cssClass="default-btn delete" href="Companies"/>
+                                    <t:button text="Edit profile" cssClass="default-btn edit" href="EditCompanyProfile"/>
                                 </c:if>
                             </div>
                         </div>
@@ -68,7 +66,7 @@
                             <h2 class="section-title">About</h2>
                             <form action="${pageContext.request.contextPath}/Profile" method="post" class="inline-form">
                                 <textarea name="description" class="description-input" placeholder="Tell us about yourself, your skills, and what you're looking for...">${profile.student.description}</textarea>
-                                <button type="submit" class="save-btn">Save</button>
+                                <t:button text="Save" cssClass="save-btn"/>
                             </form>
                         </div>
 
@@ -94,9 +92,7 @@
                                                             Applied: <fmt:formatDate value="${app.applicationDate}" pattern="dd MMM yyyy"/>
                                                         </span>
                                                     </div>
-                                                    <a href="ViewApplication?id=${app.id}" class="view-item-btn">
-                                                        View Application
-                                                    </a>
+                                                    <t:button text="View Application" cssClass="view-item-btn" href="ViewApplication?id=${app.id}"/>
                                                 </div>
                                             </c:forEach>
                                         </div>
@@ -139,9 +135,7 @@
                                                             Deadline: <fmt:formatDate value="${position.applicationDeadline}" pattern="dd MMM yyyy"/>
                                                         </span>
                                                     </div>
-                                                    <a href="ViewInternship?id=${position.id}" class="view-item-btn">
-                                                        View Position
-                                                    </a>
+                                                    <t:button text="View Position" cssClass="view-item-btn" href="ViewInternship?id=${position.id}"/>
                                                 </div>
                                             </c:forEach>
                                         </div>
@@ -180,7 +174,7 @@
                                 </c:if>
                                 <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="cv-upload-form">
                                     <input type="file" name="cvFile" accept=".pdf,.doc,.docx" class="cv-file-input">
-                                    <button type="submit" class="save-btn">Upload</button>
+                                    <t:button text="Upload" cssClass="save-btn"/>
                                 </form>
                             </div>
 
