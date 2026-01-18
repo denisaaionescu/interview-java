@@ -7,17 +7,17 @@
 
     <div class="table-wrapper">
         <div class="actions-container">
-        <div class="search-container">
-            <div class="search-box">
-                <input type="text" id="company-search" placeholder="Search companies..." autocomplete="off">
-                <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="company-search" placeholder="Search companies..." autocomplete="off">
+                    <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
+                </div>
             </div>
-        </div>
-        <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-            <form method="POST" action="${pageContext.request.contextPath}/Companies" class="delete-form">
-                <t:button text="Delete All Companies" cssClass="delete-btn" icon="delete" action="deleteAll"/>
-            </form>
-        </c:if>
+            <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                <form method="POST" action="${pageContext.request.contextPath}/Companies" class="delete-form">
+                    <t:button text="Delete All Companies" cssClass="delete-btn" icon="delete" action="deleteAll"/>
+                </form>
+            </c:if>
         </div>
         <form>
             <div class="table-header">

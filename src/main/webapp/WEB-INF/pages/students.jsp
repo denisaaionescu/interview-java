@@ -11,8 +11,8 @@
                 <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
                 <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
             </div>
-    <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-            <form method="POST" action="${pageContext.request.contextPath}/Students" class="delete-form">
+            <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                <form method="POST" action="${pageContext.request.contextPath}/Students" class="delete-form">
                     <t:button text="Delete All Students" cssClass="delete-btn" icon="delete" action="deleteAll"/>
                 </form>
             </c:if>
