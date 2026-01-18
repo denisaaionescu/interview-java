@@ -65,6 +65,7 @@ public class ApplicationBean {
                 new ArrayList<MessageDto>(messageBean.copyMessagesToDtoList(app.getMessages())),
                 positionTitle,
                 null,
+                null,
                 null
         );
     }
