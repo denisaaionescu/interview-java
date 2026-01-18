@@ -2,13 +2,10 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.application.ApplicationProfileDto;
-import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.position.PositionViewDto;
-import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
-import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Position;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
@@ -51,6 +48,16 @@ public class PositionBean {
                     p.getStatus()
             );
         } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public Position findPositionEntityById(Long id) {
+        LOG.info("findPositionEntityById - id: " + id);
+        try {
+            return entityManager.find(Position.class, id);
+        } catch (Exception ex) {
+            LOG.severe("Error finding position entity by ID " + id + ": " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
@@ -349,11 +356,6 @@ public class PositionBean {
             // Convert applications to DTOs
             List<ApplicationProfileDto> applicationDtos = new ArrayList<>();
             for (Application app : applications) {
-                String studentFullName = "Unknown Student";
-                if (app.getStudent() != null) {
-                    studentFullName = app.getStudent().getFirstName() + " " + app.getStudent().getLastName();
-                }
-
                 applicationDtos.add(new ApplicationProfileDto(
                         app.getId(),
                         position.getTitle(),
@@ -365,48 +367,44 @@ public class PositionBean {
                 ));
             }
 
-            // Create PositionDto with applications
-            PositionProfileDto positionProfileDto = new PositionProfileDto(
-                    position.getId(),
-                    position.getTitle(),
-                    null,
-                    position.getStatus()
-            );
 
             // 3. Fetch User (company/department representative) for this position
-            //        TODO
-            UserProfileDto userProfileDto = null;
+            Long representativeId = null;
+            String companyName = null;
+            String representativeFirstName = null;
+            String representativeLastName = null;
+            String representativeEmail = null;
+
             if (position.getUser() != null) {
                 User user = position.getUser();
-                CompanyProfileDto companyProfileDto = null;
+                representativeId = user.getId();
+                representativeFirstName = user.getFirstName();
+                representativeLastName = user.getLastName();
+                representativeEmail = user.getEmail();
 
                 if (user.getCompanyProfile() != null) {
-                    CompanyProfile cp = user.getCompanyProfile();
-                    companyProfileDto = new CompanyProfileDto(
-                            cp.getId(),
-                            cp.getName(),
-                            cp.getDomain(),
-                            cp.getWebsite(),
-                            cp.getDescription()
-                    );
+                    companyName = user.getCompanyProfile().getName();
+                } else {
+                    companyName = "In-Faculty Position";
                 }
-
-                //        TODO
-                userProfileDto = new UserProfileDto(
-                        user.getId(),
-                        user.getFirstName(),
-                        user.getLastName(),
-                        user.getEmail(),
-                        user.getStatus(),
-                        companyProfileDto,
-                        null
-                );
             }
 
-            // 5. Return ViewInternshipDto
-//            TODO:
-//            return new ViewPositionDto(positionDto, userDto);
-            return null;
+            // 5. Return PositionViewDto
+            return new PositionViewDto(
+                    position.getId(),
+                    position.getTitle(),
+                    position.getDescription(),
+                    position.getRequirements(),
+                    position.getApplicationDeadline(),
+                    position.getAvailableSlots(),
+                    position.getStatus(),
+                    applicationDtos,
+                    representativeId,
+                    companyName,
+                    representativeFirstName,
+                    representativeLastName,
+                    representativeEmail
+            );
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());
