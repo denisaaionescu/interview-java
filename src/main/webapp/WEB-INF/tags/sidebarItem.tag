@@ -8,7 +8,7 @@
     <c:choose>
         <c:when test="${not empty href}">
             <div >
-                <a class="item-link" href="${href}">${label}</a>
+                <a class="item-link" href="${href}">${value}</a>
             </div>
             <jsp:doBody/>
         </c:when>

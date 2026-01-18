@@ -119,6 +119,7 @@
                     <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.internshipDetails.applicationDeadline.time}">
                         <t:sidebarButton
                                 value="Apply Now"
+                                type="link"
                                 href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}"/>
                     </c:if>
                 </t:sidebar>

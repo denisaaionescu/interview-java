@@ -46,156 +46,82 @@
                 </section>
             </main>
 
-            <c:choose>
-                <%--Application Sidebar (for companies)--%>
-                <%--TODO--%>
-                <c:when test="${!pageContext.request.isUserInRole('STUDENT')}">
+            <aside class="sidebar">
+                <c:choose>
+                    <%--Application Sidebar (for companies)--%>
+                    <c:when test="${!pageContext.request.isUserInRole('STUDENT')}">
 
-                    <aside class="sidebar">
-                        <div class="sidebar-card">
-                            <h3>Application Details</h3>
-                            <div class="detail-item">
-                                <label>STATUS</label>
-                                <span class="detail-value status-text ${application.applicationStatus.toString().toUpperCase()}">
-                                        ${application.applicationStatus}
-                                </span>
-                            </div>
+                        <t:sidebar title="Application Details">
+                            <t:sidebarItem label="status">
+                                <t:statusBadge status="${application.applicationStatus}"/>
+                            </t:sidebarItem>
+                            <t:sidebarItem
+                                    label="student email"
+                                    value="${user.email}"
+                                    href="mailto:${user.email}"/>
+                            <t:sidebarItem label="student major" value="${application.student.major}"/>
+                            <t:sidebarItem label="student year" value="${application.student.year}"/>
+                            <t:sidebarItem label="student description" value="${application.student.description}"/>
+                            <t:sidebarItem label="cv" value="${application.student.cv.fileName}"
+                                           href="${pageContext.request.contextPath}/ViewCv?id=${application.student.cv.id}"/>
+                            <t:sidebarItem label="application date">
+                                <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
+                            </t:sidebarItem>
 
-                            <div class="detail-item">
-                                <label>STUDENT EMAIL</label>
-                                <p class="detail-value">${user.email}</p>
-                            </div>
+                            <c:choose>
 
-                            <div class="detail-item">
-                                <label>STUDENT MAJOR</label>
-                                <p class="detail-value">${application.student.major}</p>
-                            </div>
+                                <c:when test="${application.applicationStatus == 'PENDING'}">
+                                    <c:if test="${application.interviewSummary != null}">
+                                        <t:sidebarItem label="interview summary"
+                                                       value="${application.interviewSummary}"/>
+                                    </c:if>
+                                    <c:if test="${application.interviewSummary == null}}">
+                                        <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
+                                            <input type="hidden" name="applicationId" value="${application.id}">
+                                            <textarea name="interviewSummary" class="dark-textarea"
+                                                      placeholder="Type interview notes..." required>
+                                                        </textarea>
+                                            <t:sidebarButton value="form-submit"/>
+                                            <t:sidebarButton value="Reject" type="form-submit"/>
+                                        </form>
+                                    </c:if>
+                                </c:when>
 
-                            <div class="detail-item">
-                                <label>STUDENT YEAR</label>
-                                <p class="detail-value">${application.student.year}</p>
-                            </div>
+                                <c:when test="${application.applicationStatus == 'APPROVED'}">
+                                    <t:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
+                                    <form metho="POST" action="${pageContext.request.contextPath}/EditApplication">
+                                        <input type="hidden" name="applicationId" value="${application.id}">
+                                        <input type="number" name="finalGrade" class="dark-input"
+                                               placeholder="Enter grade (1-10)" min="1" max="10">
+                                        <t:sidebarButton value="Submit Grade" type="form-submit"/>
+                                    </form>
+                                </c:when>
 
-                            <div class="detail-item">
-                                <label>STUDENT DESCRIPTION</label>
-                                <p class="detail-value">${application.student.description}</p>
-                            </div>
+                            </c:choose>
+                        </t:sidebar>
+                    </c:when>
+                    <%--Company Details Sidebar (for students)--%>
+                    <c:otherwise>
 
-                                <%--TODO: link for cv--%>
-                            <div class="detail-item">
-                                <label>CV</label>
-                                <p class="detail-value file-link"><a
-                                        href="${pageContext.request.contextPath}/ViewCv?id=${user.id}">Download
-                                    CV</a></p>
-                            </div>
+                        <t:sidebar title="Application Details">
+                            <t:sidebarItem label="status">
+                                <t:statusBadge status="${application.applicationStatus}"/>
+                            </t:sidebarItem>
+                            <t:sidebarItem label="application date">
+                                <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
+                            </t:sidebarItem>
+                            <t:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
+                            <t:sidebarItem label="final grade" value="${application.finalGrade}"/>
+                            <t:sidebarItem label="company name" value="${user.companyProfile.name}"/>
+                            <t:sidebarItem label="company domain" value="${user.companyProfile.domain}"/>
+                            <t:sidebarItem label="company representative" value="${user.firstName} ${user.lastName}"/>
+                            <t:sidebarItem label="representative email" value="${user.email}"
+                                           href="mailto:${user.email}"/>
+                        </t:sidebar>
 
-                            <div class="detail-item">
-                                <label>APPLICATION DATE</label>
-                                <p class="detail-value"><fmt:formatDate value="${application.applicationDate}"
-                                                                        pattern="dd MMM yyyy"/></p>
-                            </div>
-
-                            <div class="detail-item">
-                                <form class="decision-actions" method="POST"
-                                      action="${pageContext.request.contextPath}/ViewApplication">
-                                    <input type="hidden" name="applicationId" value="${application.id}">
-
-                                    <div class="detail-item">
-                                        <label>INTERVIEW SUMMARY</label>
-                                        <c:choose>
-                                            <c:when test="${application.interviewSummary != null}">
-                                                <p class="summary-text">${application.interviewSummary}</p>
-                                                <input type="hidden" name="interviewSummary"
-                                                       value="${application.interviewSummary}">
-                                            </c:when>
-                                            <c:otherwise>
-                                                <textarea name="interviewSummary" class="dark-textarea"
-                                                          placeholder="Type interview notes..." required></textarea>
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </div>
-
-                                    <div class="detail-item">
-                                        <label>FINAL GRADE</label>
-                                        <c:choose>
-                                            <c:when test="${application.finalGrade != null}">
-                                                <p class="grade-text">${application.finalGrade} / 10</p>
-                                                <input type="hidden" name="finalGrade"
-                                                       value="${application.finalGrade}">
-                                            </c:when>
-                                            <c:otherwise>
-                                                <input type="number" name="finalGrade" class="dark-input"
-                                                       placeholder="Enter grade (1-10)" min="1" max="10">
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </div>
-
-                                    <div class="action-buttons-container">
-                                        <button type="submit" name="action" value="APPROVE" class="btn">Approve</button>
-                                        <button type="submit" name="action" value="REJECT" class="btn">Reject</button>
-                                    </div>
-                                </form>
-
-                            </div>
-                        </div>
-                    </aside>
-
-                </c:when>
-
-                <%--Company Details Sidebar (for students)--%>
-                <c:otherwise>
-                    <aside class="sidebar">
-                        <div class="sidebar-card">
-                            <h3>Application Details</h3>
-
-                            <div class="detail-item">
-                                <label>STATUS</label>
-                                <span class="detail-value status-text ${application.applicationStatus.toString().toUpperCase()}">
-                                        ${application.applicationStatus}
-                                </span>
-                            </div>
-
-                            <div class="detail-item">
-                                <label>APPLICATION DATE</label>
-                                <p class="detail-value"><fmt:formatDate value="${application.applicationDate}"
-                                                                        pattern="dd MMM yyyy"/></p>
-                            </div>
-
-                            <div class="detail-item">
-                                <label>INTERVIEW SUMMARY</label>
-                                <span class="detail-value">${application.interviewSummary}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <label>FINAL GRADE</label>
-                                <span class="detail-value">${application.finalGrade}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <label>COMPANY NAME</label>
-                                <span class="detail-value">${user.companyProfile.name}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <label>COMPANY DOMAIN</label>
-                                <span class="detail-value">${user.companyProfile.domain}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <label>COMPANY REPRESENTATIVE</label>
-                                <span class="detail-value">${user.firstName} ${user.lastName}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <label>REPRESENTATIVE EMAIL</label>
-                                <span class="detail-value">${user.email}</span>
-                            </div>
-                        </div>
-                    </aside>
-                </c:otherwise>
-
-            </c:choose>
-
+                    </c:otherwise>
+                </c:choose>
+            </aside>
         </div>
     </div>
 </t:pageTemplateWithMenu>
