@@ -1,6 +1,6 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.company.CompanyTableDto;
+import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.ejb.CompanyBean;
 import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;
@@ -32,37 +32,19 @@ public class ViewCompanies extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        int companyPorfileCount = companyBean.countAllCompanies();
-        int totalPages = (int) Math.ceil((float) companyPorfileCount / COMPANIES_ON_PAGE);
-
+        String page = request.getParameter("page");
         int currentPage;
-        String pageParam = request.getParameter("page");
         try {
-            currentPage = Integer.parseInt(pageParam);
-            if (totalPages <= 0) {
-                currentPage = FIRST_PAGE;
-            } else {
-                currentPage = Math.clamp(currentPage, FIRST_PAGE, totalPages);
-            }
+            currentPage = Integer.parseInt(page);
+
+            CompanyListViewDto companyListView = companyBean.getCompanyListView(FIRST_PAGE, COMPANIES_ON_PAGE, currentPage);
+
+            request.setAttribute("companyListView", companyListView);
+            request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);
+
         } catch (NumberFormatException e) {
-            LOG.warning("Invalid page number");
             request.setAttribute("error", "Invalid page number. Showing first page.");
-            currentPage = FIRST_PAGE;
         }
-//
-        List<CompanyTableDto> companies = companyBean.getSortedCompanyList(currentPage, COMPANIES_ON_PAGE);
-
-
-//        TODO
-//        List<UserDto> companiesRepresentatives = userBean.findAllUsersWithCompanyProfilePaginated(currentPage, companiesOnPage);
-//        List<CompanyTableDto> companiesRepresentatives = null;
-
-        request.setAttribute("currentPage", currentPage);
-        request.setAttribute("companyRepsCount", companyPorfileCount);
-        request.setAttribute("totalPages", totalPages);
-        request.setAttribute("companiesRepresentatives", companies);
-
-        request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);
     }
 
     @Override
