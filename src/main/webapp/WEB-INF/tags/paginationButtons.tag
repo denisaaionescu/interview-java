@@ -2,7 +2,7 @@
 <%@attribute name="currentPage" required="true" type="java.lang.Integer" %>
 <%@attribute name="totalPages" required="true" type="java.lang.Integer" %>
 
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/paginationButtons.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/paginationButtons.css">
 
 <nav aria-label="Simple Pagination">
     <ul class="pagination">
