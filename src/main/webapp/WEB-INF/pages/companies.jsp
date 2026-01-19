@@ -21,35 +21,35 @@
         </div>
 
         <div class="table-body">
-            <c:forEach var="companyRepresentative" items="${companiesRepresentatives}">
-                <c:set var="isPending" value="${internship.status == 'PENDING'}"/>
+            <c:forEach var="companies" items="${companyListView.companies}">
+                <c:set var="isPending" value="${companies.companyStatus == 'PENDING'}"/>
                 <c:set var="canSeePending"
                        value="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}"/>
                 <c:if test="${canSeePending || !isPending}">
-                    <div class="table-row ${companyRepresentative.status == 'PENDING' ? 'row-pending' : ''}">
+                    <div class="table-row ${companies.companyStatus == 'PENDING' ? 'row-pending' : ''}">
                         <div class="company-name">
                             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                                 <input type="checkbox" name="selectedCompaniesIds"
-                                       value="${companyRepresentative.id}">
+                                       value="${companies.representativeId}">
                             </c:if>
-                            <a href="${pageContext.request.contextPath}/Profile?id=${companyRepresentative.id}">
-                                    ${companyRepresentative.companyProfile.name}
+                            <a href="${pageContext.request.contextPath}/Profile?id=${companies.representativeId}">
+                                    ${companies.companyName}
                             </a>
-                            <c:if test="${companyRepresentative.status == 'PENDING'}">
+                            <c:if test="${companies.companyStatus == 'PENDING'}">
                                 <span class="pending-mini-tag">Pending</span>
                             </c:if>
                         </div>
 
                         <div class="company-domain">
-                            <span class="domain-text">${companyRepresentative.companyProfile.domain}</span>
+                            <span class="domain-text">${companies.companyDomain}</span>
                         </div>
 
                         <div class="representative-name">
-                            <span>${companyRepresentative.firstName} ${companyRepresentative.lastName}</span>
+                            <span>${companies.representativeFirstName} ${companies.representativeLastName}</span>
                         </div>
 
                         <div class="representative-email">
-                            <span>${companyRepresentative.email}</span>
+                            <span>${companies.representativeEmail}</span>
                         </div>
                     </div>
                 </c:if>
@@ -61,6 +61,6 @@
         </c:if>
     </form>
 
-        <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}" />
+        <t:paginationButtons currentPage="${companyListView.currentPage}" totalPages="${companyListView.totalPages}" />
     </div>
 </t:pageTemplateWithMenu>

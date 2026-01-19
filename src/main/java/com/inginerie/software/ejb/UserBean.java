@@ -1,6 +1,7 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.company.CompanyProfileDto;
+import com.inginerie.software.common.company.CompanyTableDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.user.UserProfileDto;
@@ -53,21 +54,6 @@ public class UserBean {
         try {
             TypedQuery<User> typedQuery =
                     entityManager.createQuery("SELECT u FROM User u WHERE u.companyProfile IS NOT NULL ORDER BY u.status, u.companyProfile.name", User.class);
-            List<User> users = typedQuery.getResultList();
-            return copyUsersToDto(users);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    //        TODO
-    public List<UserProfileDto> findAllUsersWithCompanyProfilePaginated(int page, int pageSize) {
-        LOG.info("findAllUsersWithCompanyProfilePaginated - page: " + page + ", pageSize: " + pageSize);
-        try {
-            TypedQuery<User> typedQuery =
-                    entityManager.createQuery("SELECT u FROM User u WHERE u.companyProfile IS NOT NULL ORDER BY u.status, u.companyProfile.name", User.class);
-            typedQuery.setFirstResult((page - 1) * pageSize);
-            typedQuery.setMaxResults(pageSize);
             List<User> users = typedQuery.getResultList();
             return copyUsersToDto(users);
         } catch (Exception ex) {
