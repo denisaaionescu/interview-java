@@ -76,18 +76,6 @@
     align-items: flex-start;
 }
 
-.profile-header-company .profile-header-left {
-    flex: 1;
-}
-
-.profile-header-company .edit-profile-btn {
-    width: auto;
-    margin-top: 8px;
-    padding: 12px 24px;
-    font-size: 1rem;
-    flex-shrink: 0;
-}
-
 .profile-title {
     font-size: 2.8rem;
     font-weight: 700;
@@ -118,10 +106,6 @@
     margin-bottom: 50px;
 }
 
-.content-section:last-child {
-    margin-bottom: 0;
-}
-
 .section-title {
     font-size: 1.6rem;
     font-weight: 600;
@@ -148,102 +132,9 @@
     color: #d0d0d0;
 }
 
-.section-content p {
-    margin-bottom: 15px;
-}
-
-.section-content strong {
-    color: #ffffff;
-    font-weight: 600;
-}
-
 .sidebar {
     position: sticky;
     top: 30px;
-}
-
-.sidebar-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 30px;
-    backdrop-filter: blur(10px);
-}
-
-.sidebar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.sidebar-header .sidebar-title {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.sidebar-header .edit-profile-btn {
-    width: auto;
-    margin-top: 0;
-    padding: 6px 14px;
-    font-size: 0.8rem;
-}
-
-.sidebar-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.detail-item {
-    margin-bottom: 30px;
-    padding-bottom: 30px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.detail-item:last-of-type {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-.detail-label {
-    display: block;
-    font-size: 0.8rem;
-    color: #888888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-.detail-value {
-    display: block;
-    font-size: 1.15rem;
-    color: #ffffff;
-    font-weight: 500;
-}
-
-.website-link,
-.email-link,
-.file-link {
-    color: #ffffff;
-    text-decoration: none;
-    transition: color 0.3s ease;
-    word-break: break-word;
-}
-
-.website-link:hover,
-.email-link:hover,
-.file-link:hover {
-    color: rgba(255, 255, 255, 0.7);
-    text-decoration: underline;
 }
 
 .no-items {
@@ -295,10 +186,6 @@
     white-space: nowrap;
 }
 
-a.item-title:hover {
-    color: rgba(255, 255, 255, 0.7);
-}
-
 .status-badge {
     display: inline-block;
     padding: 6px 12px;
@@ -311,35 +198,10 @@ a.item-title:hover {
     flex-shrink: 0;
 }
 
-.status-PENDING {
-    background: rgba(251, 191, 36, 0.15);
-    color: #fbbf24;
-    border: 1px solid rgba(251, 191, 36, 0.3);
-}
-
-.status-APPROVED {
-    background: rgba(34, 197, 94, 0.15);
-    color: #22c55e;
-    border: 1px solid rgba(34, 197, 94, 0.3);
-}
-
-.status-REJECTED {
-    background: rgba(239, 68, 68, 0.15);
-    color: #ef4444;
-    border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
-.status-OPEN {
-    background: rgba(34, 197, 94, 0.15);
-    color: #22c55e;
-    border: 1px solid rgba(34, 197, 94, 0.3);
-}
-
-.status-CLOSED {
-    background: rgba(107, 114, 128, 0.15);
-    color: #9ca3af;
-    border: 1px solid rgba(107, 114, 128, 0.3);
-}
+.status-PENDING { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+.status-APPROVED, .status-OPEN { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+.status-REJECTED { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+.status-CLOSED { background: rgba(107, 114, 128, 0.15); color: #9ca3af; border: 1px solid rgba(107, 114, 128, 0.3); }
 
 .item-meta {
     padding: 12px 0;
@@ -347,13 +209,32 @@ a.item-title:hover {
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.item-company,
-.item-date,
-.item-deadline {
+.item-company, .item-date, .item-deadline {
     font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.5);
     font-weight: 500;
     display: block;
+}
+
+.view-item-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.view-item-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
 .inline-form {
@@ -375,11 +256,6 @@ a.item-title:hover {
     line-height: 1.6;
     resize: vertical;
     box-sizing: border-box;
-    transition: border-color 0.3s ease;
-}
-
-.description-input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
 }
 
 .description-input:focus {
@@ -400,12 +276,6 @@ a.item-title:hover {
     transition: all 0.3s ease;
 }
 
-.save-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5);
-}
-
-/* CV Upload Form */
 .cv-upload-form {
     margin-top: 12px;
     display: flex;
@@ -431,42 +301,8 @@ a.item-title:hover {
     padding: 6px 12px;
     border-radius: 4px;
     cursor: pointer;
-    margin-right: 10px;
-    transition: all 0.3s ease;
 }
 
-.cv-file-input::file-selector-button:hover {
-    background: rgba(255, 255, 255, 0.15);
-}
-
-.cv-upload-form .save-btn {
-    align-self: stretch;
-    text-align: center;
-}
-
-.edit-profile-btn {
-    display: block;
-    width: 100%;
-    margin-top: 20px;
-    padding: 12px 20px;
-    background: #000000;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 8px;
-    color: #ffffff;
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-sizing: border-box;
-}
-
-.edit-profile-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5);
-    color:white;
-}
 .title-button {
     display: flex;
     align-items: center;
@@ -475,36 +311,17 @@ a.item-title:hover {
     gap: 20px;
 }
 
-.title-button .edit-profile-btn,
-.title-button .default-btn {
-    width: auto;
-    flex-shrink: 0;
-}
-
 .profile-actions {
     display: flex;
     gap: 10px;
     flex-shrink: 0;
 }
 
-.profile-actions .default-btn {
-    width: auto;
-    padding: 10px 20px;
-    font-size: 0.85rem;
-}
-.accept{
-    background-color: #006400;
-    border:0;
-}
-.reject{
-    background-color: #fbbf24;
-    border:0;
-}
-.delete{
-    background-color: #8B0000;
-    border:0;
-}
-.den{
+.accept { background-color: #006400; border: 0; }
+.reject { background-color: #fbbf24; border: 0; }
+.delete { background-color: #8B0000; border: 0; }
+
+.den {
     display: flex;
     align-items: center;
     justify-content: space-between;

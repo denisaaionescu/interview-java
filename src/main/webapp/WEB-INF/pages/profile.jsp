@@ -1,5 +1,6 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html" pageEncoding="UTF-8" %>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@taglib prefix="s" tagdir="/WEB-INF/tags/sidebar" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
@@ -11,14 +12,16 @@
 <%--            TODO: --%>
             <c:when test="${isStudent}">
                 <div class="profile-header profile-header-student">
-                    <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
+                    <form action="${pageContext.request.contextPath}/Profile" method="post"
+                          enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
                         <label class="profile-photo" for="photoInput">
                             <c:if test="${student.profilePicture != null}">
                                 <img src="UserPhoto?id=${student.profilePicture.id}" alt="Profile Photo">
                             </c:if>
                             <span class="photo-overlay">+</span>
                         </label>
-                        <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput" onchange="document.getElementById('photoForm').submit();">
+                        <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput"
+                               onchange="document.getElementById('photoForm').submit();">
                     </form>
                     <div class="den">
                     <div class="profile-info">
@@ -35,9 +38,9 @@
                 <div class="profile-header profile-header-company">
                     <div class="profile-header-left">
                         <div class="title-button">
-                            <h1 class="profile-title">${user.firstNname} ${user.lastName}</h1>
+                            <h1 class="profile-title">${user.firstName} ${user.lastName}</h1>
                             <div class="profile-actions">
-                                <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && profile.user.status == 'PENDING'}">
+                                <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
                                     <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
                                         <input type="hidden" name="action" value="approve">
                                         <input type="hidden" name="userId" value="${user.id}">
@@ -68,7 +71,8 @@
                         <div class="content-section">
                             <h2 class="section-title">About</h2>
                             <form action="${pageContext.request.contextPath}/Profile" method="post" class="inline-form">
-                                <textarea name="description" class="description-input" placeholder="Tell us about yourself, your skills, and what you're looking for...">${profile.student.description}</textarea>
+                                <textarea name="description" class="description-input"
+                                          placeholder="Tell us about yourself, your skills, and what you're looking for...">${profile.student.description}</textarea>
                                 <button type="submit" class="save-btn">Save</button>
                             </form>
                         </div>
@@ -92,7 +96,8 @@
                                                         <span class="item-company">${app.companyName}</span>
 
                                                         <span class="item-date">
-                                                            Applied: <fmt:formatDate value="${app.applicationDate}" pattern="dd MMM yyyy"/>
+                                                            Applied: <fmt:formatDate value="${app.applicationDate}"
+                                                                                     pattern="dd MMM yyyy"/>
                                                         </span>
                                                     </div>
                                                     <a href="ViewApplication?id=${app.id}" class="view-item-btn">
@@ -137,7 +142,9 @@
                                                     </div>
                                                     <div class="item-meta">
                                                         <span class="item-deadline">
-                                                            Deadline: <fmt:formatDate value="${position.applicationDeadline}" pattern="dd MMM yyyy"/>
+                                                            Deadline: <fmt:formatDate
+                                                                value="${position.applicationDeadline}"
+                                                                pattern="dd MMM yyyy"/>
                                                         </span>
                                                     </div>
                                                     <a href="ViewInternship?id=${position.id}" class="view-item-btn">
@@ -157,89 +164,45 @@
             <aside class="sidebar">
                 <c:choose>
                     <c:when test="${isStudent}">
-                        <div class="sidebar-card">
-                            <h3 class="sidebar-title">Student Details</h3>
 
-                            <div class="detail-item">
-                                <span class="detail-label">Year</span>
-                                <span class="detail-value">${profilestudent.year}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Major</span>
-                                <span class="detail-value">${student.major}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <span class="detail-label">CV</span>
-                                <c:if test="${student.cv != null}">
-                                    <span class="detail-value">
-                                        <a href="ViewCv?id=${student.cv.id}" class="file-link" target="_blank">
-                                                ${student.cv.fileName}
-                                        </a>
-                                    </span>
-                                </c:if>
-                                <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="cv-upload-form">
+                        <s:sidebar title="Student Details">
+                            <s:sidebarItem label="year" value="${student.year}"/>
+                            <s:sidebarItem label="major" value="${student.major}"/>
+                            <s:sidebarItem
+                                    label="cv"
+                                    value="${student.cv.fileName}"
+                                    href="${pageContext.request.contextPath}/ViewCv?id=${student.cv.id}">
+                                <form action="${pageContext.request.contextPath}/Profile" method="post"
+                                      enctype="multipart/form-data" class="cv-upload-form">
                                     <input type="file" name="cvFile" accept=".pdf,.doc,.docx" class="cv-file-input">
                                     <button type="submit" class="save-btn">Upload</button>
                                 </form>
-                            </div>
+                            </s:sidebarItem>
+                            <s:sidebarItem label="total applications" value="${student.applications.size()}"/>
+                        </s:sidebar>
 
-                            <div class="detail-item">
-                                <span class="detail-label">Total Applications</span>
-                                <span class="detail-value">${student.applications.size()}</span>
-                            </div>
-                        </div>
                     </c:when>
                     <c:otherwise>
-                        <div class="sidebar-card">
-                            <h3 class="sidebar-title">Company Details</h3>
 
-                            <div class="detail-item">
-                                <span class="detail-label">Company Name</span>
-                                <span class="detail-value">${user.company.name}</span>
-                            </div>
+                        <s:sidebar title="Company Details">
+                            <s:sidebarItem label="company name" value="${user.companyProfile.name}"/>
+                            <s:sidebarItem label="domain" value="${user.companyProfile.domain}"/>
+                            <s:sidebarItem
+                                    label="website"
+                                    value="${user.companyProfile.website}"
+                                    href="http://${user.companyProfile.website}">
+                            </s:sidebarItem>
+                            <s:sidebarItem label="contact person" value="${user.firstName} ${user.lastName}"/>
+                            <s:sidebarItem
+                                    label="email"
+                                    value="${user.email}"
+                                    href="mailto:${user.email}"/>
+                            <s:sidebarItem label="status">
+                                <t:statusBadge status="${user.status}"/>
+                            </s:sidebarItem>
+                            <s:sidebarItem label="posted positions" value="${positions.size()}"/>
+                        </s:sidebar>
 
-                            <div class="detail-item">
-                                <span class="detail-label">Domain</span>
-                                <span class="detail-value">${user.company.domain}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Website</span>
-                                <span class="detail-value">
-                                    <a href="http://${user.company.website}" target="_blank" class="website-link">
-                                            ${user.company.website}
-                                    </a>
-                                </span>
-                            </div>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Contact Person</span>
-                                <span class="detail-value">${user.firstName} ${user.lastName}</span>
-                            </div>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Email</span>
-                                <span class="detail-value">
-                                    <a href="mailto:${user.email}" class="email-link">
-                                            ${user.email}
-                                    </a>
-                                </span>
-                            </div>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Status</span>
-                                <span class="detail-value status-badge status-${user.status}">
-                                        ${user.status}
-                                </span>
-                            </div>
-
-                            <div class="detail-item">
-                                <span class="detail-label">Posted Positions</span>
-                                <span class="detail-value">${user.positions.size()}</span>
-                            </div>
-                        </div>
                     </c:otherwise>
                 </c:choose>
             </aside>
