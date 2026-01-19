@@ -202,7 +202,7 @@ public class ApplicationBean {
         ApplicationViewDto dto = createApplication(internshipId, studentId, null,
                 null, Status.PENDING, new Date(), new ArrayList<>());
 //        TODO
-        messageBean.createMessage(messageContent, new Date(), studentId, dto.getApplicationId());
+        messageBean.createMessage(messageContent, new Date(), studentId, dto.getId());
     }
 
     public boolean hasStudentApplied(Long positionId, Long studentId) {

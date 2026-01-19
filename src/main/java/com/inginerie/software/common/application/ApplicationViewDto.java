@@ -9,8 +9,8 @@ import java.util.Date;
 import java.util.List;
 
 public class ApplicationViewDto {
-    private final Long applicationId;
-    private final Status applicationStatus;
+    private final Long id;
+    private final Status status;
     private final Date applicationDate;
     private final String interviewSummary;
     private final Integer finalGrade;
@@ -20,9 +20,9 @@ public class ApplicationViewDto {
     private final CompanyApplicationViewDto company;
     private final FileDto cv;
 
-    public ApplicationViewDto(Long applicationId, Status applicationStatus, Date applicationDate, String interviewSummary, Integer finalGrade, List<MessageDto> messages, String positionTitle, StudentApplicationViewDto student, CompanyApplicationViewDto company, FileDto cv) {
-        this.applicationId = applicationId;
-        this.applicationStatus = applicationStatus;
+    public ApplicationViewDto(Long id, Status status, Date applicationDate, String interviewSummary, Integer finalGrade, List<MessageDto> messages, String positionTitle, StudentApplicationViewDto student, CompanyApplicationViewDto company, FileDto cv) {
+        this.id = id;
+        this.status = status;
         this.applicationDate = applicationDate;
         this.interviewSummary = interviewSummary;
         this.finalGrade = finalGrade;
@@ -33,12 +33,12 @@ public class ApplicationViewDto {
         this.cv = cv;
     }
 
-    public Long getApplicationId() {
-        return applicationId;
+    public Long getId() {
+        return id;
     }
 
-    public Status getApplicationStatus() {
-        return applicationStatus;
+    public Status getStatus() {
+        return status;
     }
 
     public Date getApplicationDate() {
