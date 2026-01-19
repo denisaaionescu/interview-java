@@ -3,7 +3,7 @@ package com.inginerie.software.common.company;
 import com.inginerie.software.common.Status;
 
 public class CompanyTableDto {
-    private final Long id;
+    private final Long representativeId;
     private final String representativeFirstName;
     private final String representativeLastName;
     private final String representativeEmail;
@@ -11,8 +11,8 @@ public class CompanyTableDto {
     private final String companyName;
     private final String companyDomain;
 
-    public CompanyTableDto(Long id, String representativeFirstName, String representativeLastName, String representativeEmail, Status companyStatus, String companyName, String companyDomain) {
-        this.id = id;
+    public CompanyTableDto(Long representativeId, String representativeFirstName, String representativeLastName, String representativeEmail, Status companyStatus, String companyName, String companyDomain) {
+        this.representativeId = representativeId;
         this.representativeFirstName = representativeFirstName;
         this.representativeLastName = representativeLastName;
         this.representativeEmail = representativeEmail;
@@ -21,8 +21,8 @@ public class CompanyTableDto {
         this.companyDomain = companyDomain;
     }
 
-    public Long getId() {
-        return id;
+    public Long getRepresentativeId() {
+        return representativeId;
     }
 
     public String getRepresentativeFirstName() {

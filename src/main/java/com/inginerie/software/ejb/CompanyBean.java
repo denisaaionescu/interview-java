@@ -1,6 +1,8 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
+import com.inginerie.software.common.company.CompanyTableDto;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
@@ -23,7 +25,7 @@ public class CompanyBean {
     public List<CompanyProfileDto> findAllCompanyProfiles() {
         try {
             TypedQuery<CompanyProfile> query = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
-            List <CompanyProfile> companies = query.getResultList();
+            List<CompanyProfile> companies = query.getResultList();
             return copyCompanyProfilesToDto(companies);
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -57,7 +59,7 @@ public class CompanyBean {
         return dtos;
     }
 
-    public void createCompanyProfile(String name, String domain, String website, String description,Long representativeId) {
+    public void createCompanyProfile(String name, String domain, String website, String description, Long representativeId) {
         try {
             CompanyProfile cp = new CompanyProfile();
             cp.setName(name);
@@ -65,7 +67,7 @@ public class CompanyBean {
             cp.setWebsite(website);
             cp.setDescription(description);
 
-            User user=entityManager.find(User.class, representativeId);
+            User user = entityManager.find(User.class, representativeId);
             user.setCompanyProfile(cp);
             cp.setUser(user);
 
@@ -103,5 +105,64 @@ public class CompanyBean {
     }
 
 
+    public int countAllCompanies() {
+        try {
+            Long count = entityManager.createQuery("SELECT COUNT(c) FROM CompanyProfile c", Long.class)
+                    .getSingleResult();
+            return count.intValue();
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
 
+
+    public List<CompanyTableDto> getSortedCompanyList(int currentPage, int companiesOnPage) {
+        LOG.info("getSortedCompanyList - currentPage: " + currentPage + ", companiesOnPage: " + companiesOnPage);
+        List<CompanyTableDto> companies = new ArrayList<>();
+        try {
+            TypedQuery<CompanyProfile> typedQuery =
+                    entityManager.createQuery("SELECT c FROM CompanyProfile c JOIN FETCH c.user ORDER BY c.user.status, c.name", CompanyProfile.class);
+            typedQuery.setFirstResult((currentPage - 1) * companiesOnPage);
+            typedQuery.setMaxResults(companiesOnPage);
+            List<CompanyProfile> companyProfiles = typedQuery.getResultList();
+
+            for (CompanyProfile cp : companyProfiles) {
+                User user = cp.getUser();
+                CompanyTableDto companyDto = new CompanyTableDto(
+                        user.getId(),
+                        user.getFirstName(),
+                        user.getLastName(),
+                        user.getEmail(),
+                        user.getStatus(),
+                        cp.getName(),
+                        cp.getDomain()
+                );
+                companies.add(companyDto);
+            }
+
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+        return companies;
+    }
+
+    public CompanyListViewDto getCompanyListView(int firstPage, int companiesOnPage, int currentPage) {
+        int companyProfileCount = countAllCompanies();
+        int totalPages = (int) Math.ceil((float) companyProfileCount / companiesOnPage);
+
+        if (totalPages <= 0) {
+            currentPage = firstPage;
+        } else {
+            currentPage = Math.clamp(currentPage, firstPage, totalPages);
+        }
+
+        List<CompanyTableDto> companies = getSortedCompanyList(currentPage, companiesOnPage);
+
+        return new CompanyListViewDto(
+                companies,
+                currentPage,
+                totalPages,
+                companyProfileCount
+        );
+    }
 }
