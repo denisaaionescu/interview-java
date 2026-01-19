@@ -12,7 +12,7 @@
                 <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
             </div>
             <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-                <form method="POST" action="${pageContext.request.contextPath}/Students" class="delete-form">
+                <form method="POST" action="${pageContext.request.contextPath}/ViewStudents" class="delete-form">
                     <t:button text="Delete All Students" cssClass="delete-btn" icon="delete" action="deleteAll"/>
                 </form>
             </c:if>
@@ -41,7 +41,7 @@
         </div>
 
 
-        <form method="POST" action="${pageContext.request.contextPath}/Students">
+        <form method="POST" action="${pageContext.request.contextPath}/ViewStudents">
             <div class="table-header">
                 <div class="header-item">Full Name</div>
                 <div class="header-item">Email Address</div>
@@ -50,10 +50,10 @@
             </div>
 
             <div class="table-body">
-                <c:forEach var="student" items="${students}">
+                <c:forEach var="student" items="${studentListView.students}">
                     <div class="table-row" data-status="${student.hasInternship}">
                         <div class="student-name">
-                            <a href="${pageContext.request.contextPath}/Profile?id=${student.userId}">
+                            <a href="${pageContext.request.contextPath}/Profile?id=${student.id}">
                                     ${student.firstName} ${student.lastName}
                             </a>
 
@@ -70,7 +70,7 @@
             </div>
         </form>
 
-        <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}"/>
+        <t:paginationButtons currentPage="${studentListViewcurrentPage}" totalPages="${studentListViewtotalPages}"/>
 
     </div>
 
