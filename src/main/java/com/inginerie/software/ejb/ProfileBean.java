@@ -3,6 +3,8 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.ProfileDto;
 import com.inginerie.software.common.student.StudentProfileDto;
 import com.inginerie.software.common.user.UserProfileDto;
+
+import com.inginerie.software.entities.User;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -30,24 +32,22 @@ public class ProfileBean {
 
         StudentProfileDto studentProfileDto = null;
         UserProfileDto userProfileDto = null;
-
-        String role = roleBean.getRoleByEmail(userEmail);
         boolean isStudent = false;
 
         if (userIdParam != null && !userIdParam.isEmpty()) {
-            LOG.info("Viewing other profile: " + userEmail);
-            if (role.equals("STUDENT")) {
+            LOG.info("Viewing other profile");
+
+            User user = entityManager.find(User.class, Long.parseLong(userIdParam));
+            if (roleBean.getRoleByEmail(user.getEmail()).equals("STUDENT")) {
                 isStudent = true;
-                studentProfileDto = studentBean.getStudentProfileDtoByEmail(userEmail);
+                studentProfileDto = studentBean.getStudentProfileDtoByEmail(user.getEmail());
             } else {
-                userProfileDto = userBean.getUserProfileDtoByEmail(userEmail);
+                userProfileDto = userBean.getUserProfileDtoByEmail(user.getEmail());
             }
-
-
         } else {
             LOG.info("Viewing own profile: " + userEmail);
 
-            if (role.equals("STUDENT")) {
+            if (roleBean.getRoleByEmail(userEmail).equals("STUDENT")) {
                 isStudent = true;
                 studentProfileDto = studentBean.getStudentProfileDtoByEmail(userEmail);
             } else {

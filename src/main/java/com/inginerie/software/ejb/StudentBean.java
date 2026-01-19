@@ -163,10 +163,10 @@ public class StudentBean {
 
                     return new ApplicationProfileDto(
                             app.getId(),
-                            app.getPosition() != null ? app.getPosition().getTitle() : "N/A",
-                            companyName,
                             app.getApplicationDate(),
-                            app.getStatus()
+                            app.getStatus(),
+                            companyName,
+                            app.getPosition() != null ? app.getPosition().getTitle() : "N/A"
                     );
                 })
                 .toList();
@@ -519,10 +519,10 @@ public class StudentBean {
             for (Application app : student.getApplications()) {
                 ApplicationProfileDto appDto = new ApplicationProfileDto(
                         app.getId(),
-                        app.getPosition().getTitle(),
-                        app.getPosition().getUser().getCompanyProfile().getName(),
                         app.getApplicationDate(),
-                        app.getStatus()
+                        app.getStatus(),
+                        app.getPosition().getUser().getCompanyProfile().getName(),
+                        app.getPosition().getTitle()
                 );
                 applications.add(appDto);
             }

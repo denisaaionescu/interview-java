@@ -18,4 +18,10 @@ public class LogIn extends HttpServlet {
 //        set the connected user as session attribute
         request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
     }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.setAttribute("message", "Username or password incorrect");
+        request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
+    }
 }
