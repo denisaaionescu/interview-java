@@ -1,5 +1,5 @@
 .table-wrapper {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 40px auto;
 }
 
@@ -8,16 +8,15 @@
     grid-template-columns: 2fr 1.5fr 1.5fr 2fr;
     padding: 0 25px;
     align-items: center;
-    gap: 15px;
 }
 
 .table-header {
-    color: #888;
-    font-size: 0.8rem;
+    color: #888888;
+    font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .table-body {
@@ -28,7 +27,7 @@
 }
 
 .table-row {
-    min-height: 70px;
+    height: 70px;
     border-bottom: 1px solid #252525;
     transition: background-color 0.2s;
 }
@@ -89,12 +88,23 @@
     color: #fbbf24;
     border: 1px solid rgba(251, 191, 36, 0.3);
 }
-
-/* Bara de căutare */
-.search-container {
-    margin-bottom: 25px;
+.actions-container {
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    justify-content: space-between;
 }
-
+.delete-form {
+    display: flex;
+}
+.search-container {
+}
+.search-icon {
+    width: 20px;
+    height: 20px;
+}
 .search-box {
     position: relative;
     max-width: 400px;
@@ -105,8 +115,15 @@
     padding: 12px 20px 12px 45px;
     background: #1a1a1a;
     border: 1px solid #333;
-    border-radius: 10px;
+    border-radius: 12px;
     color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+#company-search:focus {
+    border-color: #4facfe;
     outline: none;
 }
 

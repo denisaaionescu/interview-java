@@ -2,11 +2,12 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.application.ApplicationProfileDto;
-import com.inginerie.software.common.company.CompanyProfileDto;
+import com.inginerie.software.common.company.CompanyListViewDto;
+import com.inginerie.software.common.company.CompanyTableDto;
+import com.inginerie.software.common.position.PositionListViewDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.position.PositionViewDto;
-import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Position;
@@ -51,6 +52,16 @@ public class PositionBean {
                     p.getStatus()
             );
         } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public Position findPositionEntityById(Long id) {
+        LOG.info("findPositionEntityById - id: " + id);
+        try {
+            return entityManager.find(Position.class, id);
+        } catch (Exception ex) {
+            LOG.severe("Error finding position entity by ID " + id + ": " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
@@ -139,15 +150,15 @@ public class PositionBean {
             if (position != null) {
                 // Step 1: Delete all messages associated with applications of this position
                 int deletedMessages = entityManager.createQuery(
-                        "DELETE FROM Message m WHERE m.application.id IN " +
-                        "(SELECT a.id FROM Application a WHERE a.position.id = :positionId)")
+                                "DELETE FROM Message m WHERE m.application.id IN " +
+                                        "(SELECT a.id FROM Application a WHERE a.position.id = :positionId)")
                         .setParameter("positionId", positionId)
                         .executeUpdate();
                 LOG.info("Deleted " + deletedMessages + " messages for position " + positionId);
 
                 // Step 2: Delete all applications associated with this position
                 int deletedApplications = entityManager.createQuery(
-                        "DELETE FROM Application a WHERE a.position.id = :positionId")
+                                "DELETE FROM Application a WHERE a.position.id = :positionId")
                         .setParameter("positionId", positionId)
                         .executeUpdate();
                 LOG.info("Deleted " + deletedApplications + " applications for position " + positionId);
@@ -349,64 +360,55 @@ public class PositionBean {
             // Convert applications to DTOs
             List<ApplicationProfileDto> applicationDtos = new ArrayList<>();
             for (Application app : applications) {
-                String studentFullName = "Unknown Student";
-                if (app.getStudent() != null) {
-                    studentFullName = app.getStudent().getFirstName() + " " + app.getStudent().getLastName();
-                }
-
                 applicationDtos.add(new ApplicationProfileDto(
                         app.getId(),
-                        app.getApplicationDate(),
-                        app.getStatus() != null ? app.getStatus().toString() : "PENDING",
+                        position.getTitle(),
                         position.getUser() != null && position.getUser().getCompanyProfile() != null
-                            ? position.getUser().getCompanyProfile().getName()
-                            : "In-Faculty Position",
-                        position.getTitle()
+                                ? position.getUser().getCompanyProfile().getName()
+                                : "In-Faculty Position",
+                        app.getApplicationDate(),
+                        app.getStatus()
                 ));
             }
 
-            // Create PositionDto with applications
-            PositionProfileDto positionProfileDto = new PositionProfileDto(
-                    position.getId(),
-                    position.getTitle(),
-                    null,
-                    position.getStatus()
-            );
 
             // 3. Fetch User (company/department representative) for this position
-            //        TODO
-            UserProfileDto userProfileDto = null;
+            Long representativeId = null;
+            String companyName = null;
+            String representativeFirstName = null;
+            String representativeLastName = null;
+            String representativeEmail = null;
+
             if (position.getUser() != null) {
                 User user = position.getUser();
-                CompanyProfileDto companyProfileDto = null;
+                representativeId = user.getId();
+                representativeFirstName = user.getFirstName();
+                representativeLastName = user.getLastName();
+                representativeEmail = user.getEmail();
 
                 if (user.getCompanyProfile() != null) {
-                    CompanyProfile cp = user.getCompanyProfile();
-                    companyProfileDto = new CompanyProfileDto(
-                            cp.getId(),
-                            cp.getName(),
-                            cp.getDomain(),
-                            cp.getWebsite(),
-                            cp.getDescription()
-                    );
+                    companyName = user.getCompanyProfile().getName();
+                } else {
+                    companyName = "In-Faculty Position";
                 }
-
-                //        TODO
-                userProfileDto = new UserProfileDto(
-                        user.getId(),
-                        user.getFirstName(),
-                        user.getLastName(),
-                        user.getEmail(),
-                        user.getStatus(),
-                        companyProfileDto,
-                        null
-                );
             }
 
-            // 5. Return ViewInternshipDto
-//            TODO:
-//            return new ViewPositionDto(positionDto, userDto);
-            return null;
+            // 5. Return PositionViewDto
+            return new PositionViewDto(
+                    position.getId(),
+                    position.getTitle(),
+                    position.getDescription(),
+                    position.getRequirements(),
+                    position.getApplicationDeadline(),
+                    position.getAvailableSlots(),
+                    position.getStatus(),
+                    applicationDtos,
+                    representativeId,
+                    companyName,
+                    representativeFirstName,
+                    representativeLastName,
+                    representativeEmail
+            );
 
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());
@@ -435,4 +437,70 @@ public class PositionBean {
         }
     }
 
+    public List<PositionTableDto> getSortedPositionList(int currentPage, int positionsOnPage, Long companyUserId) {
+        LOG.info("getSortedPositionList - currentPage: " + currentPage + ", positionsOnPage: " + positionsOnPage);
+        List<PositionTableDto> positions = new ArrayList<>();
+        try {
+            TypedQuery<Position> typedQuery = entityManager.createQuery(
+                    "SELECT DISTINCT p FROM Position p " +
+                            "LEFT JOIN FETCH p.user u " +
+                            "LEFT JOIN FETCH u.companyProfile " +
+                            (companyUserId != null ? "WHERE p.user.id = :userId " : "") +
+                            "ORDER BY p.status, p.applicationDeadline",
+                    Position.class
+            );
+
+            if (companyUserId != null) {
+                typedQuery.setParameter("userId", companyUserId);
+            }
+
+            typedQuery.setFirstResult((currentPage - 1) * positionsOnPage);
+            typedQuery.setMaxResults(positionsOnPage);
+            List<Position> positionsFromDB = typedQuery.getResultList();
+
+            for (Position p : positionsFromDB) {
+                CompanyProfile cp = p.getUser().getCompanyProfile();
+                String companyName = (cp != null) ? cp.getName() : "Created by Admin";
+
+                PositionTableDto positionTableDto = new PositionTableDto(
+                        p.getId(),
+                        p.getTitle(),
+                        companyName,
+                        p.getApplicationDeadline(),
+                        p.getStatus()
+                );
+                positions.add(positionTableDto);
+            }
+
+        } catch (Exception ex) {
+            LOG.severe("Error in getSortedPositionList: " + ex.getMessage());
+            ex.printStackTrace();
+            throw new EJBException(ex);
+        }
+        return positions;
+    }
+
+    private int getTotalNumberOfPages(int positionsOnPage, Long companyUserId) {
+        try {
+            TypedQuery<Long> typedQuery = entityManager.createQuery("SELECT COUNT(p) FROM Position p " +
+                    (companyUserId != null ? "WHERE p.user.id = :userId" : ""), Long.class);
+
+            if (companyUserId != null) {
+                typedQuery.setParameter("userId", companyUserId);
+            }
+
+            long count = typedQuery.getSingleResult();
+            return (int) Math.ceil((double) count / positionsOnPage);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    public PositionListViewDto getPositionListView(int firstPage, int positionsOnPage, int currentPage, Long companyUserId) {
+        int totalNumberOfPages = getTotalNumberOfPages(positionsOnPage, companyUserId);
+        List<PositionTableDto> positions = getSortedPositionList(currentPage, positionsOnPage, companyUserId);
+        return new PositionListViewDto(positions, totalNumberOfPages, currentPage, positions.size());
+    }
 }
+
+

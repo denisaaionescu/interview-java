@@ -29,33 +29,21 @@ public class ViewInternship extends HttpServlet {
 
         if (idParam == null || idParam.isEmpty()) {
             LOG.warning("No internship ID provided");
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Internship ID is required");
             return;
         }
 
-        try {
-            Long internshipId = Long.parseLong(idParam);
-            LOG.info("Fetching internship details for ID: " + internshipId);
+        Long internshipId = Long.parseLong(idParam);
+        LOG.info("Fetching internship details for ID: " + internshipId);
 
-            PositionViewDto internship = positionBean.getViewInternshipDetails(internshipId);
+        PositionViewDto internship = positionBean.getViewInternshipDetails(internshipId);
 
-            if (internship == null) {
-                LOG.warning("Internship not found with ID: " + internshipId);
-                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Internship not found");
-                return;
-            }
-
-            request.setAttribute("internship", internship);
-            request.getRequestDispatcher("/WEB-INF/pages/viewInternship.jsp").forward(request, response);
-
-        } catch (NumberFormatException e) {
-            LOG.warning("Invalid internship ID format: " + idParam);
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid internship ID");
-        } catch (Exception e) {
-            LOG.severe("Error loading internship details: " + e.getMessage());
-            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error loading internship details");
+        if (internship == null) {
+            LOG.warning("Internship not found with ID: " + internshipId);
+            return;
         }
 
+        request.setAttribute("internship", internship);
+        request.getRequestDispatcher("/WEB-INF/pages/viewInternship.jsp").forward(request, response);
     }
 
     @Override
