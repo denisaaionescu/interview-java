@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@taglib prefix="s" tagdir="/WEB-INF/tags/sidebar" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
@@ -39,7 +40,7 @@
                         <div class="title-button">
                             <h1 class="profile-title">${user.firstNname} ${user.lastName}</h1>
                             <div class="profile-actions">
-                                <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && profile.user.status == 'PENDING'}">
+                                <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
                                     <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
                                         <input type="hidden" name="action" value="approve">
                                         <input type="hidden" name="userId" value="${user.id}">
@@ -164,43 +165,43 @@
                 <c:choose>
                     <c:when test="${isStudent}">
 
-                        <t:sidebar title="Student Details">
-                            <t:sidebarItem label="year" value="${profile.student.year}"/>
-                            <t:sidebarItem label="major" value="${profile.student.major}"/>
-                            <t:sidebarItem
+                        <s:sidebar title="Student Details">
+                            <s:sidebarItem label="year" value="${student.year}"/>
+                            <s:sidebarItem label="major" value="${tudent.major}"/>
+                            <s:sidebarItem
                                     label="cv"
-                                    value="${profile.student.cv.fileName}"
-                                    href="${pageContext.request.contextPath}/ViewCv?id=${profile.student.cv.id}">
+                                    value="${student.cv.fileName}"
+                                    href="${pageContext.request.contextPath}/ViewCv?id=${student.cv.id}">
                                 <form action="${pageContext.request.contextPath}/Profile" method="post"
                                       enctype="multipart/form-data" class="cv-upload-form">
                                     <input type="file" name="cvFile" accept=".pdf,.doc,.docx" class="cv-file-input">
                                     <button type="submit" class="save-btn">Upload</button>
                                 </form>
-                            </t:sidebarItem>
-                            <t:sidebarItem label="total applications" value="${profile.student.applications.size()}"/>
-                        </t:sidebar>
+                            </s:sidebarItem>
+                            <s  :sidebarItem label="total applications" value="${profile.student.applications.size()}"/>
+                        </s:sidebar>
 
                     </c:when>
                     <c:otherwise>
 
-                        <t:sidebar title="Company Details">
-                            <t:sidebarItem label="company name" value="${profile.user.companyProfile.name}"/>
-                            <t:sidebarItem label="domain" value="${profile.user.companyProfile.domain}"/>
-                            <t:sidebarItem
+                        <s:sidebar title="Company Details">
+                            <s:sidebarItem label="company name" value="${user.companyProfile.name}"/>
+                            <s:sidebarItem label="domain" value="${user.companyProfile.domain}"/>
+                            <s:sidebarItem
                                     label="website"
                                     value="${profile.user.companyProfile.website}"
                                     href="http://${profile.user.companyProfile.website}">
-                            </t:sidebarItem>
-                            <t:sidebarItem label="contact person" value="${profile.user.firstName} ${profile.user.lastName}"/>
-                            <t:sidebarItem
+                            </s:sidebarItem>
+                            <s:sidebarItem label="contact person" value="${user.firstName} ${user.lastName}"/>
+                            <s:sidebarItem
                                     label="email"
-                                    value="${profile.user.email}"
-                                    href="mailto:${profile.user.email}"/>
-                            <t:sidebarItem label="status">
-                                <t:statusBadge status="${profile.user.status}"/>
-                            </t:sidebarItem>
-                            <t:sidebarItem label="posted positions" value="${profile.positions.size()}"/>
-                        </t:sidebar>
+                                    value="${user.email}"
+                                    href="mailto:${user.email}"/>
+                            <s:sidebarItem label="status">
+                                <t:statusBadge status="${user.status}"/>
+                            </s:sidebarItem>
+                            <s:sidebarItem label="posted positions" value="${positions.size()}"/>
+                        </s:sidebar>
 
                     </c:otherwise>
                 </c:choose>
