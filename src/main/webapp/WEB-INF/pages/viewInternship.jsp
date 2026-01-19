@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@taglib prefix="s" tagdir="/WEB-INF/tags/sidebar" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <jsp:useBean id="now" class="java.util.Date"/>
@@ -95,33 +96,28 @@
             </div>
 
             <aside class="sidebar">
-                <t:sidebar title="Position Details">
-                    <t:sidebarItem label="available slots" value="${internship.internshipDetails.numberOfSlots}"/>
-                    <t:sidebarItem label="location">
-                        <fmt:formatDate value="${internship.internshipDetails.applicationDeadline}"
+                <s:sidebar title="Position Details">
+                    <s:sidebarItem label="available slots" value="${internship.numberOfSlots}"/>
+                    <s:sidebarItem label="location">
+                        <fmt:formatDate value="${internship.applicationDeadline}"
                                         pattern="dd MMM yyyy"/>
-                    </t:sidebarItem>
-                    <t:sidebarItem label="company" value="${internship.companyRepresentative.companyProfile.name}"/>
-                    <t:sidebarItem label="domain" value="${internship.companyRepresentative.companyProfile.domain}"/>
-                    <t:sidebarItem
-                            label="website"
-                            value="${internship.companyRepresentative.companyProfile.website}"
-                            href="https://${internship.companyRepresentative.companyProfile.website}"/>
-                    <t:sidebarItem
+                    </s:sidebarItem>
+                    <s:sidebarItem label="company" value="${internship.company.companyName}"/>
+                    <s:sidebarItem
                             label="contanct person"
-                            value="${internship.companyRepresentative.firstName} ${internship.companyRepresentative.lastName}"/>
-                    <t:sidebarItem
+                            value="${internship.company.representativeFirstName} ${internship.company.representativeLastName}"/>
+                    <s:sidebarItem
                             label="contact email"
-                            value="${internship.companyRepresentative.email}"
-                            href="mailto:${internship.companyRepresentative.email}"/>
+                            value="${internship.company.email}"
+                            href="mailto:${internship.company.email}"/>
                     <%--Only students can apply to internships--%>
-                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.internshipDetails.applicationDeadline.time}">
-                        <t:sidebarButton
-                                value="Apply Now"
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">
+                        <s:sidebarButton
+                                text="Apply Now"
                                 type="link"
-                                href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}"/>
+                                href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.id}"/>
                     </c:if>
-                </t:sidebar>
+                </s:sidebar>
             </aside>
 
         </div>
