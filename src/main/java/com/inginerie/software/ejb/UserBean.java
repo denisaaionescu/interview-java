@@ -31,6 +31,10 @@ public class UserBean {
 
     @Inject
     PasswordBean passwordBean;
+
+    @Inject
+    RoleBean roleBean;
+
     //        TODO
     public List<UserProfileDto> findAllUsers() {
         LOG.info("findAllUsers");
@@ -43,6 +47,7 @@ public class UserBean {
             throw new EJBException(ex);
         }
     }
+
     //        TODO
     public List<UserProfileDto> findAllUsersWithCompanyProfile() {
         LOG.info("findAllUsersWithCompanyProfile");
@@ -203,15 +208,7 @@ public class UserBean {
         return userProfileDtos;
     }
 
-    private void assignRoleToUser(String userEmail, String role) {
-        LOG.info("assignRoleToUser");
-        Role userRole = new Role();
-        userRole.setUserEmail(userEmail);
-        userRole.setRoleName(role);
-        entityManager.persist(userRole);
-    }
-
-    public void createUser(String firstName, String lastName, String email, String password, CompanyProfileDto companyProfileDto, Status status, String role) {
+    public void createUser(String firstName, String lastName, String email, String password, Status status, String role, String companyName, String companyDomain, String companyWebsite, String companyDescription) {
         try {
             User user = new User();
             user.setFirstName(firstName);
@@ -221,17 +218,16 @@ public class UserBean {
             user.setStatus(status);
 
             entityManager.persist(user);
+            entityManager.flush();
 
-            if (companyProfileDto != null) {
-                entityManager.flush();
-                companyBean.createCompanyProfile(companyProfileDto.getName(),
-                        companyProfileDto.getDomain(),
-                        companyProfileDto.getWebsite(),
-                        companyProfileDto.getDescription(),
-                        user.getId());
-            }
+            companyBean.createCompanyProfile(companyName,
+                    companyDomain,
+                    companyWebsite,
+                    companyDescription,
+                    user.getId());
 
-            assignRoleToUser(email, role);
+            roleBean.createRole(role, email);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

@@ -44,6 +44,9 @@ public class StudentBean {
     @Inject
     private FileBean fileBean;
 
+    @Inject
+    RoleBean roleBean;
+
     public List<StudentProfileDto> findAllStudents() {
         try {
             TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
@@ -212,14 +215,6 @@ public class StudentBean {
         );
     }
 
-    private void assignRoleToUser(String userEmail, String role) {
-        LOG.info("assignRoleToUser");
-        Role userRole = new Role();
-        userRole.setUserEmail(userEmail);
-        userRole.setRoleName(role);
-        entityManager.persist(userRole);
-    }
-
     public void createStudent(String firstName, String lastName, String email, String passwordHash,
                               String major, int year) {
         try {
@@ -235,7 +230,7 @@ public class StudentBean {
             entityManager.persist(student);
             entityManager.flush();
 
-            assignRoleToUser(email, "STUDENT");
+            roleBean.createRole("STUDENT", email);
 
         }catch (PersistenceException e) {
             if (e.getCause() instanceof ConstraintViolationException) {
