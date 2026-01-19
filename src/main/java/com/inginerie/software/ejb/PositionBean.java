@@ -364,10 +364,10 @@ public class PositionBean {
                         app.getId(),
                         app.getApplicationDate(),
                         app.getStatus(),
-                        position.getTitle(),
                         position.getUser() != null && position.getUser().getCompanyProfile() != null
                                 ? position.getUser().getCompanyProfile().getName()
-                                : "In-Faculty Position"
+                                : "In-Faculty Position",
+                        position.getTitle()
                 ));
             }
 
@@ -392,24 +392,21 @@ public class PositionBean {
                     companyName = "In-Faculty Position";
                 }
             }
-            //TODO
+
             // 5. Return PositionViewDto
-//            return new PositionViewDto(
-//                    position.getId(),
-//                    position.getTitle(),
-//                    position.getDescription(),
-//                    position.getRequirements(),
-//                    position.getApplicationDeadline(),
-//                    position.getAvailableSlots(),
-//                    position.getStatus(),
-//                    applicationDtos,
-//                    representativeId,
-//                    companyName,
-//                    representativeFirstName,
-//                    representativeLastName,
-//                    representativeEmail
-//            );
-            return null;
+            return new PositionViewDto(
+                    position.getId(),
+                    position.getTitle(),
+                    position.getDescription(),
+                    position.getRequirements(),
+                    position.getApplicationDeadline(),
+                    position.getAvailableSlots(),
+                    position.getStatus(),
+//                    TODO:
+                    null,
+                    null
+            );
+
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());
             throw new EJBException(ex);

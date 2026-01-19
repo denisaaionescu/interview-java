@@ -4,7 +4,7 @@
 <html>
     <head>
         <title>${cssFilename}</title>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/button.css">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/button.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/${cssFilename}.css">
     </head>
     <body>

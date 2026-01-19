@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@taglib prefix="s" tagdir="/WEB-INF/tags/sidebar" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <jsp:useBean id="now" class="java.util.Date"/>
@@ -15,12 +16,13 @@
                         <c:if test="${internship.status == 'PENDING'}">
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                                 <input type="hidden" name="action" value="approve">
-                                <input type="hidden" name="positionId" value="${internship.id}">
+                                <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
                                 <button type="submit" class="default-btn accept">Accept Position</button>
                             </form>
-                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
+                                  style="display: inline;">
                                 <input type="hidden" name="action" value="reject">
-                                <input type="hidden" name="positionId" value="${internship.id}">
+                                <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
                                 <button type="submit" class="default-btn reject">Reject Position</button>
                             </form>
                         </c:if>
@@ -70,7 +72,8 @@
                                                 </span>
                                                 <div class="application-meta">
                                                     <span class="app-date">
-                                                        Applied on <fmt:formatDate value="${app.applicationDate}" pattern="dd MMM yyyy"/>
+                                                        Applied on <fmt:formatDate value="${app.applicationDate}"
+                                                                                   pattern="dd MMM yyyy"/>
                                                     </span>
                                                     <span style="color: rgba(255,255,255,0.2); margin: 0 5px;">|</span>
                                                     <span class="status-text status-${app.status}">
@@ -93,46 +96,30 @@
             </div>
 
             <aside class="sidebar">
-                <div class="sidebar-card">
-                    <h3 class="sidebar-title">Position Details</h3>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Available Slots</span>
-                        <span class="detail-value">${internship.numberOfSlots}</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Application Deadline</span>
-                        <span class="detail-value">
-                            <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd MMM yyyy"/>
-                        </span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Company</span>
-                        <span class="detail-value">${internship.company.companyName}</span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Contact Person</span>
-                        <span class="detail-value">
-                            ${internship.company.representativeFirstName} ${internship.company.representativeLastName}
-                        </span>
-                    </div>
-
-                    <div class="detail-item">
-                        <span class="detail-label">Contact Email</span>
-                        <span class="detail-value">
-                            <a href="mailto:${internship.company.representativeEmail}" class="email-link">
-                                    ${internship.company.representativeEmail}
-                            </a>
-                        </span>
-                    </div>
+                <s:sidebar title="Position Details">
+                    <s:sidebarItem label="available slots" value="${internship.numberOfSlots}"/>
+                    <s:sidebarItem label="location">
+                        <fmt:formatDate value="${internship.applicationDeadline}"
+                                        pattern="dd MMM yyyy"/>
+                    </s:sidebarItem>
+                    <s:sidebarItem label="company" value="${internship.company.companyName}"/>
+                    <s:sidebarItem
+                            label="contact person"
+                            value="${internship.company.representativeFirstName} ${internship.company.representativeLastName}"/>
+                    <s:sidebarItem
+                            label="contact email"
+                            value="${internship.company.email}"
+                            href="mailto:${internship.company.email}"/>
+                    <%--Only students can apply to internships--%>
                     <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">
-                        <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.id}" class="apply-btn">Apply Now</a>
+                        <s:sidebarButton
+                                text="Apply Now"
+                                type="link"
+                                href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.id}"/>
                     </c:if>
-                </div>
+                </s:sidebar>
             </aside>
+
         </div>
     </div>
 </t:pageTemplateWithMenu>
