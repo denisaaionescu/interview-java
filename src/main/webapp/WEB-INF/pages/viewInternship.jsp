@@ -104,7 +104,7 @@
                     </s:sidebarItem>
                     <s:sidebarItem label="company" value="${internship.company.companyName}"/>
                     <s:sidebarItem
-                            label="contanct person"
+                            label="contact person"
                             value="${internship.company.representativeFirstName} ${internship.company.representativeLastName}"/>
                     <s:sidebarItem
                             label="contact email"

@@ -38,7 +38,7 @@
                 <div class="profile-header profile-header-company">
                     <div class="profile-header-left">
                         <div class="title-button">
-                            <h1 class="profile-title">${user.firstNname} ${user.lastName}</h1>
+                            <h1 class="profile-title">${user.firstName} ${user.lastName}</h1>
                             <div class="profile-actions">
                                 <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
                                     <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
@@ -167,7 +167,7 @@
 
                         <s:sidebar title="Student Details">
                             <s:sidebarItem label="year" value="${student.year}"/>
-                            <s:sidebarItem label="major" value="${tudent.major}"/>
+                            <s:sidebarItem label="major" value="${student.major}"/>
                             <s:sidebarItem
                                     label="cv"
                                     value="${student.cv.fileName}"
@@ -178,7 +178,7 @@
                                     <button type="submit" class="save-btn">Upload</button>
                                 </form>
                             </s:sidebarItem>
-                            <s  :sidebarItem label="total applications" value="${profile.student.applications.size()}"/>
+                            <s:sidebarItem label="total applications" value="${student.applications.size()}"/>
                         </s:sidebar>
 
                     </c:when>
@@ -189,8 +189,8 @@
                             <s:sidebarItem label="domain" value="${user.companyProfile.domain}"/>
                             <s:sidebarItem
                                     label="website"
-                                    value="${profile.user.companyProfile.website}"
-                                    href="http://${profile.user.companyProfile.website}">
+                                    value="${user.companyProfile.website}"
+                                    href="http://${user.companyProfile.website}">
                             </s:sidebarItem>
                             <s:sidebarItem label="contact person" value="${user.firstName} ${user.lastName}"/>
                             <s:sidebarItem

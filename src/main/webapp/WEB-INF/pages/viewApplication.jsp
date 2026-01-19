@@ -75,7 +75,7 @@
                                         <s:sidebarItem label="interview summary"
                                                        value="${application.interviewSummary}"/>
                                     </c:if>
-                                    <c:if test="${application.interviewSummary == null}}">
+                                    <c:if test="${application.interviewSummary == null}">
                                         <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
                                             <input type="hidden" name="applicationId" value="${application.id}">
                                             <textarea name="interviewSummary" class="dark-textarea"

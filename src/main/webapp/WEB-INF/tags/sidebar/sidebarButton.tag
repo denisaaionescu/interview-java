@@ -12,7 +12,7 @@
     </c:when>
     <c:when test="${type == 'link'}">
         <div>
-            <a type="submit" class="sidebar-button" href="${href}">${text}</a>
+            <a class="sidebar-button" href="${href}">${text}</a>
         </div>
     </c:when>
 </c:choose>
