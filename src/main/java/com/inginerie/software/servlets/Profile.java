@@ -3,10 +3,7 @@ package com.inginerie.software.servlets;
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.student.StudentProfileDto;
 import com.inginerie.software.common.user.UserProfileDto;
-import com.inginerie.software.ejb.FileBean;
-import com.inginerie.software.ejb.RoleBean;
-import com.inginerie.software.ejb.StudentBean;
-import com.inginerie.software.ejb.UserBean;
+import com.inginerie.software.ejb.*;
 import com.inginerie.software.entities.Student;
 import com.inginerie.software.entities.User;
 import jakarta.inject.Inject;
@@ -38,7 +35,7 @@ public class Profile extends HttpServlet {
     private FileBean fileBean;
 
     @Inject
-    RoleBean roleBean;
+    ProfileBean profileBean;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -47,82 +44,10 @@ public class Profile extends HttpServlet {
         String userEmail = request.getUserPrincipal().getName();
         String userIdParam = request.getParameter("id");
 
-        StudentProfileDto studentProfileDto = null;
-        UserProfileDto userProfileDto = null;
-
-        boolean isStudent = false;
-        if (userIdParam != null && !userIdParam.isEmpty()) {
-            LOG.info("Viewing other profile: " + userEmail);
-            if (roleBean.getRoleByEmail(userEmail).equals("STUDENT")) {
-                isStudent = true;
-                studentProfileDto = studentBean.getStudentProfileDtoByEmail(userEmail);
-            } else {
-                userProfileDto = userBean.getUserProfileDtoByEmail(userEmail);
-            }
-
-
-        } else {
-            LOG.info("Viewing own profile: " + userEmail);
-
-            if (request.isUserInRole("STUDENT")) {
-                isStudent = true;
-                studentProfileDto = studentBean.getStudentProfileDtoByEmail(userEmail);
-            } else {
-                userProfileDto = userBean.getUserProfileDtoByEmail(userEmail);
-            }
-        }
-
-        ProfileDto profileDto = new ProfileDto(
-            userProfileDto,
-            studentProfileDto,
-            isStudent
-        );
+        ProfileDto profileDto = profileBean.getProfileDto(userEmail, userIdParam);
 
         request.setAttribute("profileDto", profileDto);
         request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
-
-//        String targetEmail = userEmail; // Default: view own profile
-//
-//        if (userIdParam != null && !userIdParam.isEmpty()) {
-//            try {
-//                Long targetUserId = Long.parseLong(userIdParam);
-//                // Get email of the user we want to view
-//                // TODO
-//                UserProfileDto targetUserProfileDto = userBean.findUserById(targetUserId);
-//                if (targetUserProfileDto != null) {
-//                    targetEmail = targetUserProfileDto.getEmail();
-//                    LOG.info("Viewing profile of user: " + targetEmail);
-//                } else {
-//                    LOG.warning("User not found with ID: " + targetUserId);
-//                    response.sendError(HttpServletResponse.SC_NOT_FOUND, "User not found");
-//                    return;
-//                }
-//            } catch (NumberFormatException e) {
-//                LOG.warning("Invalid user ID format: " + userIdParam);
-//                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID");
-//                return;
-//            }
-//        }
-//
-//        UserProfileDto profile;
-//
-//        // Load profile based on target user's email
-//        profile = studentBean.getStudentProfileByEmail(targetEmail);
-//
-//        if (profile == null) {
-//            // If not a student, try loading as company/department representative
-//            profile = userBean.getCompanyProfileByEmail(targetEmail);
-//        }
-//
-//        if (profile == null) {
-//            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
-//            return;
-//        }
-//
-//        // Set attribute to indicate if viewing own profile (for edit permissions)
-//        request.setAttribute("isOwnProfile", targetEmail.equals(userEmail));
-//        request.setAttribute("profile", profile);
-//        request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
     }
 
 
