@@ -1,15 +1,17 @@
 package com.inginerie.software.common.application;
 
+import com.inginerie.software.common.Status;
+
 import java.util.Date;
 
 public class ApplicationProfileDto {
     private final Long id;
     private final Date applicationDate;
-    private final String status;
+    private final Status status;
     private final String companyName;
     private final String positionTitle;
 
-    public ApplicationProfileDto(Long id, Date applicationDate, String status, String companyName, String positionTitle) {
+    public ApplicationProfileDto(Long id, Date applicationDate, Status status, String companyName, String positionTitle) {
         this.id = id;
         this.applicationDate = applicationDate;
         this.status = status;
@@ -25,7 +27,7 @@ public class ApplicationProfileDto {
         return applicationDate;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 

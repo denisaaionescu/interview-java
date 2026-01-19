@@ -362,12 +362,12 @@ public class PositionBean {
             for (Application app : applications) {
                 applicationDtos.add(new ApplicationProfileDto(
                         app.getId(),
+                        app.getApplicationDate(),
+                        app.getStatus(),
                         position.getTitle(),
                         position.getUser() != null && position.getUser().getCompanyProfile() != null
                                 ? position.getUser().getCompanyProfile().getName()
-                                : "In-Faculty Position",
-                        app.getApplicationDate(),
-                        app.getStatus()
+                                : "In-Faculty Position"
                 ));
             }
 
@@ -392,24 +392,24 @@ public class PositionBean {
                     companyName = "In-Faculty Position";
                 }
             }
-
+            //TODO
             // 5. Return PositionViewDto
-            return new PositionViewDto(
-                    position.getId(),
-                    position.getTitle(),
-                    position.getDescription(),
-                    position.getRequirements(),
-                    position.getApplicationDeadline(),
-                    position.getAvailableSlots(),
-                    position.getStatus(),
-                    applicationDtos,
-                    representativeId,
-                    companyName,
-                    representativeFirstName,
-                    representativeLastName,
-                    representativeEmail
-            );
-
+//            return new PositionViewDto(
+//                    position.getId(),
+//                    position.getTitle(),
+//                    position.getDescription(),
+//                    position.getRequirements(),
+//                    position.getApplicationDeadline(),
+//                    position.getAvailableSlots(),
+//                    position.getStatus(),
+//                    applicationDtos,
+//                    representativeId,
+//                    companyName,
+//                    representativeFirstName,
+//                    representativeLastName,
+//                    representativeEmail
+//            );
+            return null;
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());
             throw new EJBException(ex);
