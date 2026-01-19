@@ -356,12 +356,12 @@ public class PositionBean {
 
                 applicationDtos.add(new ApplicationProfileDto(
                         app.getId(),
-                        position.getTitle(),
+                        app.getApplicationDate(),
+                        app.getStatus() != null ? app.getStatus().toString() : "PENDING",
                         position.getUser() != null && position.getUser().getCompanyProfile() != null
                             ? position.getUser().getCompanyProfile().getName()
                             : "In-Faculty Position",
-                        app.getApplicationDate(),
-                        app.getStatus() != null ? app.getStatus().toString() : "PENDING"
+                        position.getTitle()
                 ));
             }
 

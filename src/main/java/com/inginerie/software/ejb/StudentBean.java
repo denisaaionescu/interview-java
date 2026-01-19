@@ -166,10 +166,10 @@ public class StudentBean {
 
                     return new ApplicationProfileDto(
                             app.getId(),
-                            app.getPosition() != null ? app.getPosition().getTitle() : "N/A",
-                            companyName,
                             app.getApplicationDate(),
-                            app.getStatus() != null ? app.getStatus().toString() : "PENDING"
+                            app.getStatus() != null ? app.getStatus().toString() : "PENDING",
+                            app.getPosition() != null ? app.getPosition().getTitle() : "N/A",
+                            companyName
                     );
                 })
                 .toList();
