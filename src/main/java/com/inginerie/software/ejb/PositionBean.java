@@ -367,7 +367,7 @@ public class PositionBean {
                                 ? position.getUser().getCompanyProfile().getName()
                                 : "In-Faculty Position",
                         app.getApplicationDate(),
-                        app.getStatus() != null ? app.getStatus().toString() : "PENDING"
+                        app.getStatus()
                 ));
             }
 

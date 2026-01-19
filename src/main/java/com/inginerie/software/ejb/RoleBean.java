@@ -4,6 +4,7 @@ import com.inginerie.software.entities.Role;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 
 import java.util.logging.Logger;
 
@@ -20,5 +21,14 @@ public class RoleBean {
         userRole.setUserEmail(userEmail);
         userRole.setRoleName(role);
         entityManager.persist(userRole);
+    }
+
+    public String getRoleByEmail(String userEmail) {
+        LOG.info("getRoleByEmail");
+        TypedQuery<Role> query = entityManager.createQuery(
+                "SELECT r FROM Role r WHERE r.userEmail = :email", Role.class);
+        query.setParameter("email", userEmail);
+        Role role = query.getResultStream().findFirst().orElse(null);
+        return role != null ? role.getRoleName() : "none";
     }
 }

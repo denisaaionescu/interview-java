@@ -7,7 +7,6 @@ import com.inginerie.software.common.student.*;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
-import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.Student;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
@@ -46,6 +45,9 @@ public class StudentBean {
 
     @Inject
     RoleBean roleBean;
+
+    @Inject
+    ApplicationBean applicationBean;
 
     public List<StudentProfileDto> findAllStudents() {
         try {
@@ -172,7 +174,7 @@ public class StudentBean {
                             app.getPosition() != null ? app.getPosition().getTitle() : "N/A",
                             companyName,
                             app.getApplicationDate(),
-                            app.getStatus() != null ? app.getStatus().toString() : "PENDING"
+                            app.getStatus()
                     );
                 })
                 .toList();
@@ -232,14 +234,13 @@ public class StudentBean {
 
             roleBean.createRole("STUDENT", email);
 
-        }catch (PersistenceException e) {
+        } catch (PersistenceException e) {
             if (e.getCause() instanceof ConstraintViolationException) {
                 LOG.warning("Skipping duplicate email: " + email);
                 return; // Skip this student
             }
             throw new EJBException(e);
-        }
-        catch (Exception ex) {
+        } catch (Exception ex) {
             throw new EJBException(ex);
         }
     }
@@ -343,8 +344,8 @@ public class StudentBean {
 
             if (!expectedHeaders[i].equalsIgnoreCase(actualHeader.trim())) {
                 throw new IOException(
-                    String.format("Invalid header at column %d. Expected '%s' but found '%s'",
-                        i + 1, expectedHeaders[i], actualHeader)
+                        String.format("Invalid header at column %d. Expected '%s' but found '%s'",
+                                i + 1, expectedHeaders[i], actualHeader)
                 );
             }
         }
@@ -502,54 +503,50 @@ public class StudentBean {
             TypedQuery<Student> query = entityManager.createQuery(
                     "SELECT s FROM Student s WHERE s.email = :email", Student.class);
             query.setParameter("email", email);
-            List<Student> students = query.getResultList();
 
-            if (students.isEmpty()) {
-                LOG.warning("No student found with email: " + email);
-                return null;
-            }
-
-            return students.get(0);
+            return query.getSingleResult();
         } catch (Exception ex) {
             LOG.severe("Error finding student by email: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
 
-    public UserProfileDto getStudentProfileByEmail(String email) {
+    public StudentProfileDto getStudentProfileDtoByEmail(String email) {
         LOG.info("getStudentProfileByEmail - email: " + email);
         try {
-            User user = userBean.findUserByEmail(email);
-            if (user == null) {
-                LOG.warning("User not found with email: " + email);
+            Student student = findStudentByEmail(email);
+            if (student == null) {
+                LOG.warning("Student not found with email: " + email);
                 return null;
             }
+            FileDto profilePicture = fileBean.getPhotoByStudentId(student.getId());
+            FileDto cv = fileBean.getCVByStudentId(student.getId());
 
-            if (!(user instanceof Student)) {
-                    return null;
+
+            List<ApplicationProfileDto> applications = new ArrayList<>();
+            for (Application app : student.getApplications()) {
+                ApplicationProfileDto appDto = new ApplicationProfileDto(
+                        app.getId(),
+                        app.getPosition().getTitle(),
+                        app.getPosition().getUser().getCompanyProfile().getName(),
+                        app.getApplicationDate(),
+                        app.getStatus()
+                );
+                applications.add(appDto);
             }
 
-            Student student = (Student) user;
-
-            // Create UserDto
-            //        TODO
-            UserProfileDto userProfileDto = new UserProfileDto(
+            return new StudentProfileDto(
                     student.getId(),
                     student.getFirstName(),
                     student.getLastName(),
                     student.getEmail(),
-                    student.getStatus(),
-                    null,
-                    null
+                    student.getYear(),
+                    student.getDescription(),
+                    student.getMajor(),
+                    profilePicture,
+                    cv,
+                    applications
             );
-
-            // Create StudentDto with applications
-            StudentProfileDto studentProfileDto = copyStudentToDtoWithApplications(student);
-
-            // Create ProfileDto
-//            TODO
-            return null;
-//            return new ProfileDto(userDto, studentProfileDto, studentProfileDto.getApplications());
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);

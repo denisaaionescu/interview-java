@@ -1,8 +1,10 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.common.student.StudentProfileDto;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.FileBean;
+import com.inginerie.software.ejb.RoleBean;
 import com.inginerie.software.ejb.StudentBean;
 import com.inginerie.software.ejb.UserBean;
 import com.inginerie.software.entities.Student;
@@ -35,64 +37,92 @@ public class Profile extends HttpServlet {
     @Inject
     private FileBean fileBean;
 
+    @Inject
+    RoleBean roleBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Get the authenticated user's email
-        String userEmail = request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : null;
 
-        if (userEmail == null) {
-            LOG.warning("No authenticated user found");
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Please log in to view your profile");
-            return;
-        }
-
-        // Check if we're viewing another user's profile (e.g., student viewing company profile)
+        String userEmail = request.getUserPrincipal().getName();
         String userIdParam = request.getParameter("id");
-        boolean isViewingOtherProfile = userIdParam != null && !userIdParam.isEmpty();
 
-        String targetEmail = userEmail; // Default: view own profile
+        StudentProfileDto studentProfileDto = null;
+        UserProfileDto userProfileDto = null;
 
-        if (isViewingOtherProfile) {
-            try {
-                Long targetUserId = Long.parseLong(userIdParam);
-                // Get email of the user we want to view
-                // TODO
-                UserProfileDto targetUserProfileDto = userBean.findUserById(targetUserId);
-                if (targetUserProfileDto != null) {
-                    targetEmail = targetUserProfileDto.getEmail();
-                    LOG.info("Viewing profile of user: " + targetEmail);
-                } else {
-                    LOG.warning("User not found with ID: " + targetUserId);
-                    response.sendError(HttpServletResponse.SC_NOT_FOUND, "User not found");
-                    return;
-                }
-            } catch (NumberFormatException e) {
-                LOG.warning("Invalid user ID format: " + userIdParam);
-                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID");
-                return;
+        boolean isStudent = false;
+        if (userIdParam != null && !userIdParam.isEmpty()) {
+            LOG.info("Viewing other profile: " + userEmail);
+            if (roleBean.getRoleByEmail(userEmail).equals("STUDENT")) {
+                isStudent = true;
+                studentProfileDto = studentBean.getStudentProfileDtoByEmail(userEmail);
+            } else {
+                userProfileDto = userBean.getUserProfileDtoByEmail(userEmail);
+            }
+
+
+        } else {
+            LOG.info("Viewing own profile: " + userEmail);
+
+            if (request.isUserInRole("STUDENT")) {
+                isStudent = true;
+                studentProfileDto = studentBean.getStudentProfileDtoByEmail(userEmail);
+            } else {
+                userProfileDto = userBean.getUserProfileDtoByEmail(userEmail);
             }
         }
 
-        UserProfileDto profile;
+        ProfileDto profileDto = new ProfileDto(
+            userProfileDto,
+            studentProfileDto,
+            isStudent
+        );
 
-        // Load profile based on target user's email
-        profile = studentBean.getStudentProfileByEmail(targetEmail);
-
-        if (profile == null) {
-            // If not a student, try loading as company/department representative
-            profile = userBean.getCompanyProfileByEmail(targetEmail);
-        }
-
-        if (profile == null) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
-            return;
-        }
-
-        // Set attribute to indicate if viewing own profile (for edit permissions)
-        request.setAttribute("isOwnProfile", targetEmail.equals(userEmail));
-        request.setAttribute("profile", profile);
+        request.setAttribute("profileDto", profileDto);
         request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
+
+//        String targetEmail = userEmail; // Default: view own profile
+//
+//        if (userIdParam != null && !userIdParam.isEmpty()) {
+//            try {
+//                Long targetUserId = Long.parseLong(userIdParam);
+//                // Get email of the user we want to view
+//                // TODO
+//                UserProfileDto targetUserProfileDto = userBean.findUserById(targetUserId);
+//                if (targetUserProfileDto != null) {
+//                    targetEmail = targetUserProfileDto.getEmail();
+//                    LOG.info("Viewing profile of user: " + targetEmail);
+//                } else {
+//                    LOG.warning("User not found with ID: " + targetUserId);
+//                    response.sendError(HttpServletResponse.SC_NOT_FOUND, "User not found");
+//                    return;
+//                }
+//            } catch (NumberFormatException e) {
+//                LOG.warning("Invalid user ID format: " + userIdParam);
+//                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid user ID");
+//                return;
+//            }
+//        }
+//
+//        UserProfileDto profile;
+//
+//        // Load profile based on target user's email
+//        profile = studentBean.getStudentProfileByEmail(targetEmail);
+//
+//        if (profile == null) {
+//            // If not a student, try loading as company/department representative
+//            profile = userBean.getCompanyProfileByEmail(targetEmail);
+//        }
+//
+//        if (profile == null) {
+//            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Profile not found");
+//            return;
+//        }
+//
+//        // Set attribute to indicate if viewing own profile (for edit permissions)
+//        request.setAttribute("isOwnProfile", targetEmail.equals(userEmail));
+//        request.setAttribute("profile", profile);
+//        request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
     }
 
 

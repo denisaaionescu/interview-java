@@ -1,13 +1,13 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.company.CompanyProfileDto;
-import com.inginerie.software.common.company.CompanyTableDto;
-import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.CompanyProfile;
-import com.inginerie.software.entities.Role;
+import com.inginerie.software.entities.Position;
 import com.inginerie.software.entities.User;
+import jakarta.annotation.Nonnull;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
@@ -105,21 +105,15 @@ public class UserBean {
             TypedQuery<User> query = entityManager.createQuery(
                     "SELECT u FROM User u WHERE u.email = :email", User.class);
             query.setParameter("email", email);
-            List<User> users = query.getResultList();
 
-            if (users.isEmpty()) {
-                LOG.warning("No user found with email: " + email);
-                return null;
-            }
-
-            return users.get(0);
+            return query.getSingleResult();
         } catch (Exception ex) {
             LOG.severe("Error finding user by email: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
 
-    public UserProfileDto getCompanyProfileByEmail(String email) {
+    public UserProfileDto getUserProfileDtoByEmail(String email) {
         LOG.info("getCompanyProfileByEmail - email: " + email);
         try {
             User user = findUserByEmail(email);
@@ -128,52 +122,50 @@ public class UserBean {
                 return null;
             }
 
-            if (user.getCompanyProfile() == null) {
+            CompanyProfile cp = user.getCompanyProfile();
+
+            if (cp == null) {
                 LOG.warning("User with email " + email + " does not have a company profile");
                 return null;
             }
 
-            // Create CompanyProfileDto
-            CompanyProfile cp = user.getCompanyProfile();
-            CompanyProfileDto companyProfileDto = new CompanyProfileDto(
-                    cp.getId(),
-                    cp.getName(),
-                    cp.getDomain(),
-                    cp.getWebsite(),
-                    cp.getDescription()
-            );
-
-            // Create UserDto
-            //        TODO
-            UserProfileDto userProfileDto = new UserProfileDto(
-                    user.getId(),
-                    user.getFirstName(),
-                    user.getLastName(),
-                    user.getEmail(),
-                    user.getStatus(),
-                    companyProfileDto,
-                    null
-            );
-
-            // Get positions for this user
-            List<PositionTableDto> positions = user.getPositions().stream()
-                    .map(pos -> new PositionTableDto(
-                            pos.getId(),
-                            pos.getTitle(),
-                            cp.getName(),
-                            pos.getApplicationDeadline(),
-                            pos.getStatus()
-                    ))
-                    .toList();
-
-            // Create ProfileDto
-//            TODO
-            return null;
-//            return new UserProfileDto(userDto, positions);
+            return getUserProfileDto(cp, user);
         } catch (Exception ex) {
             LOG.severe("Error retrieving company profile for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);
         }
+    }
+
+    @Nonnull
+    private static UserProfileDto getUserProfileDto(CompanyProfile cp, User user) {
+        CompanyProfileDto companyProfileDto = new CompanyProfileDto(
+                cp.getId(),
+                cp.getName(),
+                cp.getDomain(),
+                cp.getWebsite(),
+                cp.getDescription()
+        );
+
+        List<PositionProfileDto> positionProfileDtos = new ArrayList<>();
+        for (Position position : user.getPositions()) {
+            PositionProfileDto positionProfileDto = new PositionProfileDto(
+                    position.getId(),
+                    position.getTitle(),
+                    position.getApplicationDeadline(),
+                    position.getStatus()
+            );
+            positionProfileDtos.add(positionProfileDto);
+        }
+
+        return new UserProfileDto(
+                user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail(),
+                user.getStatus(),
+                companyProfileDto,
+                positionProfileDtos
+        );
     }
 
     //        TODO
