@@ -1,5 +1,5 @@
 .table-wrapper {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 40px auto;
 }
 
@@ -32,6 +32,15 @@
     color: #ffffff;
     transition: background-color 0.2s;
 }
+.add-delete-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-delete-buttons .default-btn {
+    margin-top: 0;
+}
 
 .table-row:last-child { border-bottom: none; }
 .table-row:hover { background-color: #222222; }
@@ -59,8 +68,10 @@
     padding: 12px 20px 12px 45px;
     background: #1a1a1a;
     border: 1px solid #333;
-    border-radius: 10px;
+    border-radius: 12px;
     color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
     transition: all 0.3s;
 }
 #internship-search:focus { border-color: #4facfe; outline: none; }
@@ -107,34 +118,13 @@
     position: relative;
 }
 
-.add-btn {
-    background-color: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 12px;
-    color: white;
-    padding: 12px 20px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
+.search-icon{
+    width: 20px;
+    height: 20px;
 }
 
-.add-btn-content {
+.delete-form {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.add-btn:hover {
-    background-color: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
-    text-decoration: none;
-}
-
-.add-btn:hover svg {
-    stroke: #000000;
 }
 
 .default-btn {
