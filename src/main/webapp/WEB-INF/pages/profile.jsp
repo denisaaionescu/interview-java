@@ -8,7 +8,7 @@
     <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/profile.css"/>
     <div class="container">
         <c:choose>
-            <c:when test="${profileDto.student}">
+            <c:when test="${profileDto.isStudent}">
                 <div class="profile-header profile-header-student">
                     <form action="${pageContext.request.contextPath}/Profile" method="post" enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
                         <label class="profile-photo" for="photoInput">
@@ -63,7 +63,7 @@
         <div class="content-grid">
             <div class="main-content">
                 <c:choose>
-                    <c:when test="${profileDto.student}">
+                    <c:when test="${profileDto.isStudent}">
                         <div class="content-section">
                             <h2 class="section-title">About</h2>
                             <form action="${pageContext.request.contextPath}/Profile" method="post" class="inline-form">
@@ -144,7 +144,7 @@
 
             <aside class="sidebar">
                 <c:choose>
-                    <c:when test="${profileDto.student}">
+                    <c:when test="${profileDto.isStudent}">
                         <div class="sidebar-card">
                             <h3 class="sidebar-title">Student Details</h3>
 
