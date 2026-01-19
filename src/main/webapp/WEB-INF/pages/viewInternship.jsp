@@ -25,8 +25,11 @@
                             </form>
                         </c:if>
                         <c:if test="${internship.positionStatus == 'APPROVED' || internship.positionStatus == 'REJECTED'}">
-                        <t:button type="delete" text="Delete Position" link="Internships"/>
-                        </c:if>
+                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="positionId" value="${internship.positionId}">
+                                <button type="submit" class="default-btn delete">Delete Position</button>
+                            </form>                        </c:if>
                     </div>
                 </c:if>
             </div>

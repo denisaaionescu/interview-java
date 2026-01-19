@@ -15,7 +15,7 @@
             </li>
             </c:if>
             <li class="nav-item">
-                <a href="${pageContext.request.contextPath}/Internships">Internships</a>
+                <a href="${pageContext.request.contextPath}/ViewInternships?page=1">Internships</a>
             </li>
             <c:if test ="${!pageContext.request.isUserInRole('STUDENT')}">
             <li class="nav-item">

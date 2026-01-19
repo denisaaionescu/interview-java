@@ -16,14 +16,14 @@
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <div class="add-delete-buttons">
                     <t:button text="Add Internship" cssClass="add-btn" icon="add" href="AddInternship"/>
-                    <form method="POST" action="${pageContext.request.contextPath}/Internships" class="delete-form">
+                    <form method="POST" action="${pageContext.request.contextPath}/ViewInternships" class="delete-form">
                         <t:button text="Delete All Internships" cssClass="delete-btn" icon="delete" action="deleteAll"/>
                     </form>
                 </div>
             </c:if>
         </div>
 
-        <form method="POST" action="${pageContext.request.contextPath}/Internships">
+        <form method="POST" action="${pageContext.request.contextPath}/ViewInternships">
             <div class="table-header">
                 <div class="header-item">Position Title</div>
                 <div class="header-item">Company</div>
@@ -31,7 +31,7 @@
             </div>
 
             <div class="table-body">
-                <c:forEach var="internship" items="${internships}">
+                <c:forEach var="internship" items="${positionListView.positions}">
                     <c:set var="isPending" value="${internship.status == 'PENDING'}"/>
                     <c:set var="canSeePending"
                            value="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}"/>
@@ -55,6 +55,6 @@
 
         </form>
 
-        <t:paginationButtons currentPage="${currentPage}" totalPages="${totalPages}"/>
+        <t:paginationButtons currentPage="${positionListView.currentPage}" totalPages="${positionListView.totalPages}"/>
     </div>
 </t:pageTemplateWithMenu>
