@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@taglib prefix="s" tagdir="/WEB-INF/tags/sidebar" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
@@ -51,28 +52,27 @@
                     <%--Application Sidebar (for companies)--%>
                     <c:when test="${!pageContext.request.isUserInRole('STUDENT')}">
 
-                        <t:sidebar title="Application Details">
-                            <t:sidebarItem label="status">
-                                <t:statusBadge status="${application.applicationStatus}"/>
-                            </t:sidebarItem>
-                            <t:sidebarItem
+                        <s:sidebar title="Application Details">
+                            <s:sidebarItem label="status">
+                                <t:statusBadge status="${application.status}"/>
+                            </s:sidebarItem>
+                            <s:sidebarItem
                                     label="student email"
-                                    value="${user.email}"
-                                    href="mailto:${user.email}"/>
-                            <t:sidebarItem label="student major" value="${application.student.major}"/>
-                            <t:sidebarItem label="student year" value="${application.student.year}"/>
-                            <t:sidebarItem label="student description" value="${application.student.description}"/>
-                            <t:sidebarItem label="cv" value="${application.student.cv.fileName}"
+                                    value="${application.student.email}"
+                                    href="mailto:${application.student.email}"/>
+                            <s:sidebarItem label="student major" value="${application.student.major}"/>
+                            <s:sidebarItem label="student year" value="${application.student.year}"/>
+                            <s:sidebarItem label="student description" value="${application.student.description}"/>
+                            <s:sidebarItem label="cv" value="${application.student.cv.fileName}"
                                            href="${pageContext.request.contextPath}/ViewCv?id=${application.student.cv.id}"/>
-                            <t:sidebarItem label="application date">
+                            <s:sidebarItem label="application date">
                                 <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
-                            </t:sidebarItem>
-
+                            </s:sidebarItem>
                             <c:choose>
 
                                 <c:when test="${application.applicationStatus == 'PENDING'}">
                                     <c:if test="${application.interviewSummary != null}">
-                                        <t:sidebarItem label="interview summary"
+                                        <s:sidebarItem label="interview summary"
                                                        value="${application.interviewSummary}"/>
                                     </c:if>
                                     <c:if test="${application.interviewSummary == null}}">
@@ -80,44 +80,46 @@
                                             <input type="hidden" name="applicationId" value="${application.id}">
                                             <textarea name="interviewSummary" class="dark-textarea"
                                                       placeholder="Type interview notes..." required>
-                                                        </textarea>
-                                            <t:sidebarButton value="form-submit"/>
-                                            <t:sidebarButton value="Reject" type="form-submit"/>
+                                            </textarea>
+                                            <s:sidebarButton name="accept" type="form-submit" text="Accept"/>
+                                            <s:sidebarButton name="reject" type="form-submit" text="Reject"/>
                                         </form>
                                     </c:if>
                                 </c:when>
 
                                 <c:when test="${application.applicationStatus == 'APPROVED'}">
-                                    <t:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
+                                    <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                                     <form metho="POST" action="${pageContext.request.contextPath}/EditApplication">
                                         <input type="hidden" name="applicationId" value="${application.id}">
                                         <input type="number" name="finalGrade" class="dark-input"
                                                placeholder="Enter grade (1-10)" min="1" max="10">
-                                        <t:sidebarButton value="Submit Grade" type="form-submit"/>
+                                        <s:sidebarButton name="grade" type="form-submit" text="Grade Student"/>
                                     </form>
                                 </c:when>
 
                             </c:choose>
-                        </t:sidebar>
+                        </s:sidebar>
+
                     </c:when>
+
                     <%--Company Details Sidebar (for students)--%>
                     <c:otherwise>
 
-                        <t:sidebar title="Application Details">
-                            <t:sidebarItem label="status">
-                                <t:statusBadge status="${application.applicationStatus}"/>
-                            </t:sidebarItem>
-                            <t:sidebarItem label="application date">
+                        <s:sidebar title="Application Details">
+                            <s:sidebarItem label="status">
+                                <t:statusBadge status="${application.status}"/>
+                            </s:sidebarItem>
+                            <s:sidebarItem label="application date">
                                 <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
-                            </t:sidebarItem>
-                            <t:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
-                            <t:sidebarItem label="final grade" value="${application.finalGrade}"/>
-                            <t:sidebarItem label="company name" value="${user.companyProfile.name}"/>
-                            <t:sidebarItem label="company domain" value="${user.companyProfile.domain}"/>
-                            <t:sidebarItem label="company representative" value="${user.firstName} ${user.lastName}"/>
-                            <t:sidebarItem label="representative email" value="${user.email}"
+                            </s:sidebarItem>
+                            <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
+                            <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
+                            <s:sidebarItem label="company name" value="${user.company.name}"/>
+                            <s:sidebarItem label="company domain" value="${user.company.domain}"/>
+                            <s:sidebarItem label="company representative" value="${user.firstName} ${user.lastName}"/>
+                            <s:sidebarItem label="representative email" value="${user.email}"
                                            href="mailto:${user.email}"/>
-                        </t:sidebar>
+                        </s:sidebar>
 
                     </c:otherwise>
                 </c:choose>
