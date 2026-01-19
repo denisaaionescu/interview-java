@@ -116,7 +116,7 @@
                     <div class="detail-item">
                         <span class="detail-label">Contact Person</span>
                         <span class="detail-value">
-                            ${internship.company.representativeFirstName} ${internship.company.representatibeLastName}
+                            ${internship.company.representativeFirstName} ${internship.company.representativeLastName}
                         </span>
                     </div>
 
