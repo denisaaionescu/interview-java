@@ -1,6 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.FileDto;
+import com.inginerie.software.common.student.FileDto;
 import com.inginerie.software.entities.File;
 import com.inginerie.software.entities.Student;
 import com.inginerie.software.entities.User;

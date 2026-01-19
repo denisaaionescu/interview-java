@@ -1,4 +1,4 @@
-package com.inginerie.software.common;
+package com.inginerie.software.common.student;
 
 public class FileDto {
     private Long id;

@@ -6,26 +6,26 @@
 <nav class="navbar">
     <div class="navbar-container">
         <a href="${pageContext.request.contextPath}/">
-        <div class="nav-title">Internships</div>
+            <div class="nav-title">Internships</div>
         </a>
         <ul class="nav-links">
             <c:if test ="${!pageContext.request.isUserInRole('ADMIN')}">
-            <li class="nav-item">
-                <a href="${pageContext.request.contextPath}/Profile">Profile</a>
-            </li>
+                <li class="nav-item">
+                    <a href="${pageContext.request.contextPath}/Profile">Profile</a>
+                </li>
             </c:if>
             <li class="nav-item">
-                <a href="${pageContext.request.contextPath}/Internships">Internships</a>
+                <a href="${pageContext.request.contextPath}/ViewInternships?page=1">Internships</a>
             </li>
             <c:if test ="${!pageContext.request.isUserInRole('STUDENT')}">
-            <li class="nav-item">
-                <a href="${pageContext.request.contextPath}/Students">Students</a>
-            </li>
+                <li class="nav-item">
+                    <a href="${pageContext.request.contextPath}/Students">Students</a>
+                </li>
             </c:if>
             <c:if test ="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
-            <li class="nav-item">
-                <a href="${pageContext.request.contextPath}/Companies">Companies</a>
-            </li>
+                <li class="nav-item">
+                    <a href="${pageContext.request.contextPath}/Companies">Companies</a>
+                </li>
             </c:if>
         </ul>
     </div>
@@ -46,9 +46,9 @@
 
         <div class="profile-dropdown">
             <c:if test="${!pageContext.request.isUserInRole('ADMIN')}">
-            <a class="dropdown-btn profile-link" href="${pageContext.request.contextPath}/Profile">
-              ${user.firstName} ${user.lastName}
-            </a>
+                <a class="dropdown-btn profile-link" href="${pageContext.request.contextPath}/Profile">
+                        ${user.firstName} ${user.lastName}
+                </a>
             </c:if>
             <a class="dropdown-btn logout-btn" href="${pageContext.request.contextPath}/Logout">
                 Logout

@@ -1,8 +1,8 @@
 package com.inginerie.software.servlets;
 
-import com.inginerie.software.common.PositionDetailsDto;
+import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.StudentDetailsDto;
+import com.inginerie.software.common.student.StudentTableDto;
 import com.inginerie.software.ejb.ApplicationBean;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.StudentBean;
@@ -80,7 +80,7 @@ public class Students extends HttpServlet {
                 currentPage = totalPages;
             }
 
-            List<StudentDetailsDto> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
+            List<StudentTableDto> students = studentBean.findAllStudentsDetailsPaginated(currentPage, pageSize);
 
             request.setAttribute("totalPages", totalPages);
             request.setAttribute("currentPage", currentPage);
@@ -88,7 +88,7 @@ public class Students extends HttpServlet {
             request.setAttribute("students", students);
 
             // Get in-faculty positions (department positions)
-                List<PositionDetailsDto> internships = positionBean.findAllInFacultyPositions();
+                List<PositionTableDto> internships = positionBean.findAllInFacultyPositions();
                 request.setAttribute("internships", internships);
 
             request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);

@@ -1,4 +1,4 @@
-<%@page contentType="text/html" pageEncoding="UTF-8" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -9,12 +9,11 @@
     <div class="container">
         <div class="internship-header">
             <div class="title-buttons-container">
-                <h1 class="internship-title">${internship.internshipDetails.title}</h1>
+                <h1 class="internship-title">${internship.title}</h1>
                 <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <div class="accept-delete">
-                        <c:if test="${internship.internshipDetails.status == 'PENDING'}">
-                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
-                                  style="display: inline;">
+                        <c:if test="${internship.status == 'PENDING'}">
+                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                                 <input type="hidden" name="action" value="approve">
                                 <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
                                 <button type="submit" class="default-btn accept">Accept Position</button>
@@ -26,15 +25,15 @@
                                 <button type="submit" class="default-btn reject">Reject Position</button>
                             </form>
                         </c:if>
-                        <c:if test="${internship.internshipDetails.status == 'APPROVED' || internship.internshipDetails.status == 'REJECTED'}">
-                            <t:button type="delete" text="Delete Position" link="Internships"/>
+                        <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
+                        <t:button type="delete" text="Delete Position" link="Internships"/>
                         </c:if>
                     </div>
                 </c:if>
             </div>
             <div class="company-name">
-                at ${internship.companyRepresentative.companyProfile.name}
-                <span class="position-status status-${internship.internshipDetails.status}">${internship.internshipDetails.status}</span>
+                at ${internship.company.companyName}
+                <span class="position-status status-${internship.status}">${internship.status}</span>
             </div>
         </div>
 
@@ -43,14 +42,14 @@
                 <div class="content-section">
                     <h2 class="section-title">Description</h2>
                     <div class="section-content">
-                        <p>${internship.internshipDetails.description}</p>
+                        <p>${internship.description}</p>
                     </div>
                 </div>
 
                 <div class="content-section">
                     <h2 class="section-title">Requirements</h2>
                     <div class="section-content">
-                        <p style="white-space: pre-line;">${internship.internshipDetails.requirements}</p>
+                        <p style="white-space: pre-line;">${internship.requirements}</p>
                     </div>
                 </div>
 
@@ -58,17 +57,17 @@
                     <h2 class="section-title">Applications</h2>
                     <div class="section-content">
                         <c:choose>
-                            <c:when test="${empty internship.internshipDetails.applications}">
+                            <c:when test="${empty internship.applications}">
                                 <p class="no-applications">No applications yet.</p>
                             </c:when>
                             <c:otherwise>
                                 <div class="applications-list">
-                                    <c:forEach var="app" items="${internship.internshipDetails.applications}">
+                                    <c:forEach var="app" items="${internship.applications}">
 
                                         <div class="application-card">
                                             <div class="app-info-group">
                                                 <span class="student-name-link">
-                                                        ${app.fullName}
+                                                        ${app.applicantName}
                                                 </span>
                                                 <div class="application-meta">
                                                     <span class="app-date">

@@ -1,6 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.MessageDto;
+import com.inginerie.software.common.application.MessageDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.Message;
 import jakarta.ejb.Stateless;

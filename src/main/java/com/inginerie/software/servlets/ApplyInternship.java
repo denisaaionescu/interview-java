@@ -1,6 +1,8 @@
 package com.inginerie.software.servlets;
 
 import com.inginerie.software.common.*;
+import com.inginerie.software.common.student.StudentProfileDto;
+import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.*;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -41,8 +43,9 @@ public class ApplyInternship extends HttpServlet {
         Long internshipId = Long.parseLong(request.getParameter("id"));
         Long userID = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
 
-        StudentDto student = studentBean.findStudentById(userID);
-        UserDto user = userBean.findUserById(userID);
+        StudentProfileDto student = studentBean.findStudentById(userID);
+//        TODO
+        UserProfileDto user = userBean.findUserById(userID);
 
 
         request.setAttribute("user", user);
@@ -59,7 +62,7 @@ public class ApplyInternship extends HttpServlet {
         // Get form parameters from multipart request
         String email = request.getParameter("email");
         Long studentId = userBean.getUserIdByEmail(email);
-        StudentDto student = studentBean.findStudentById(studentId);
+        StudentProfileDto student = studentBean.findStudentById(studentId);
 
         // Check if student has already applied to this internship
         if (applicationBean.hasStudentApplied(internshipId, studentId)) {
