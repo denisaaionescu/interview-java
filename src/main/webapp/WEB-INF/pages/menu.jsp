@@ -19,12 +19,12 @@
             </li>
             <c:if test ="${!pageContext.request.isUserInRole('STUDENT')}">
                 <li class="nav-item">
-                    <a href="${pageContext.request.contextPath}/Students">Students</a>
+                    <a href="${pageContext.request.contextPath}/ViewStudents?page=1">Students</a>
                 </li>
             </c:if>
             <c:if test ="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
                 <li class="nav-item">
-                    <a href="${pageContext.request.contextPath}/Companies">Companies</a>
+                    <a href="${pageContext.request.contextPath}/ViewCompanies?page=1">Companies</a>
                 </li>
             </c:if>
         </ul>

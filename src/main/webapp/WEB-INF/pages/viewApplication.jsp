@@ -173,12 +173,12 @@
 
                             <div class="detail-item">
                                 <label>COMPANY NAME</label>
-                                <span class="detail-value">${user.companyProfile.name}</span>
+                                <span class="detail-value">${user.company.representativeFirstName} ${user.company.representativeLastName}</span>
                             </div>
 
                             <div class="detail-item">
                                 <label>COMPANY DOMAIN</label>
-                                <span class="detail-value">${user.companyProfile.domain}</span>
+                                <span class="detail-value">${user.company.domain}</span>
                             </div>
 
                             <div class="detail-item">

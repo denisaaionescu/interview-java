@@ -9,33 +9,30 @@
     <div class="container">
         <div class="internship-header">
             <div class="title-buttons-container">
-                <h1 class="internship-title">${internship.positionTitle}</h1>
+                <h1 class="internship-title">${internship.title}</h1>
                 <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <div class="accept-delete">
-                        <c:if test="${internship.positionStatus == 'PENDING'}">
+                        <c:if test="${internship.status == 'PENDING'}">
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                                 <input type="hidden" name="action" value="approve">
-                                <input type="hidden" name="positionId" value="${internship.positionId}">
+                                <input type="hidden" name="positionId" value="${internship.id}">
                                 <button type="submit" class="default-btn accept">Accept Position</button>
                             </form>
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                                 <input type="hidden" name="action" value="reject">
-                                <input type="hidden" name="positionId" value="${internship.positionId}">
+                                <input type="hidden" name="positionId" value="${internship.id}">
                                 <button type="submit" class="default-btn reject">Reject Position</button>
                             </form>
                         </c:if>
-                        <c:if test="${internship.positionStatus == 'APPROVED' || internship.positionStatus == 'REJECTED'}">
-                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
-                                <input type="hidden" name="action" value="delete">
-                                <input type="hidden" name="positionId" value="${internship.positionId}">
-                                <button type="submit" class="default-btn delete">Delete Position</button>
-                            </form>                        </c:if>
+                        <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
+                        <t:button type="delete" text="Delete Position" link="Internships"/>
+                        </c:if>
                     </div>
                 </c:if>
             </div>
             <div class="company-name">
-                at ${internship.companyName}
-                <span class="position-status status-${internship.positionStatus}">${internship.positionStatus}</span>
+                at ${internship.company.companyName}
+                <span class="position-status status-${internship.status}">${internship.status}</span>
             </div>
         </div>
 
@@ -44,14 +41,14 @@
                 <div class="content-section">
                     <h2 class="section-title">Description</h2>
                     <div class="section-content">
-                        <p>${internship.positionDescription}</p>
+                        <p>${internship.description}</p>
                     </div>
                 </div>
 
                 <div class="content-section">
                     <h2 class="section-title">Requirements</h2>
                     <div class="section-content">
-                        <p style="white-space: pre-line;">${internship.positionRequirements}</p>
+                        <p style="white-space: pre-line;">${internship.requirements}</p>
                     </div>
                 </div>
 
@@ -59,17 +56,17 @@
                     <h2 class="section-title">Applications</h2>
                     <div class="section-content">
                         <c:choose>
-                            <c:when test="${empty internship.positionApplications}">
+                            <c:when test="${empty internship.applications}">
                                 <p class="no-applications">No applications yet.</p>
                             </c:when>
                             <c:otherwise>
                                 <div class="applications-list">
-                                    <c:forEach var="app" items="${internship.positionApplications}">
+                                    <c:forEach var="app" items="${internship.applications}">
 
                                         <div class="application-card">
                                             <div class="app-info-group">
                                                 <span class="student-name-link">
-                                                        ${app.fullName}
+                                                        ${app.applicantName}
                                                 </span>
                                                 <div class="application-meta">
                                                     <span class="app-date">
@@ -101,38 +98,38 @@
 
                     <div class="detail-item">
                         <span class="detail-label">Available Slots</span>
-                        <span class="detail-value">${internship.positionNumberOfSlots}</span>
+                        <span class="detail-value">${internship.numberOfSlots}</span>
                     </div>
 
                     <div class="detail-item">
                         <span class="detail-label">Application Deadline</span>
                         <span class="detail-value">
-                            <fmt:formatDate value="${internship.positionApplicationDeadline}" pattern="dd MMM yyyy"/>
+                            <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd MMM yyyy"/>
                         </span>
                     </div>
 
                     <div class="detail-item">
                         <span class="detail-label">Company</span>
-                        <span class="detail-value">${internship.companyName}</span>
+                        <span class="detail-value">${internship.company.companyName}</span>
                     </div>
 
                     <div class="detail-item">
                         <span class="detail-label">Contact Person</span>
                         <span class="detail-value">
-                            ${internship.representativeFirstName} ${internship.representativeLastName}
+                            ${internship.company.representativeFirstName} ${internship.company.representativeLastName}
                         </span>
                     </div>
 
                     <div class="detail-item">
                         <span class="detail-label">Contact Email</span>
                         <span class="detail-value">
-                            <a href="mailto:${internship.representativeEmail}" class="email-link">
-                                    ${internship.representativeEmail}
+                            <a href="mailto:${internship.company.representativeEmail}" class="email-link">
+                                    ${internship.company.representativeEmail}
                             </a>
                         </span>
                     </div>
-                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.positionApplicationDeadline.time}">
-                        <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.internshipDetails.id}" class="apply-btn">Apply Now</a>
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">
+                        <a href="${pageContext.request.contextPath}/ApplyInternship?id=${internship.id}" class="apply-btn">Apply Now</a>
                     </c:if>
                 </div>
             </aside>
