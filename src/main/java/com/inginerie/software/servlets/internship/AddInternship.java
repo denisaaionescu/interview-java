@@ -53,6 +53,6 @@ public class AddInternship extends HttpServlet {
 
         positionBean.createPosition(title, description, requirements, numberOfPositions, applicationDeadline, userId, status);
 
-        response.sendRedirect(request.getContextPath() + "/Internships");
+        response.sendRedirect(request.getContextPath() + "/ViewInternships");
     }
 }

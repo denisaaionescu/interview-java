@@ -13,7 +13,8 @@
             </div>
             <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <form method="POST" action="${pageContext.request.contextPath}/ViewStudents" class="delete-form">
-                    <t:button text="Delete All Students" cssClass="delete-btn" icon="delete" action="deleteAll"/>
+                    <input type="hidden" name="action" value="deleteAll">
+                    <t:button text="Delete All Students" icon="minus"/>
                 </form>
             </c:if>
         </div>
@@ -30,11 +31,20 @@
                     <div class="buttons-group">
                         <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
                               class="import-form">
-                            <t:button text="Import Students" cssClass="action-btn" icon="import" forId="excel-upload"/>
+<%--                            TODO: change with t:button--%>
+                            <label for="excel-upload" class="default-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Import Students
+                            </label>
                             <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
                                    onchange="this.form.submit()" style="display: none;">
                         </form>
-                        <t:button text="Export Grades" cssClass="action-btn" icon="export" href="ExportStudentsGrades"/>
+                        <t:button text="Export Grades" icon="export" href="ExportStudentsGrades"/>
                     </div>
                 </c:if>
             </div>
@@ -56,7 +66,6 @@
                             <a href="${pageContext.request.contextPath}/Profile?id=${student.id}">
                                     ${student.firstName} ${student.lastName}
                             </a>
-
                         </div>
                         <div class="student-email">${student.email}</div>
                         <div class="student-major">${student.major}</div>

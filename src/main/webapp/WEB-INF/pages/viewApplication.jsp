@@ -13,11 +13,14 @@
 
         <div class="application-layout">
 
+            <c:set var="currentUser" value="${pageContext.request.remoteUser}" />
+            <c:set var="canSeeChat" value="${currentUser == application.student.email || currentUser == application.company.email}" />
+
             <main class="chat-area">
                 <section class="messages-container">
                     <h2 class="section-title">Conversation</h2>
                     <div class="messages-list">
-                        <c:if test="${!pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                        <c:if test="${canSeeChat}">
                             <c:forEach var="msg" items="${application.messages}">
                                 <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
                                     <div class="message-bubble">
@@ -33,7 +36,7 @@
 
                     <form class="chat-input-area" method="POST" action="${pageContext.request.contextPath}/SendMessage">
                         <input type="hidden" name="applicationId" value="${application.id}">
-                        <c:if test="${!pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                        <c:if test="${canSeeChat}">
                             <textarea name="messageContent" placeholder="Write a message..." required></textarea>
                             <button type="submit" class="send-btn"
                                     <c:if test="${pageContext.request.isUserInRole('STUDENT') && empty application.messages}">

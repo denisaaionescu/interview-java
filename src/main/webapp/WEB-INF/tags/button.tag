@@ -10,10 +10,10 @@
 <c:set var="iconButton">
     <c:choose>
         <c:when test="${icon == 'minus'}">
-            <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="minus-icon">
+            <img src="${pageContext.request.contextPath}/assets/minus.png" alt="" class="icon">
         </c:when>
         <c:when test="${icon == 'plus'}">
-            <img src="${pageContext.request.contextPath}/assets/plus.png" alt="" class="plus-icon">
+            <img src="${pageContext.request.contextPath}/assets/plus.png" alt="" class="icon">
         </c:when>
         <c:when test="${icon == 'import'}">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"

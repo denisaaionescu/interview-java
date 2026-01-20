@@ -19,7 +19,8 @@
                         </c:when>
                         <c:otherwise>
                             <div class="profile-photo-placeholder">
-                                <i class="fas fa-user"></i> </div>
+                                <i class="fas fa-user"></i>
+                            </div>
                         </c:otherwise>
                     </c:choose>
 
@@ -91,8 +92,8 @@
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" cssClass="cancel-btn" href="Profile?id=${student.id}"/>
-                <t:button text="Save Changes" cssClass="submit-btn" href="Profile?id=${student.id}"/>
+                <t:button text="Cancel" href="Profile?id=${student.id}"/>
+                <t:button text="Save Changes"/>
             </div>
         </form>
     </div>
