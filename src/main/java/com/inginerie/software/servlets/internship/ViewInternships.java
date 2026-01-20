@@ -1,9 +1,6 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.internship;
 
-import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.common.position.PositionListViewDto;
-import com.inginerie.software.common.position.PositionTableDto;
-import com.inginerie.software.common.Status;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;

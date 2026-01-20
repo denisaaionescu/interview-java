@@ -1,4 +1,4 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.company;
 
 import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.ejb.CompanyBean;
@@ -11,7 +11,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.logging.Logger;
 
 @WebServlet(name = "ViewCompanies", value = "/ViewCompanies")

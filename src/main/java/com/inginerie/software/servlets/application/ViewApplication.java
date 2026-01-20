@@ -1,4 +1,4 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.application;
 
 import com.inginerie.software.common.application.ApplicationViewDto;
 import com.inginerie.software.common.position.PositionProfileDto;

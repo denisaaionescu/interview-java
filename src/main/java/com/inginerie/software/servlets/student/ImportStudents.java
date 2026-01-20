@@ -1,4 +1,4 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.student;
 
 import com.inginerie.software.common.student.StudentInputDto;
 import com.inginerie.software.ejb.StudentBean;
