@@ -3,62 +3,69 @@
 <%@taglib prefix="s" tagdir="/WEB-INF/tags/sidebar" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-
+<c:set var="student" value="${profileDto.studentProfile}"/>
+<c:set var="user" value="${profileDto.userProfile}"/>
 <t:pageTemplateWithMenu cssFilename="profile">
     <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/profile.css"/>
-
     <div class="container">
         <c:choose>
-<%--            TODO: --%>
-            <c:when test="${isStudent}">
+            <c:when test="${profileDto.isStudent}">
                 <div class="profile-header profile-header-student">
-                    <form action="${pageContext.request.contextPath}/Profile" method="post"
-                          enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
-                        <label class="profile-photo" for="photoInput">
-                            <c:if test="${student.profilePicture != null}">
-                                <img src="UserPhoto?id=${student.profilePicture.id}" alt="Profile Photo">
-                            </c:if>
-                            <span class="photo-overlay">+</span>
-                        </label>
-                        <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput"
-                               onchange="document.getElementById('photoForm').submit();">
-                    </form>
-                    <div class="den">
-                    <div class="profile-info">
-                        <h1 class="profile-title">${student.firstName} ${student.lastName}</h1>
-                        <div class="profile-subtitle">${student.email}</div>
-                    </div>
-                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
-                            <t:button type="delete" text="Delete" link="Students"/>
+                    <div class="profile-photo">
+                        <c:if test="${student.profilePicture != null}">
+                            <img src="UserPhoto?id=${student.profilePicture.id}" alt="Profile Photo">
                         </c:if>
+                    </div>
+                    <div class="den">
+                        <div class="profile-info">
+                            <h1 class="profile-title">${student.firstName} ${student.lastName}</h1>
+                            <div class="profile-subtitle">${student.email}</div>
+                        </div>
+                        <div class="profile-actions">
+<%--                            <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">--%>
+                                <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' )}">
+                                <form action="${pageContext.request.contextPath}/Profile" method="post" class="assign-form">
+                                    <input type="hidden" name="action" value="assign"/>
+                                    <input type="hidden" name="studentId" value="${student.id}"/>
+                                    <select name="positionId" class="position-select">
+                                        <c:forEach var="position" items="${departmentPositions}">
+                                            <option value="${position.id}">${position.title}</option>
+                                        </c:forEach>
+                                    </select>
+                                    <button type="submit" class="default-btn">Assign</button>
+                                </form>
+                            </c:if>
+                            <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('STUDENT')}">
+                                <t:button text="Edit profile" href="EditStudentProfile" cssClass="default-btn"/>
+                            </c:if>
+
+                        </div>
                     </div>
                 </div>
             </c:when>
             <c:otherwise>
                 <div class="profile-header profile-header-company">
-                    <div class="profile-header-left">
-                        <div class="title-button">
+                    <div class="title-button">
+                        <div class="profile-header-left">
                             <h1 class="profile-title">${user.firstName} ${user.lastName}</h1>
-                            <div class="profile-actions">
-                                <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
-                                    <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                        <input type="hidden" name="action" value="approve">
-                                        <input type="hidden" name="userId" value="${user.id}">
-                                        <button type="submit" class="default-btn accept">Accept</button>
-                                    </form>
-                                    <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                        <input type="hidden" name="action" value="reject">
-                                        <input type="hidden" name="userId" value="${user.id}">
-                                        <button type="submit" class="default-btn reject">Reject</button>
-                                    </form>
-                                </c:if>
-                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
-                                    <t:button type="delete" text="Delete" link="Companies"/>
-                                    <t:button text="Edit profile" link="EditCompanyProfile" type="edit"/>
-                                </c:if>
-                            </div>
+                            <div class="profile-subtitle">${user.email}</div>
                         </div>
-                        <div class="profile-subtitle">${user.companyProfile.domain}</div>
+                        <div class="profile-actions">
+                            <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
+                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                    <input type="hidden" name="userId" value="${user.id}">
+                                    <t:button text="Accept" action="approve" cssClass="default-btn accept"/>
+                                </form>
+                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                    <input type="hidden" name="userId" value="${user.id}">
+                                    <t:button text="Reject" action="reject" cssClass="default-btn reject"/>
+                                </form>
+                            </c:if>
+                            <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                                 <t:button text="Delete" cssClass="delete-btn delete" href="Profile?id=${user.id}" icon="delete"/>
+                                <t:button text="Edit profile" cssClass="default-btn edit" href="EditCompanyProfile"/>
+                            </c:if>
+                        </div>
                     </div>
                 </div>
             </c:otherwise>
@@ -67,16 +74,20 @@
         <div class="content-grid">
             <div class="main-content">
                 <c:choose>
-                    <c:when test="${isStudent}">
-                        <div class="content-section">
-                            <h2 class="section-title">About</h2>
-                            <form action="${pageContext.request.contextPath}/Profile" method="post" class="inline-form">
-                                <textarea name="description" class="description-input"
-                                          placeholder="Tell us about yourself, your skills, and what you're looking for...">${profile.student.description}</textarea>
-                                <button type="submit" class="save-btn">Save</button>
-                            </form>
-                        </div>
-
+                    <c:when test="${profileDto.isStudent}">
+                        <c:choose>
+                            <c:when test="${empty student.description}">
+                                <p class="no-items">No description posted yet.</p>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="content-section">
+                                    <h2 class="section-title">About</h2>
+                                    <div class="section-content">
+                                        <p>${student.description}</p>
+                                    </div>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
                         <div class="content-section">
                             <h2 class="section-title">Applications</h2>
                             <div class="section-content">
@@ -87,23 +98,11 @@
                                     <c:otherwise>
                                         <div class="items-list">
                                             <c:forEach var="app" items="${student.applications}">
-                                                <div class="item-card">
-                                                    <div class="item-header">
-                                                        <div class="item-title">${app.positionTitle}</div>
-                                                        <span class="status-badge status-${app.status}">${app.status}</span>
-                                                    </div>
-                                                    <div class="item-meta">
-                                                        <span class="item-company">${app.companyName}</span>
-
-                                                        <span class="item-date">
-                                                            Applied: <fmt:formatDate value="${app.applicationDate}"
-                                                                                     pattern="dd MMM yyyy"/>
-                                                        </span>
-                                                    </div>
-                                                    <a href="ViewApplication?id=${app.id}" class="view-item-btn">
-                                                        View Application
-                                                    </a>
-                                                </div>
+                                                <t:applicationProfileCard positionTitle="${app.positionTitle}"
+                                                                          companyName="${app.companyName}"
+                                                                          applicationDate="${app.applicationDate}"
+                                                                          status="${app.status}"
+                                                                          applicationId="${app.id}"/>
                                             </c:forEach>
                                         </div>
                                     </c:otherwise>
@@ -112,11 +111,11 @@
                         </div>
                     </c:when>
                     <c:otherwise>
-                        <c:if test="${not empty user.company.description}">
+                        <c:if test="${not empty user.companyProfile.description}">
                             <div class="content-section">
                                 <h2 class="section-title">About</h2>
                                 <div class="section-content">
-                                    <p>${user.company.description}</p>
+                                    <p>${user.companyProfile.description}</p>
                                 </div>
                             </div>
                         </c:if>
@@ -131,26 +130,11 @@
                                     <c:otherwise>
                                         <div class="items-list">
                                             <c:forEach var="position" items="${user.positions}">
-                                                <div class="item-card">
-                                                    <div class="item-header">
-                                                        <a href="ViewInternship?id=${position.id}" class="item-title">
-                                                                ${position.title}
-                                                        </a>
-                                                        <span class="status-badge status-${position.status}">
-                                                                ${position.status}
-                                                        </span>
-                                                    </div>
-                                                    <div class="item-meta">
-                                                        <span class="item-deadline">
-                                                            Deadline: <fmt:formatDate
-                                                                value="${position.applicationDeadline}"
-                                                                pattern="dd MMM yyyy"/>
-                                                        </span>
-                                                    </div>
-                                                    <a href="ViewInternship?id=${position.id}" class="view-item-btn">
-                                                        View Position
-                                                    </a>
-                                                </div>
+                                                <t:positionCard
+                                                    positionId="${position.id}"
+                                                    title="${position.title}"
+                                                    status="${position.status}"
+                                                    applicationDeadline="${position.applicationDeadline}"/>
                                             </c:forEach>
                                         </div>
                                     </c:otherwise>
@@ -163,7 +147,7 @@
 
             <aside class="sidebar">
                 <c:choose>
-                    <c:when test="${isStudent}">
+                    <c:when test="${profileDto.isStudent}">
 
                         <s:sidebar title="Student Details">
                             <s:sidebarItem label="year" value="${student.year}"/>
@@ -172,11 +156,6 @@
                                     label="cv"
                                     value="${student.cv.fileName}"
                                     href="${pageContext.request.contextPath}/ViewCv?id=${student.cv.id}">
-                                <form action="${pageContext.request.contextPath}/Profile" method="post"
-                                      enctype="multipart/form-data" class="cv-upload-form">
-                                    <input type="file" name="cvFile" accept=".pdf,.doc,.docx" class="cv-file-input">
-                                    <button type="submit" class="save-btn">Upload</button>
-                                </form>
                             </s:sidebarItem>
                             <s:sidebarItem label="total applications" value="${student.applications.size()}"/>
                         </s:sidebar>

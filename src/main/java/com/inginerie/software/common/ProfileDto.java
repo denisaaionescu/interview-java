@@ -22,7 +22,7 @@ public class ProfileDto {
         return studentProfile;
     }
 
-    public boolean isStudent() {
+    public boolean getIsStudent() {
         return isStudent;
     }
 }
