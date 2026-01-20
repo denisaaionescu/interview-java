@@ -50,29 +50,27 @@
             </c:when>
             <c:otherwise>
                 <div class="profile-header profile-header-company">
-                    <div class="profile-header-left">
-                        <div class="title-button">
+                    <div class="title-button">
+                        <div class="profile-header-left">
                             <h1 class="profile-title">${user.firstName} ${user.lastName}</h1>
-                            <div class="profile-actions">
-                                <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
-                                    <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                        <input type="hidden" name="action" value="approve">
-                                        <input type="hidden" name="userId" value="${user.id}">
-                                        <button type="submit" class="default-btn accept">Accept</button>
-                                    </form>
-                                    <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                        <input type="hidden" name="action" value="reject">
-                                        <input type="hidden" name="userId" value="${user.id}">
-                                        <button type="submit" class="default-btn reject">Reject</button>
-                                    </form>
-                                </c:if>
-                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
-                                    <t:button icon="delete" text="Delete" href="Companies"/>
-                                    <t:button text="Edit profile" href="EditCompanyProfile" icon="edit"/>
-                                </c:if>
-                            </div>
+                            <div class="profile-subtitle">${user.email}</div>
                         </div>
-                        <div class="profile-subtitle">${user.companyProfile.domain}</div>
+                        <div class="profile-actions">
+                            <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
+                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                    <input type="hidden" name="userId" value="${user.id}">
+                                    <t:button text="Accept" action="approve" cssClass="default-btn accept"/>
+                                </form>
+                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                    <input type="hidden" name="userId" value="${user.id}">
+                                    <t:button text="Reject" action="reject" cssClass="default-btn reject"/>
+                                </form>
+                            </c:if>
+                            <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                                 <t:button text="Delete" cssClass="delete-btn delete" href="Profile?id=${user.id}" icon="delete"/>
+                                <t:button text="Edit profile" cssClass="default-btn edit" href="EditCompanyProfile"/>
+                            </c:if>
+                        </div>
                     </div>
                 </div>
             </c:otherwise>
@@ -137,26 +135,11 @@
                                     <c:otherwise>
                                         <div class="items-list">
                                             <c:forEach var="position" items="${user.positions}">
-                                                <div class="item-card">
-                                                    <div class="item-header">
-                                                        <a href="ViewInternship?id=${position.id}" class="item-title">
-                                                                ${position.title}
-                                                        </a>
-                                                        <span class="status-badge status-${position.status}">
-                                                                ${position.status}
-                                                        </span>
-                                                    </div>
-                                                    <div class="item-meta">
-                                                        <span class="item-deadline">
-                                                            Deadline: <fmt:formatDate
-                                                                value="${position.applicationDeadline}"
-                                                                pattern="dd MMM yyyy"/>
-                                                        </span>
-                                                    </div>
-                                                    <a href="ViewInternship?id=${position.id}" class="view-item-btn">
-                                                        View Position
-                                                    </a>
-                                                </div>
+                                                <t:position
+                                                    positionId="${position.id}"
+                                                    title="${position.title}"
+                                                    status="${position.status}"
+                                                    applicationDeadline="${position.applicationDeadline}"/>
                                             </c:forEach>
                                         </div>
                                     </c:otherwise>
