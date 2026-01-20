@@ -1,4 +1,4 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.internship;
 
 import com.inginerie.software.common.Status;
 import com.inginerie.software.ejb.PositionBean;

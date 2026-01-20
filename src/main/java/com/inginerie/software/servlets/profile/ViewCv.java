@@ -1,4 +1,4 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.profile;
 
 import com.inginerie.software.common.student.FileDto;
 import com.inginerie.software.ejb.FileBean;

@@ -1,6 +1,5 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.auth;
 
-import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;
