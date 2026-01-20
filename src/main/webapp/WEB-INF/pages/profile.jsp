@@ -22,20 +22,14 @@
                             <div class="profile-subtitle">${student.email}</div>
                         </div>
                         <div class="profile-actions">
-                            <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                            <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">
                                 <form action="${pageContext.request.contextPath}/Profile" method="post" class="assign-form">
                                     <input type="hidden" name="action" value="assign"/>
                                     <input type="hidden" name="studentId" value="${student.id}"/>
                                     <select name="positionId" class="position-select">
-                                        <%-- TODO: Replace mock data with real positions from departmentPositions --%>
-                                        <%--
                                         <c:forEach var="position" items="${departmentPositions}">
                                             <option value="${position.id}">${position.title}</option>
                                         </c:forEach>
-                                        --%>
-                                        <option value="1">Software Developer Intern</option>
-                                        <option value="2">Data Analyst Intern</option>
-                                        <option value="3">QA Engineer Intern</option>
                                     </select>
                                     <button type="submit" class="default-btn">Assign</button>
                                 </form>
