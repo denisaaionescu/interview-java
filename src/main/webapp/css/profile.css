@@ -19,16 +19,14 @@
 }
 
 .profile-photo {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     background: #333333;
-    border: 2px solid rgba(255, 255, 255, 0.2);
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     position: relative;
     transition: all 0.3s ease;
 }
@@ -149,9 +147,6 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 20px;
 }
-
-<<<<<<< HEAD
-=======
 .item-card {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.1);

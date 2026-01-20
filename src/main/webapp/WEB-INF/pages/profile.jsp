@@ -11,17 +11,11 @@
         <c:choose>
             <c:when test="${profileDto.isStudent}">
                 <div class="profile-header profile-header-student">
-                    <form action="${pageContext.request.contextPath}/Profile" method="post"
-                          enctype="multipart/form-data" class="profile-photo-form" id="photoForm">
-                        <label class="profile-photo" for="photoInput">
-                            <c:if test="${student.profilePicture != null}">
-                                <img src="UserPhoto?id=${student.profilePicture.id}" alt="Profile Photo">
-                            </c:if>
-                            <span class="photo-overlay">+</span>
-                        </label>
-                        <input type="file" name="photo" accept=".jpg,.jpeg" class="photo-input" id="photoInput"
-                               onchange="document.getElementById('photoForm').submit();">
-                    </form>
+                    <div class="profile-photo">
+                        <c:if test="${student.profilePicture != null}">
+                            <img src="UserPhoto?id=${student.profilePicture.id}" alt="Profile Photo">
+                        </c:if>
+                    </div>
                     <div class="den">
                         <div class="profile-info">
                             <h1 class="profile-title">${student.firstName} ${student.lastName}</h1>
@@ -67,15 +61,19 @@
             <div class="main-content">
                 <c:choose>
                     <c:when test="${profileDto.isStudent}">
-                        <div class="content-section">
-                            <h2 class="section-title">About</h2>
-                            <form action="${pageContext.request.contextPath}/Profile" method="post" class="inline-form">
-                                <textarea name="description" class="description-input"
-                                          placeholder="Tell us about yourself, your skills, and what you're looking for...">${profile.student.description}</textarea>
-                                <button type="submit" class="save-btn">Save</button>
-                            </form>
-                        </div>
-
+                        <c:choose>
+                            <c:when test="${empty student.description}">
+                                <p class="no-items">No description posted yet.</p>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="content-section">
+                                    <h2 class="section-title">About</h2>
+                                    <div class="section-content">
+                                        <p>${student.description}</p>
+                                    </div>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
                         <div class="content-section">
                             <h2 class="section-title">Applications</h2>
                             <div class="section-content">
@@ -159,11 +157,6 @@
                                     label="cv"
                                     value="${student.cv.fileName}"
                                     href="${pageContext.request.contextPath}/ViewCv?id=${student.cv.id}">
-                                <form action="${pageContext.request.contextPath}/Profile" method="post"
-                                      enctype="multipart/form-data" class="cv-upload-form">
-                                    <input type="file" name="cvFile" accept=".pdf,.doc,.docx" class="cv-file-input">
-                                    <button type="submit" class="save-btn">Upload</button>
-                                </form>
                             </s:sidebarItem>
                             <s:sidebarItem label="total applications" value="${student.applications.size()}"/>
                         </s:sidebar>
