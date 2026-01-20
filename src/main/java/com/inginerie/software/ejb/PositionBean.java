@@ -1,17 +1,13 @@
 package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.*;
-import com.inginerie.software.common.application.ApplicationProfileDto;
-import com.inginerie.software.common.company.CompanyListViewDto;
-import com.inginerie.software.common.company.CompanyTableDto;
+import com.inginerie.software.common.application.ApplicationPositionViewDto;
+import com.inginerie.software.common.company.CompanyPositionViewDto;
 import com.inginerie.software.common.position.PositionListViewDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.position.PositionViewDto;
-import com.inginerie.software.entities.Application;
-import com.inginerie.software.entities.CompanyProfile;
-import com.inginerie.software.entities.Position;
-import com.inginerie.software.entities.User;
+import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -340,60 +336,19 @@ public class PositionBean {
         }
     }
 
-    public PositionViewDto getViewInternshipDetails(Long positionId) {
-        LOG.info("getViewInternshipDetails - positionId: " + positionId);
+    //======================Used in ViewInternship servlet========================//
+    public PositionViewDto getViewInternshipDetails(Long positionId, Long currentUserId, String userRole) {
+        LOG.info("getViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
         try {
-            // 1. Fetch Position entity by ID
             Position position = entityManager.find(Position.class, positionId);
             if (position == null) {
-                LOG.warning("Position not found with ID: " + positionId);
                 return null;
             }
 
-            // 2. Query all applications for this position
-            TypedQuery<Application> appQuery = entityManager.createQuery(
-                    "SELECT a FROM Application a WHERE a.position.id = :positionId ORDER BY a.applicationDate",
-                    Application.class);
-            appQuery.setParameter("positionId", positionId);
-            List<Application> applications = appQuery.getResultList();
+            List<Application> applications = fetchApplicationsForPosition(positionId, currentUserId, userRole);
+            List<ApplicationPositionViewDto> applicationDtos = convertApplicationsToDto(applications);
+            CompanyPositionViewDto companyDto = createCompanyDto(position);
 
-            // Convert applications to DTOs
-            List<ApplicationProfileDto> applicationDtos = new ArrayList<>();
-            for (Application app : applications) {
-                applicationDtos.add(new ApplicationProfileDto(
-                        app.getId(),
-                        app.getApplicationDate(),
-                        app.getStatus(),
-                        position.getUser() != null && position.getUser().getCompanyProfile() != null
-                                ? position.getUser().getCompanyProfile().getName()
-                                : "In-Faculty Position",
-                        position.getTitle()
-                ));
-            }
-
-
-            // 3. Fetch User (company/department representative) for this position
-            Long representativeId = null;
-            String companyName = null;
-            String representativeFirstName = null;
-            String representativeLastName = null;
-            String representativeEmail = null;
-
-            if (position.getUser() != null) {
-                User user = position.getUser();
-                representativeId = user.getId();
-                representativeFirstName = user.getFirstName();
-                representativeLastName = user.getLastName();
-                representativeEmail = user.getEmail();
-
-                if (user.getCompanyProfile() != null) {
-                    companyName = user.getCompanyProfile().getName();
-                } else {
-                    companyName = "In-Faculty Position";
-                }
-            }
-
-            // 5. Return PositionViewDto
             return new PositionViewDto(
                     position.getId(),
                     position.getTitle(),
@@ -402,16 +357,69 @@ public class PositionBean {
                     position.getApplicationDeadline(),
                     position.getAvailableSlots(),
                     position.getStatus(),
-//                    TODO:
-                    null,
-                    null
+                    applicationDtos,
+                    companyDto
             );
-
         } catch (Exception ex) {
             LOG.severe("Error getting view internship details for position ID " + positionId + ": " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
+
+    private List<Application> fetchApplicationsForPosition(Long positionId, Long currentUserId, String userRole) {
+        StringBuilder queryStr = new StringBuilder(
+                "SELECT a FROM Application a JOIN FETCH a.student WHERE a.position.id = :positionId");
+
+        if ("STUDENT".equalsIgnoreCase(userRole)) {
+            queryStr.append(" AND a.student.id = :studentId");
+        }
+
+        queryStr.append(" ORDER BY a.applicationDate");
+
+        TypedQuery<Application> query = entityManager.createQuery(queryStr.toString(), Application.class);
+        query.setParameter("positionId", positionId);
+
+        if ("STUDENT".equalsIgnoreCase(userRole)) {
+            query.setParameter("studentId", currentUserId);
+        }
+
+        return query.getResultList();
+    }
+
+    private List<ApplicationPositionViewDto> convertApplicationsToDto(List<Application> applications) {
+        List<ApplicationPositionViewDto> dtos = new ArrayList<>();
+        for (Application app : applications) {
+            String applicantName = app.getStudent().getFirstName() + " " + app.getStudent().getLastName();
+            dtos.add(new ApplicationPositionViewDto(
+                    app.getId(),
+                    applicantName,
+                    app.getApplicationDate(),
+                    app.getStatus()
+            ));
+        }
+        return dtos;
+    }
+
+    private CompanyPositionViewDto createCompanyDto(Position position) {
+        if (position.getUser() == null) {
+            return null;
+        }
+
+        User user = position.getUser();
+        String companyName = user.getCompanyProfile() != null
+                ? user.getCompanyProfile().getName()
+                : "Created by Admin";
+
+        return new CompanyPositionViewDto(
+                user.getId(),
+                companyName,
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail()
+        );
+    }
+
+    //==========================================================================//
 
     /**
      * Update position status (for approve/reject internships)
