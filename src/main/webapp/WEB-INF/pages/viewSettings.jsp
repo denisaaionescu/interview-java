@@ -9,18 +9,15 @@
         <form action="${pageContext.request.contextPath}/Settings" method="POST" class="settings-form">
             <c:forEach var="setting" items="${settings}">
                 <div class="setting-row">
-                    <label for="${setting.key}">${setting.key}:</label>
+                    <label for="${setting.key}">${setting.key}</label>
 
                     <c:choose>
                         <%-- If key contains 'deadline', text input with date pattern is shown --%>
                         <c:when test="${setting.key.toLowerCase().contains('deadline')}">
-                            <input type="text"
+                            <input type="date"
                                    id="${setting.key}"
                                    name="${setting.key}"
                                    value="${setting.value}"
-                                   placeholder="dd-mm-yyyy"
-                                   pattern="\d{2}-\d{2}-\d{4}"
-                                   title="Enter date in dd-mm-yyyy format"
                                    class="description-input">
                         </c:when>
                         <%-- Otherwise, normal text input is shown --%>
