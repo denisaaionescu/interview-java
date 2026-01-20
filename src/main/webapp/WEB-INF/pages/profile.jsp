@@ -135,7 +135,7 @@
                                     <c:otherwise>
                                         <div class="items-list">
                                             <c:forEach var="position" items="${user.positions}">
-                                                <t:position
+                                                <t:positionCard
                                                     positionId="${position.id}"
                                                     title="${position.title}"
                                                     status="${position.status}"
