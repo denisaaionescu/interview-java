@@ -12,15 +12,18 @@
                     <label for="${setting.key}">${setting.key}:</label>
 
                     <c:choose>
-                        <%-- Dacă cheia conține 'Deadline', afișăm un calendar --%>
-                        <c:when test="${setting.key.contains('Deadline')}">
-                            <input type="date"
+                        <%-- If key contains 'deadline', text input with date pattern is shown --%>
+                        <c:when test="${setting.key.toLowerCase().contains('deadline')}">
+                            <input type="text"
                                    id="${setting.key}"
                                    name="${setting.key}"
                                    value="${setting.value}"
+                                   placeholder="dd-mm-yyyy"
+                                   pattern="\d{2}-\d{2}-\d{4}"
+                                   title="Enter date in dd-mm-yyyy format"
                                    class="description-input">
                         </c:when>
-                        <%-- Altfel, afișăm un input text normal --%>
+                        <%-- Otherwise, normal text input is shown --%>
                         <c:otherwise>
                             <input type="text"
                                    id="${setting.key}"
@@ -33,7 +36,7 @@
             </c:forEach>
 
             <div class="form-actions">
-                <button type="submit" class="save-btn accept">Update All Settings</button>
+                <t:button text="Save Changes" cssClass="submit-btn"/>
             </div>
         </form>
 

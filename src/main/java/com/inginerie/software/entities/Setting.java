@@ -12,7 +12,7 @@ public class Setting {
     @Column(name = "key", unique = true, nullable = false)
     private String key;
 
-    @Column(name = "value", unique = true)
+    @Column(name = "value")
     private String value;
 
     public Long getId() {

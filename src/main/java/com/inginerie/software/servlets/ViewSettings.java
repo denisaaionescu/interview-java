@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 
@@ -23,35 +22,32 @@ public class ViewSettings extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        List<SettingDto> settings = settingBean.getAllSettings();
-//        request.setAttribute("settings", settings);
-
-        List<SettingDto> mockSettings = new ArrayList<>();
-        mockSettings.add(new SettingDto(1L, "finalDeadline", "2026-06-30"));
-        mockSettings.add(new SettingDto(2L, "contactEmail", "support@university.ro"));
-        mockSettings.add(new SettingDto(3L, "minGpaRequired", "8.50"));
-        mockSettings.add(new SettingDto(4L, "registrationOpen", "true"));
-        request.setAttribute("settings", mockSettings);
-        request.getRequestDispatcher("/WEB-INF/pages/viewSettings.jsp").forward(request, response);
+        try {
+            List<SettingDto> settings = settingBean.getAllSettingsFormated();
+            request.setAttribute("settings", settings);
+            request.getRequestDispatcher("/WEB-INF/pages/viewSettings.jsp").forward(request, response);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new ServletException("Error loading settings", e);
+        }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        try {
+            Enumeration<String> parameterNames = request.getParameterNames();
 
-        // Luăm toate numele parametrilor din formular
-        Enumeration<String> parameterNames = request.getParameterNames();
-
-        while (parameterNames.hasMoreElements()) {
-            String key = parameterNames.nextElement();
-            String value = request.getParameter(key);
-
-            // Excludem eventualele butoane sau parametri de control
-            if (!key.equals("action")) {
-//                settingsBean.updateValueByKey(key, value);
+            while (parameterNames.hasMoreElements()) {
+                String key = parameterNames.nextElement();
+                String value = request.getParameter(key);
+                settingBean.updateSetting(key, value);
             }
-        }
 
-        response.sendRedirect("Settings?success=true");
+            response.sendRedirect("Settings");
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new ServletException("Error updating settings", e);
+        }
     }
 }
