@@ -93,8 +93,8 @@
                             value="${internship.company.representativeFirstName} ${internship.company.representativeLastName}"/>
                     <s:sidebarItem
                             label="contact email"
-                            value="${internship.company.email}"
-                            href="mailto:${internship.company.email}"/>
+                            value="${internship.company.representativeEmail}"
+                            href="mailto:${internship.company.representativeEmail}"/>
                     <%--Only students can apply to internships--%>
                     <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">
                         <s:sidebarButton
