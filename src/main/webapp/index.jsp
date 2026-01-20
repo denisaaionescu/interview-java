@@ -8,16 +8,9 @@
 %>
 
 <t:pageTemplateWithMenu cssFilename="index">
-    <div>
-        <t:button text="students" href="Students" icon="add" />
-        <t:button text="import students" type="form-submit" icon="import" />
-        <t:button text="import students" type="form-submit" icon="import" />
-        <t:button text="import students" type="form-submit" icon="import" />
-        <t:button text="students" href="Students" icon="delete" style="accept" />
-    </div>
     <div class="hero-section">
         <a href="${pageContext.request.contextPath}/Internships">
-        <div class="badge">Internship Platform</div>
+            <div class="badge">Internship Platform</div>
         </a>
         <h1 class="hero-title">
             Launch Your Future<br>
