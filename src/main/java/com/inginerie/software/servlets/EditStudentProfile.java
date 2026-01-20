@@ -22,6 +22,7 @@ public class EditStudentProfile extends HttpServlet {
                 "andrei.popescu@student.upt.ro",
                 "parolaSecreta",
                 "Informatica Aplicata",
+                "student",
                 3,
                 null,
                 null

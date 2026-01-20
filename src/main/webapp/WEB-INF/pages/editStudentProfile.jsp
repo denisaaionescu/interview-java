@@ -2,6 +2,8 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
+<c:set var="isStudent" value="${pageContext.request.isUserInRole('STUDENT')}"/>
+
 <t:pageTemplateWithMenu cssFilename="editStudentProfile">
 
     <div class="form-wrapper">
@@ -36,39 +38,44 @@
 
         <form action="${pageContext.request.contextPath}/EditStudentProfile" method="POST" enctype="multipart/form-data" class="styled-form">
 
-            <input type="hidden" name="userId" value="${student.userId}">
+            <input type="hidden" name="userId" value="${student.id}">
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="firstName">First Name</label>
-                    <input type="text" id="firstName" name="firstName" value="${student.firstName}" required>
+                    <input type="text" id="firstName" name="firstName" value="${student.firstName}" ${isStudent ? 'readonly' : ''} required>
                 </div>
                 <div class="form-group">
                     <label for="lastName">Last Name</label>
-                    <input type="text" id="lastName" name="lastName" value="${student.lastName}" required>
+                    <input type="text" id="lastName" name="lastName" value="${student.lastName}" ${isStudent ? 'readonly' : ''} required>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" value="${student.email}" required>
+                    <input type="email" id="email" name="email" value="${student.email}" ${isStudent ? 'readonly' : ''} required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" value="${student.password}" required>
+                    <input type="password" id="password" name="password" value="${student.password}" ${isStudent ? 'readonly' : ''} required>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="major">Major / Specialization</label>
-                    <input type="text" id="major" name="major" value="${student.major}" placeholder="e.g. Computer Science" required>
+                    <input type="text" id="major" name="major" value="${student.major}" placeholder="e.g. Computer Science" ${isStudent ? 'readonly' : ''} required>
                 </div>
                 <div class="form-group">
                     <label for="year">Year of Study</label>
-                    <input type="number" id="year" name="year" value="${student.year}" min="1" max="6" required>
+                    <input type="number" id="year" name="year" value="${student.year}" min="1" max="6" ${isStudent ? 'readonly' : ''} required>
                 </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Tell us about yourself...">${student.description}</textarea>
             </div>
 
             <div class="form-group">
@@ -84,8 +91,8 @@
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" cssClass="cancel-btn" href="Profile?id=${student.userId}"/>
-                <t:button text="Save Changes" cssClass="submit-btn"/>
+                <t:button text="Cancel" cssClass="cancel-btn" href="Profile?id=${student.id}"/>
+                <t:button text="Save Changes" cssClass="submit-btn" href="Profile?id=${student.id}"/>
             </div>
         </form>
     </div>
