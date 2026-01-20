@@ -3,6 +3,8 @@ package com.inginerie.software.servlets.internship;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.ejb.PositionBean;
+import com.inginerie.software.ejb.UserBean;
+import com.inginerie.software.entities.User;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -21,6 +23,9 @@ public class ViewInternship extends HttpServlet {
     @Inject
     private PositionBean positionBean;
 
+    @Inject
+    private UserBean userBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -29,47 +34,51 @@ public class ViewInternship extends HttpServlet {
 
         if (idParam == null || idParam.isEmpty()) {
             LOG.warning("No internship ID provided");
+            response.sendRedirect(request.getContextPath() + "/Internships");
             return;
         }
 
         Long internshipId = Long.parseLong(idParam);
         LOG.info("Fetching internship details for ID: " + internshipId);
 
-        PositionViewDto internship = positionBean.getViewInternshipDetails(internshipId);
+        Long currentUserId = null;
+        String userRole = null;
 
-        if (internship == null) {
+        if (request.getUserPrincipal() != null) {
+            String userEmail = request.getUserPrincipal().getName();
+            User user = userBean.findUserByEmail(userEmail);
+
+            if (user != null) {
+                currentUserId = user.getId();
+            }
+
+            if (request.isUserInRole("STUDENT")) {
+                userRole = "STUDENT";
+            } else if (request.isUserInRole("COMPANY_REPRESENTATIVE")) {
+                userRole = "COMPANY_REPRESENTATIVE";
+            } else if (request.isUserInRole("DEPARTMENT_REPRESENTATIVE")) {
+                userRole = "DEPARTMENT_REPRESENTATIVE";
+            } else if (request.isUserInRole("ADMIN")) {
+                userRole = "ADMIN";
+            }
+        } else {
+            LOG.warning("No authenticated user found");
+        }
+
+        PositionViewDto dto = positionBean.getViewInternshipDetails(internshipId, currentUserId, userRole);
+
+        if (dto == null) {
             LOG.warning("Internship not found with ID: " + internshipId);
+            response.sendRedirect(request.getContextPath() + "/Internships");
             return;
         }
 
-        request.setAttribute("internship", internship);
+        request.setAttribute("internship", dto);
         request.getRequestDispatcher("/WEB-INF/pages/viewInternship.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        String action = request.getParameter("action");
-        String positionIdParam = request.getParameter("positionId");
-
-        if (("approve".equals(action) || "reject".equals(action)) && positionIdParam != null && !positionIdParam.isEmpty()) {
-            try {
-                Long positionId = Long.parseLong(positionIdParam);
-                Status newStatus = "approve".equals(action) ? Status.APPROVED : Status.REJECTED;
-
-                positionBean.updatePositionStatus(positionId, newStatus);
-                LOG.info("Position " + positionId + " status changed to " + newStatus);
-
-                response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + positionId);
-                return;
-            } catch (NumberFormatException e) {
-                LOG.warning("Invalid position ID format: " + positionIdParam);
-            } catch (Exception e) {
-                LOG.severe("Error updating position status: " + e.getMessage());
-            }
-        }
-
-        response.sendRedirect(request.getContextPath() + "/Internships");
     }
 }

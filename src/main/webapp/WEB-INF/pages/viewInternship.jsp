@@ -16,13 +16,13 @@
                         <c:if test="${internship.status == 'PENDING'}">
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                                 <input type="hidden" name="action" value="approve">
-                                <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
+                                <input type="hidden" name="positionId" value="${internship.id}">
                                 <button type="submit" class="default-btn accept">Accept Position</button>
                             </form>
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
                                   style="display: inline;">
                                 <input type="hidden" name="action" value="reject">
-                                <input type="hidden" name="positionId" value="${internship.internshipDetails.id}">
+                                <input type="hidden" name="positionId" value="${internship.id}">
                                 <button type="submit" class="default-btn reject">Reject Position</button>
                             </form>
                         </c:if>
@@ -108,8 +108,8 @@
                             value="${internship.company.representativeFirstName} ${internship.company.representativeLastName}"/>
                     <s:sidebarItem
                             label="contact email"
-                            value="${internship.company.email}"
-                            href="mailto:${internship.company.email}"/>
+                            value="${internship.company.representativeEmail}"
+                            href="mailto:${internship.company.representativeEmail}"/>
                     <%--Only students can apply to internships--%>
                     <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">
                         <s:sidebarButton
