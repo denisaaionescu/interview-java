@@ -27,27 +27,27 @@
     transform: translateY(0);
 }
 
-.default-btn.accept {
+.accept {
     background-color: rgba(34, 197, 94, 0.15);
     border-color: rgba(34, 197, 94, 0.3);
     color: #22c55e;
     min-width: 120px;
 }
 
-.default-btn.accept:hover {
+.accept:hover {
     background-color: #22c55e;
     color: #000000;
     border-color: #22c55e;
 }
 
-.default-btn.reject {
+.reject {
     background-color: rgba(239, 68, 68, 0.15);
     border-color: rgba(239, 68, 68, 0.3);
     color: #ef4444;
     min-width: 120px;
 }
 
-.default-btn.reject:hover {
+.reject:hover {
     background-color: #ef4444;
     color: #ffffff;
     border-color: #ef4444;
