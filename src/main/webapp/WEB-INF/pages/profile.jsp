@@ -21,9 +21,30 @@
                             <h1 class="profile-title">${student.firstName} ${student.lastName}</h1>
                             <div class="profile-subtitle">${student.email}</div>
                         </div>
-                        <c:if test="${pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
-                            <t:button icon="delete" text="Delete" href="Students"/>
-                        </c:if>
+                        <div class="profile-actions">
+                            <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                                <form action="${pageContext.request.contextPath}/Profile" method="post" class="assign-form">
+                                    <input type="hidden" name="action" value="assign"/>
+                                    <input type="hidden" name="studentId" value="${student.id}"/>
+                                    <select name="positionId" class="position-select">
+                                        <%-- TODO: Replace mock data with real positions from departmentPositions --%>
+                                        <%--
+                                        <c:forEach var="position" items="${departmentPositions}">
+                                            <option value="${position.id}">${position.title}</option>
+                                        </c:forEach>
+                                        --%>
+                                        <option value="1">Software Developer Intern</option>
+                                        <option value="2">Data Analyst Intern</option>
+                                        <option value="3">QA Engineer Intern</option>
+                                    </select>
+                                    <button type="submit" class="default-btn">Assign</button>
+                                </form>
+                            </c:if>
+                            <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('STUDENT')}">
+                                <t:button text="Edit profile" href="EditStudentProfile" cssClass="default-btn"/>
+                            </c:if>
+
+                        </div>
                     </div>
                 </div>
             </c:when>
@@ -45,7 +66,7 @@
                                         <button type="submit" class="default-btn reject">Reject</button>
                                     </form>
                                 </c:if>
-                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN')|| pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
+                                <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTITIVE')}">
                                     <t:button icon="delete" text="Delete" href="Companies"/>
                                     <t:button text="Edit profile" href="EditCompanyProfile" icon="edit"/>
                                 </c:if>

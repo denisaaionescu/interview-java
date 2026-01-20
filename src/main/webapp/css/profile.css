@@ -31,9 +31,6 @@
     transition: all 0.3s ease;
 }
 
-.profile-photo:hover {
-    border-color: rgba(255, 255, 255, 0.4);
-}
 
 .profile-photo img {
     width: 100%;
@@ -48,18 +45,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.5);
     color: #ffffff;
     font-size: 2rem;
     font-weight: 300;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
-
-.profile-photo:hover .photo-overlay {
-    opacity: 1;
-}
-
 .photo-input {
     display: none;
 }
@@ -234,7 +225,6 @@
     border-color: rgba(255, 255, 255, 0.3);
 }
 
->>>>>>> develop
 .inline-form {
     display: flex;
     flex-direction: column;
@@ -311,7 +301,7 @@
 
 .profile-actions {
     display: flex;
-    gap: 10px;
+    gap: 15px;
     flex-shrink: 0;
 }
 
@@ -324,4 +314,31 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
+}
+
+.assign-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.position-select {
+    padding: 12px 20px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.position-select:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.position-select option {
+    background: #1a1a1a;
+    color: white;
 }

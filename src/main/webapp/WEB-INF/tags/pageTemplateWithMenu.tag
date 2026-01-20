@@ -7,7 +7,7 @@
 <<<<<<< HEAD
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/template.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/button.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/application.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/application.css">
 =======
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/template.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/button.css">
