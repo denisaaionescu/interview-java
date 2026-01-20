@@ -103,11 +103,11 @@
                                     <c:otherwise>
                                         <div class="items-list">
                                             <c:forEach var="app" items="${student.applications}">
-                                                <t:application positionTitle="${app.positionTitle}"
-                                                               companyName="${app.companyName}"
-                                                               applicationDate="${app.applicationDate}"
-                                                               status="${app.status}"
-                                                               applicationId="${app.id}"/>
+                                                <t:applicationProfileCard positionTitle="${app.positionTitle}"
+                                                                          companyName="${app.companyName}"
+                                                                          applicationDate="${app.applicationDate}"
+                                                                          status="${app.status}"
+                                                                          applicationId="${app.id}"/>
                                             </c:forEach>
                                         </div>
                                     </c:otherwise>
