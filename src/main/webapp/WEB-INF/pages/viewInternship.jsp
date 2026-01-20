@@ -28,7 +28,7 @@
                         </c:if>
                         <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
                             <t:button text="Delete Position" cssClass="delete-btn delete" href="ViewInternships" icon="delete"/>
-                            <t:button text="Edit Position" cssClass="default-btn" href="EditInternship?id=${internship.id}"/>
+                            <t:button text="Edit Position" cssClass="default-btn" href="EditPositionProfile?id=${internship.id}"/>
                             
                         </c:if>
                     </div>
@@ -83,7 +83,7 @@
             <aside class="sidebar">
                 <s:sidebar title="Position Details">
                     <s:sidebarItem label="available slots" value="${internship.numberOfSlots}"/>
-                    <s:sidebarItem label="location">
+                    <s:sidebarItem label="applications deadline">
                         <fmt:formatDate value="${internship.applicationDeadline}"
                                         pattern="dd MMM yyyy"/>
                     </s:sidebarItem>
