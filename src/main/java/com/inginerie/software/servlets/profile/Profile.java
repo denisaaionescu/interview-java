@@ -1,8 +1,6 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.profile;
 
 import com.inginerie.software.common.*;
-import com.inginerie.software.common.student.StudentProfileDto;
-import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.*;
 import com.inginerie.software.entities.Student;
 import com.inginerie.software.entities.User;

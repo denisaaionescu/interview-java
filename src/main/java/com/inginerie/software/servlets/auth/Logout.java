@@ -1,4 +1,4 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.auth;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

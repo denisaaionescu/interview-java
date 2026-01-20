@@ -1,9 +1,7 @@
-package com.inginerie.software.servlets;
+package com.inginerie.software.servlets.application;
 
 import com.inginerie.software.ejb.MessageBean;
 import com.inginerie.software.ejb.UserBean;
-import com.inginerie.software.entities.Application;
-import com.inginerie.software.entities.Message;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -12,7 +10,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.Date;
 
 @WebServlet(name = "SendMessage", value = "/SendMessage")
