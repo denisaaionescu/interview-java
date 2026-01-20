@@ -40,10 +40,12 @@
 }
 
 .item-link {
+    display: block;
     color: #ffffff;
     text-decoration: none;
     transition: color 0.3s ease;
     word-break: break-word;
+    margin-top: 10px;
 }
 
 .item-link:hover {
