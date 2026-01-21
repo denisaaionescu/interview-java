@@ -17,13 +17,13 @@
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                                 <input type="hidden" name="action" value="approve">
                                 <input type="hidden" name="positionId" value="${internship.id}">
-                                <button type="submit" class="default-btn accept">Accept Position</button>
+                                <button type="submit" class="default-btn accept" >Accept Position</button>
                             </form>
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
                                   style="display: inline;">
                                 <input type="hidden" name="action" value="reject">
                                 <input type="hidden" name="positionId" value="${internship.id}">
-                                <button type="submit" class="default-btn reject">Reject Position</button>
+                                <button type="submit"  class="default-btn reject">Reject Position</button>
                             </form>
                         </c:if>
                         <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
