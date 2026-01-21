@@ -17,8 +17,9 @@ public class StudentProfileDto {
     private final FileDto cv;
     private final List<ApplicationProfileDto> applications;
     private final List<PositionProfileDto> departmentPositions;
+    private final boolean hasInternship;
 
-    public StudentProfileDto(Long id, String firstName, String lastName, String email, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationProfileDto> applications, List<PositionProfileDto> departmentPositions) {
+    public StudentProfileDto(Long id, String firstName, String lastName, String email, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationProfileDto> applications, List<PositionProfileDto> departmentPositions, boolean hasInternship) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -30,6 +31,7 @@ public class StudentProfileDto {
         this.cv = cv;
         this.applications = applications;
         this.departmentPositions = departmentPositions;
+        this.hasInternship = hasInternship;
     }
 
     public String getEmail() {
@@ -74,6 +76,10 @@ public class StudentProfileDto {
 
     public List<PositionProfileDto> getDepartmentPositions() {
         return departmentPositions;
+    }
+
+    public boolean isHasInternship() {
+        return hasInternship;
     }
 }
 

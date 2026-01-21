@@ -132,7 +132,8 @@ public class StudentBean {
                 pfp,
                 cv,
                 null,
-                null
+                null,
+                false
         );
     }
 
@@ -183,7 +184,8 @@ public class StudentBean {
                 pfp,
                 cv,
                 applications,
-                null
+                null,
+                false
         );
     }
 
@@ -513,6 +515,14 @@ public class StudentBean {
                 LOG.warning("Student not found with email: " + email);
                 return null;
             }
+            boolean hasInternship = false;
+            for (Application app: student.getApplications()) {
+                if(app.getStatus()==Status.APPROVED){
+                    hasInternship = true;
+                    break;
+                }
+            }
+
             FileDto profilePicture = fileBean.getPhotoByStudentId(student.getId());
             FileDto cv = fileBean.getCVByStudentId(student.getId());
 
@@ -542,7 +552,8 @@ public class StudentBean {
                     profilePicture,
                     cv,
                     applications,
-                    departmentPositions
+                    departmentPositions,
+                    hasInternship
             );
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());

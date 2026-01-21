@@ -22,8 +22,7 @@
                             <div class="profile-subtitle">${student.email}</div>
                         </div>
                         <div class="profile-actions">
-<%--                            <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">--%>
-                                <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' )}">
+                            <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">
                                 <form action="${pageContext.request.contextPath}/Profile" method="post" class="assign-form">
                                     <input type="hidden" name="action" value="assign"/>
                                     <input type="hidden" name="studentId" value="${student.id}"/>
