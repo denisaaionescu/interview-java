@@ -3,8 +3,8 @@ package com.inginerie.software.entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="roles", uniqueConstraints =
-        @UniqueConstraint(columnNames = {"user_email","role_name"}))
+@Table(name = "roles", uniqueConstraints =
+@UniqueConstraint(columnNames = {"user_email", "role_name"}))
 public class Role {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
