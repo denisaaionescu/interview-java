@@ -28,7 +28,7 @@
                                     <input type="hidden" name="action" value="assign"/>
                                     <input type="hidden" name="studentId" value="${student.id}"/>
                                     <select name="positionId" class="position-select">
-                                        <c:forEach var="position" items="${departmentPositions}">
+                                        <c:forEach var="position" items="${student.departmentPositions}">
                                             <option value="${position.id}">${position.title}</option>
                                         </c:forEach>
                                     </select>

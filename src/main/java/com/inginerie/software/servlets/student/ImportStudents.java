@@ -32,7 +32,7 @@ public class ImportStudents extends HttpServlet {
         if (filePart == null) {
             String error = "{\"error\": \"No file uploaded\"}";
             request.getSession().setAttribute("error", error);
-            response.sendRedirect(request.getContextPath() + "/Students");
+            response.sendRedirect(request.getContextPath() + "/ViewStudents");
             return;
         }
 

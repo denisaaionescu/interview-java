@@ -1,6 +1,7 @@
 package com.inginerie.software.common.student;
 
 import com.inginerie.software.common.application.ApplicationProfileDto;
+import com.inginerie.software.common.position.PositionProfileDto;
 
 import java.util.List;
 
@@ -15,8 +16,9 @@ public class StudentProfileDto {
     private final FileDto profilePicture;
     private final FileDto cv;
     private final List<ApplicationProfileDto> applications;
+    private final List<PositionProfileDto> departmentPositions;
 
-    public StudentProfileDto(Long id, String firstName, String lastName, String email, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationProfileDto> applications) {
+    public StudentProfileDto(Long id, String firstName, String lastName, String email, int year, String description, String major, FileDto profilePicture, FileDto cv, List<ApplicationProfileDto> applications, List<PositionProfileDto> departmentPositions) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -27,6 +29,7 @@ public class StudentProfileDto {
         this.profilePicture = profilePicture;
         this.cv = cv;
         this.applications = applications;
+        this.departmentPositions = departmentPositions;
     }
 
     public String getEmail() {
@@ -67,6 +70,10 @@ public class StudentProfileDto {
 
     public List<ApplicationProfileDto> getApplications() {
         return applications;
+    }
+
+    public List<PositionProfileDto> getDepartmentPositions() {
+        return departmentPositions;
     }
 }
 

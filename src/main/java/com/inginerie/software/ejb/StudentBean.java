@@ -3,15 +3,12 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.*;
 
 import com.inginerie.software.common.application.ApplicationProfileDto;
-import com.inginerie.software.common.company.CompanyListViewDto;
-import com.inginerie.software.common.company.CompanyTableDto;
+import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.student.*;
-import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
 import com.inginerie.software.entities.Student;
 import com.inginerie.software.entities.User;
-import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
@@ -51,6 +48,9 @@ public class StudentBean {
 
     @Inject
     ApplicationBean applicationBean;
+
+    @Inject
+    PositionBean positionBean;
 
     public List<StudentProfileDto> findAllStudents() {
         try {
@@ -131,6 +131,7 @@ public class StudentBean {
                 student.getMajor(),
                 pfp,
                 cv,
+                null,
                 null
         );
     }
@@ -181,7 +182,8 @@ public class StudentBean {
                 student.getMajor(),
                 pfp,
                 cv,
-                applications
+                applications,
+                null
         );
     }
 
@@ -527,6 +529,8 @@ public class StudentBean {
                 applications.add(appDto);
             }
 
+            List<PositionProfileDto> departmentPositions = positionBean.getFacultyPositions();
+
             return new StudentProfileDto(
                     student.getId(),
                     student.getFirstName(),
@@ -537,7 +541,8 @@ public class StudentBean {
                     student.getMajor(),
                     profilePicture,
                     cv,
-                    applications
+                    applications,
+                    departmentPositions
             );
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());
