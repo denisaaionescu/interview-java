@@ -15,11 +15,9 @@ import java.util.logging.Logger;
 @Stateless
 public class SettingBean {
     private static final Logger LOG = Logger.getLogger(SettingBean.class.getName());
-//    private static final DateTimeFormatter DISPLAY_DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    // Display deadline dates in ISO-like yyyy-MM-dd format in the UI; storage uses ISO_LOCAL_DATE.
     private static final DateTimeFormatter DISPLAY_DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter STORAGE_DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
-//    private static final DateTimeFormatter STORAGE_DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
     @PersistenceContext
     private EntityManager entityManager;
 
