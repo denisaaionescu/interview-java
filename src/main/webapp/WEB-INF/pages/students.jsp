@@ -13,7 +13,8 @@
             </div>
             <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <form method="POST" action="${pageContext.request.contextPath}/ViewStudents" class="delete-form">
-                    <t:button text="Delete All Students" cssClass="delete-btn" icon="delete" action="deleteAll"/>
+                    <input type="hidden" name="action" value="deleteAll">
+                    <t:button text="Delete All Students" icon="minus"/>
                 </form>
             </c:if>
         </div>
@@ -30,45 +31,41 @@
                     <div class="buttons-group">
                         <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
                               class="import-form">
-                            <t:button text="Import Students" cssClass="action-btn" icon="import" forId="excel-upload"/>
+                            <t:button text="Import Students" icon="import" targetId="excel-upload" />
                             <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
                                    onchange="this.form.submit()" style="display: none;">
                         </form>
-                        <t:button text="Export Grades" cssClass="action-btn" icon="export" href="ExportStudentsGrades"/>
+                        <t:button text="Export Grades" icon="export" href="ExportStudentsGrades"/>
                     </div>
                 </c:if>
             </div>
         </div>
 
+        <div class="table-header">
+            <div class="header-item">Full Name</div>
+            <div class="header-item">Email Address</div>
+            <div class="header-item">Major</div>
+            <div class="header-item">Internship Status</div>
+        </div>
 
-        <form method="POST" action="${pageContext.request.contextPath}/ViewStudents">
-            <div class="table-header">
-                <div class="header-item">Full Name</div>
-                <div class="header-item">Email Address</div>
-                <div class="header-item">Major</div>
-                <div class="header-item">Internship Status</div>
-            </div>
-
-            <div class="table-body">
-                <c:forEach var="student" items="${studentListView.students}">
-                    <div class="table-row" data-status="${student.hasInternship}">
-                        <div class="student-name">
-                            <a href="${pageContext.request.contextPath}/Profile?id=${student.id}">
-                                    ${student.firstName} ${student.lastName}
-                            </a>
-
-                        </div>
-                        <div class="student-email">${student.email}</div>
-                        <div class="student-major">${student.major}</div>
-                        <div class="student-internship-status">
-                            <span class="status-badge ${student.hasInternship ? 'assigned' : 'unassigned'}">
-                                    ${student.hasInternship ? 'Assigned' : 'Unassigned'}
-                            </span>
-                        </div>
+        <div class="table-body">
+            <c:forEach var="student" items="${studentListView.students}">
+                <div class="table-row" data-status="${student.hasInternship}">
+                    <div class="student-name">
+                        <a href="${pageContext.request.contextPath}/Profile?id=${student.id}">
+                                ${student.firstName} ${student.lastName}
+                        </a>
                     </div>
-                </c:forEach>
-            </div>
-        </form>
+                    <div class="student-email">${student.email}</div>
+                    <div class="student-major">${student.major}</div>
+                    <div class="student-internship-status">
+                        <span class="status-badge ${student.hasInternship ? 'assigned' : 'unassigned'}">
+                                ${student.hasInternship ? 'Assigned' : 'Unassigned'}
+                        </span>
+                    </div>
+                </div>
+            </c:forEach>
+        </div>
 
         <t:paginationButtons currentPage="${studentListViewcurrentPage}" totalPages="${studentListViewtotalPages}"/>
 

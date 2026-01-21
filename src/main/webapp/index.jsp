@@ -10,7 +10,7 @@
 <t:pageTemplateWithMenu cssFilename="index">
     <div class="hero-section">
         <a href="${pageContext.request.contextPath}/Internships">
-        <div class="badge">Internship Platform</div>
+            <div class="badge">Internship Platform</div>
         </a>
         <h1 class="hero-title">
             Launch Your Future<br>

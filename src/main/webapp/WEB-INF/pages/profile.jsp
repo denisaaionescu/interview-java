@@ -32,11 +32,11 @@
                                             <option value="${position.id}">${position.title}</option>
                                         </c:forEach>
                                     </select>
-                                    <button type="submit" class="default-btn">Assign</button>
+                                    <t:button text="Assign"/>
                                 </form>
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('STUDENT')}">
-                                <t:button text="Edit profile" href="EditStudentProfile" cssClass="default-btn"/>
+                                <t:button text="Edit profile" href="EditStudentProfile"/>
                             </c:if>
 
                         </div>
@@ -54,16 +54,18 @@
                             <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
                                 <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
                                     <input type="hidden" name="userId" value="${user.id}">
-                                    <t:button text="Accept" action="approve" cssClass="default-btn accept"/>
+                                    <input type="hidden" name="action" value="approve">
+                                    <t:button text="Accept" style="accept"/>
                                 </form>
                                 <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
                                     <input type="hidden" name="userId" value="${user.id}">
-                                    <t:button text="Reject" action="reject" cssClass="default-btn reject"/>
+                                    <input type="hidden" name="action" value="reject">
+                                    <t:button text="Reject" style="reject"/>
                                 </form>
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-                                 <t:button text="Delete" cssClass="delete-btn delete" href="Profile?id=${user.id}" icon="delete"/>
-                                <t:button text="Edit profile" cssClass="default-btn edit" href="EditCompanyProfile"/>
+                                <t:button text="Delete" href="Profile?id=${user.id}" icon="minus"/>
+                                <t:button text="Edit profile" href="EditCompanyProfile"/>
                             </c:if>
                         </div>
                     </div>
