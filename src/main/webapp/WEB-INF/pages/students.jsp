@@ -31,18 +31,7 @@
                     <div class="buttons-group">
                         <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
                               class="import-form">
-<%--                            TODO: change with t:button--%>
-                            <label for="excel-upload" class="default-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                     stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                Import Students
-                            </label>
-                            <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
-                                   onchange="this.form.submit()" style="display: none;">
+                            <t:button text="Import Students" icon="import" for="excel-upload" />
                         </form>
                         <t:button text="Export Grades" icon="export" href="ExportStudentsGrades"/>
                     </div>

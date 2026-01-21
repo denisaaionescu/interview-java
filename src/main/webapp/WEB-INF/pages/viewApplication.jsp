@@ -38,13 +38,7 @@
                         <input type="hidden" name="applicationId" value="${application.id}">
                         <c:if test="${canSeeChat}">
                             <textarea name="messageContent" placeholder="Write a message..." required></textarea>
-                            <button type="submit" class="send-btn"
-                                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && empty application.messages}">
-                                        disabled title="Students cannot start the conversation"
-                                    </c:if>
-                            >
-                                Send
-                            </button>
+                            <button type="submit" class="send-btn">Send</button>
                         </c:if>
                     </form>
                 </section>

@@ -6,6 +6,8 @@
 <%-- Icons: plus, minus, import, export --%>
 <%@ attribute name="icon" required="false" %>
 <%@ attribute name="text" required="true" %>
+<%-- For label (import button) --%>
+<%@ attribute name="for" required="false" %>
 
 <c:set var="iconButton">
     <c:choose>
@@ -24,12 +26,7 @@
             </svg>
         </c:when>
         <c:when test="${icon == 'export'}">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
+
         </c:when>
     </c:choose>
 </c:set>
@@ -45,11 +42,13 @@
     </c:choose>
 </c:set>
 
+<c:set var="onClickDialog" value="return confirm('Are you sure?');" />
+
 <c:choose>
     <c:when test="${href != null}">
         <a href="${pageContext.request.contextPath}/${href}" class="default-btn ${cssClass}">${iconButton} ${text}</a>
     </c:when>
     <c:otherwise>
-        <button type="submit" class="default-btn ${cssClass}">${iconButton} ${text}</button>
+        <button type="submit" class="default-btn ${cssClass}" onclick="${onClickDialog}">${iconButton} ${text}</button>
     </c:otherwise>
 </c:choose>
