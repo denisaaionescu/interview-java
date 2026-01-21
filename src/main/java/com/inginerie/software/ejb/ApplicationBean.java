@@ -60,9 +60,29 @@ public class ApplicationBean {
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
 
         List<MessageDto> messageDtos = messageBean.copyMessagesToDtoList(app.getMessages());
-        StudentApplicationViewDto student = fetchStudentForApplication(app.getStudent().getId());
-        CompanyApplicationViewDto company = fetchCompanyForApplication(app.getPosition().getUser().getId());
-        FileDto cv = fileBean.getCVByStudentId(student.getId());
+//        StudentApplicationViewDto student = fetchStudentForApplication(app.getStudent().getId());
+
+        Student student = app.getStudent();
+
+        StudentApplicationViewDto studentApplicationViewDto = new StudentApplicationViewDto(
+                student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getEmail(),
+                student.getMajor(),
+                String.valueOf(student.getYear()),
+                fileBean.getCVByStudentId(student.getId())
+        );
+
+        User recruiter = app.getPosition().getUser();
+
+        CompanyApplicationViewDto companyApplicationViewDto = new CompanyApplicationViewDto(
+                recruiter.getId(),
+                recruiter.getFirstName(),
+                recruiter.getLastName(),
+                recruiter.getEmail(),
+                recruiter.getCompanyProfile() != null ? recruiter.getCompanyProfile().getName() : "Unknown Company"
+        );
 
         return new ApplicationViewDto(
                 app.getId(),
@@ -72,53 +92,8 @@ public class ApplicationBean {
                 app.getFinalGrade(),
                 messageDtos,
                 positionTitle,
-                student,
-                company,
-                cv
-        );
-    }
-
-    private StudentApplicationViewDto fetchStudentForApplication(Long studentId) {
-        if (studentId == null) return null;
-
-        Student studentEntity = entityManager.find(Student.class, studentId);
-
-        if (studentEntity == null) return null;
-
-        FileDto cvDto = fileBean.getCVByStudentId(studentEntity.getId());
-
-        String yearString = String.valueOf(studentEntity.getYear());
-
-        return new StudentApplicationViewDto(
-                studentEntity.getId(),
-                studentEntity.getFirstName(),
-                studentEntity.getLastName(),
-                studentEntity.getEmail(),
-                studentEntity.getMajor(),
-                yearString,
-                cvDto
-        );
-    }
-
-    private CompanyApplicationViewDto fetchCompanyForApplication(Long userId) {
-        if (userId == null) return null;
-
-        // Căutăm User-ul (Recruiter-ul)
-        User recruiter = entityManager.find(User.class, userId);
-
-        if (recruiter == null) return null;
-
-        String companyName = "Unknown Company";
-        if (recruiter.getCompanyProfile() != null) {
-            companyName = recruiter.getCompanyProfile().getName();
-        }
-
-        return new CompanyApplicationViewDto(
-                recruiter.getId(),
-                recruiter.getFirstName(),
-                recruiter.getLastName(),
-                recruiter.getEmail(),
-                companyName
+                studentApplicationViewDto,
+                companyApplicationViewDto
         );
     }
 

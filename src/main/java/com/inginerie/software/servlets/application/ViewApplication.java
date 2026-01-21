@@ -30,27 +30,16 @@ public class ViewApplication extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         Long applicationId = Long.parseLong(request.getParameter("id"));
+
         ApplicationViewDto applicationViewDto = applicationBean.findApplicationById(applicationId);
 
-        if (applicationViewDto == null) {
-            response.sendRedirect(request.getContextPath() + "/Applications");
-            return;
-        }
-
         if (applicationViewDto.getStudent() == null) {
-            System.err.println("Application " + applicationId + " has no student associated.");
             request.setAttribute("error", "Application data incomplete (no student).");
             request.setAttribute("application", applicationViewDto);
             request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);
             return;
         }
 
-        String positionTitle = applicationViewDto.getPositionTitle();
-        PositionProfileDto positionProfileDto = positionBean.findPositionByTitle(positionTitle);
-
-        UserProfileDto user = userBean.findUserById(applicationViewDto.getStudent().getId());
-
-        request.setAttribute("user", user);
         request.setAttribute("application", applicationViewDto);
         request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);
     }

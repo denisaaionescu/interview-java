@@ -111,7 +111,6 @@
                             <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                             <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
                             <s:sidebarItem label="company name" value="${application.company.companyName}"/>
-<%--                            <s:sidebarItem label="company domain" value="${application.company.domain}"/>--%>
                             <s:sidebarItem label="company representative" value="${application.company.firstName} ${application.company.lastName}"/>
                             <s:sidebarItem label="representative email" value="${application.company.email}"
                                            href="mailto:${application.company.email}"/>
