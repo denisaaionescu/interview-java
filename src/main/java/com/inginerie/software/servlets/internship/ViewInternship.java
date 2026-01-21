@@ -34,7 +34,7 @@ public class ViewInternship extends HttpServlet {
 
         if (idParam == null || idParam.isEmpty()) {
             LOG.warning("No internship ID provided");
-            response.sendRedirect(request.getContextPath() + "/Internships");
+            response.sendRedirect(request.getContextPath() + "/ViewInternship");
             return;
         }
 
@@ -69,7 +69,7 @@ public class ViewInternship extends HttpServlet {
 
         if (dto == null) {
             LOG.warning("Internship not found with ID: " + internshipId);
-            response.sendRedirect(request.getContextPath() + "/Internships");
+            response.sendRedirect(request.getContextPath() + "/ViewInternship");
             return;
         }
 

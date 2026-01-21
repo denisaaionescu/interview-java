@@ -31,7 +31,7 @@
                 </div>
                 <div class="form-group">
                     <label for="applicationDeadline">Application Deadline</label>
-                    <input type="date" id="applicationDeadline" name="applicationDeadline" value="${position.applicationDeadline}" required>
+                    <input type="date" id="applicationDeadline" name="applicationDeadline" value="${internship.applicationDeadline}" required>
                 </div>
             </div>
             <div class="form-actions">
