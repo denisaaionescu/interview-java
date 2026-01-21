@@ -134,17 +134,9 @@
     align-items: center;
     gap: 15px;
 }
-
-.status-text {
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.status-PENDING { color: #fbbf24; }
-.status-APPROVED { color: #4ade80; }
-.status-REJECTED { color: #f87171; }
+/*.status-PENDING { color: #fbbf24; }*/
+/*.status-APPROVED { color: #4ade80; }*/
+/*.status-REJECTED { color: #f87171; }*/
 
 @media (max-width: 900px) {
     .content-grid {

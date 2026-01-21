@@ -28,6 +28,7 @@
                         </c:if>
                         <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
                             <t:button text="Delete Position" href="ViewInternships" icon="minus"/>
+                            <t:button text="Edit Position"  href="EditPositionProfile?id=${internship.id}"/>
                         </c:if>
                     </div>
                 </c:if>
@@ -64,28 +65,11 @@
                             <c:otherwise>
                                 <div class="applications-list">
                                     <c:forEach var="app" items="${internship.applications}">
-
-                                        <div class="application-card">
-                                            <div class="app-info-group">
-                                                <span class="student-name-link">
-                                                        ${app.applicantName}
-                                                </span>
-                                                <div class="application-meta">
-                                                    <span class="app-date">
-                                                        Applied on <fmt:formatDate value="${app.applicationDate}"
-                                                                                   pattern="dd MMM yyyy"/>
-                                                    </span>
-                                                    <span style="color: rgba(255,255,255,0.2); margin: 0 5px;">|</span>
-                                                    <span class="status-text status-${app.status}">
-                                                            ${app.status}
-                                                    </span>
-                                                </div>
-                                            </div>
-
-                                            <a href="ViewApplication?id=${app.id}" class="view-app-btn">
-                                                View Application
-                                            </a>
-                                        </div>
+                                        <t:applicationPositionCard
+                                                applicantName="${app.applicantName}"
+                                                applicationDate="${app.applicationDate}"
+                                                status="${app.status}"
+                                                id="${app.id}"/>
 
                                     </c:forEach>
                                 </div>
@@ -98,7 +82,7 @@
             <aside class="sidebar">
                 <s:sidebar title="Position Details">
                     <s:sidebarItem label="available slots" value="${internship.numberOfSlots}"/>
-                    <s:sidebarItem label="location">
+                    <s:sidebarItem label="applications deadline">
                         <fmt:formatDate value="${internship.applicationDeadline}"
                                         pattern="dd MMM yyyy"/>
                     </s:sidebarItem>
