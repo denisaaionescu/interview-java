@@ -45,9 +45,9 @@ public class ViewApplication extends HttpServlet {
 
         String positionTitle = applicationViewDto.getPositionTitle();
 
-        PositionProfileDto positionProfileDto = positionBean.findPositionByTitle(positionTitle);
-//        TODO
-        UserProfileDto user = userBean.findUserById(applicationViewDto.getStudent().getId());
+//        PositionProfileDto positionProfileDto = positionBean.findPositionByTitle(positionTitle);
+////        TODO
+//        UserProfileDto user = userBean.findUserById(applicationViewDto.getStudent().getId());
 //        UserDto user = userBean.findUserById(positionDto.getUserId());
 
 
@@ -66,7 +66,7 @@ public class ViewApplication extends HttpServlet {
 //
 //        UserDto userProfile = new UserDto(1L, "Mircea", "Popescu", "mirceaPopescu@gmail.com", null, new CompanyProfileDto(1L, "Google", "www.google.com", "Domeniu", null));
 
-        request.setAttribute("user", user);
+//        request.setAttribute("user", user);
         request.setAttribute("application", applicationViewDto);
         request.getRequestDispatcher("/WEB-INF/pages/viewApplication.jsp").forward(request, response);
     }

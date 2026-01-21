@@ -66,7 +66,7 @@
                             </s:sidebarItem>
                             <c:choose>
 
-                                <c:when test="${application.applicationStatus == 'PENDING'}">
+                                <c:when test="${application.status == 'PENDING'}">
                                     <c:if test="${application.interviewSummary != null}">
                                         <s:sidebarItem label="interview summary"
                                                        value="${application.interviewSummary}"/>
@@ -83,7 +83,7 @@
                                     </c:if>
                                 </c:when>
 
-                                <c:when test="${application.applicationStatus == 'APPROVED'}">
+                                <c:when test="${application.status == 'APPROVED'}">
                                     <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                                     <form metho="POST" action="${pageContext.request.contextPath}/EditApplication">
                                         <input type="hidden" name="applicationId" value="${application.id}">

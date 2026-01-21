@@ -17,5 +17,5 @@
             Deadline: <fmt:formatDate value="${applicationDeadline}" pattern="dd MMM yyyy"/>
         </span>
     </div>
-    <t:button text="View Position" cssClass="view-item-btn" href="ViewInternship?id=${positionId}"/>
+    <t:button text="View Position" href="ViewInternship?id=${positionId}"/>
 </div>
