@@ -110,8 +110,8 @@
                             </s:sidebarItem>
                             <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                             <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
-                            <s:sidebarItem label="company name" value="${user.company.name}"/>
-                            <s:sidebarItem label="company domain" value="${user.company.domain}"/>
+                            <s:sidebarItem label="company name" value="${user.companyProfile.name}"/>
+                            <s:sidebarItem label="company domain" value="${user.companyProfile.domain}"/>
                             <s:sidebarItem label="company representative" value="${user.firstName} ${user.lastName}"/>
                             <s:sidebarItem label="representative email" value="${user.email}"
                                            href="mailto:${user.email}"/>

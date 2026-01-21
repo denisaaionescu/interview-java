@@ -33,14 +33,11 @@ public class ViewApplication extends HttpServlet {
         ApplicationViewDto applicationViewDto = applicationBean.findApplicationById(applicationId);
 
         if (applicationViewDto == null) {
-            // application not found
             response.sendRedirect(request.getContextPath() + "/Applications");
             return;
         }
 
-        // Guard against missing student to avoid NPE
         if (applicationViewDto.getStudent() == null) {
-            // log and handle gracefully
             System.err.println("Application " + applicationId + " has no student associated.");
             request.setAttribute("error", "Application data incomplete (no student).");
             request.setAttribute("application", applicationViewDto);

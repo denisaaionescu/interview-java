@@ -3,10 +3,10 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.application.ApplicationViewDto;
 import com.inginerie.software.common.application.MessageDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.entities.Application;
-import com.inginerie.software.entities.Message;
-import com.inginerie.software.entities.Position;
-import com.inginerie.software.entities.Student;
+import com.inginerie.software.common.company.CompanyApplicationViewDto;
+import com.inginerie.software.common.student.FileDto;
+import com.inginerie.software.common.student.StudentApplicationViewDto;
+import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
@@ -14,6 +14,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -54,19 +55,67 @@ public class ApplicationBean {
 
     private ApplicationViewDto copyApplicationToDto(Application app) {
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
-        Status applicationStatus = app.getStatus();
-//      TODO
+
+        List<MessageDto> messageDtos = messageBean.copyMessagesToDtoList(app.getMessages());
+        StudentApplicationViewDto student = fetchStudentForApplication(app.getStudent().getId());
+        CompanyApplicationViewDto company = fetchCompanyForApplication(app.getPosition().getUser().getId());
+        FileDto cv = studentBean.fetchStudentCvForApplication(app.getStudent().getId());
+
         return new ApplicationViewDto(
                 app.getId(),
                 app.getStatus(),
                 app.getApplicationDate(),
                 app.getInterviewSummary(),
                 app.getFinalGrade(),
-                new ArrayList<MessageDto>(messageBean.copyMessagesToDtoList(app.getMessages())),
+                messageDtos,
                 positionTitle,
-                null,
-                null,
-                null
+                student,
+                company,
+                cv
+        );
+    }
+
+    private StudentApplicationViewDto fetchStudentForApplication(Long studentId) {
+        if (studentId == null) return null;
+
+        Student studentEntity = entityManager.find(Student.class, studentId);
+
+        if (studentEntity == null) return null;
+
+        FileDto cvDto = studentBean.fetchStudentCvForApplication(studentId);
+
+        String yearString = String.valueOf(studentEntity.getYear());
+
+        return new StudentApplicationViewDto(
+                studentEntity.getId(),
+                studentEntity.getFirstName(),
+                studentEntity.getLastName(),
+                studentEntity.getEmail(),
+                studentEntity.getMajor(),
+                yearString,
+                cvDto
+        );
+    }
+
+    private CompanyApplicationViewDto fetchCompanyForApplication(Long userId) {
+        if (userId == null) return null;
+
+        // Căutăm User-ul (Recruiter-ul)
+        User recruiter = entityManager.find(User.class, userId);
+
+        if (recruiter == null) return null;
+
+        String companyName = "Unknown Company";
+        if (recruiter.getCompanyProfile() != null) {
+            companyName = recruiter.getCompanyProfile().getName();
+        }
+
+        return new CompanyApplicationViewDto(
+                recruiter.getId(),
+                recruiter.getFirstName(),
+                recruiter.getLastName(),
+                recruiter.getEmail(),
+                companyName
         );
     }
 
