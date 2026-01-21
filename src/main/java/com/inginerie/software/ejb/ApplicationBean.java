@@ -33,6 +33,9 @@ public class ApplicationBean {
     @Inject
     MessageBean messageBean;
 
+    @Inject
+    FileBean fileBean;
+
     public List<ApplicationViewDto> findAllApplications() {
         try {
             TypedQuery<Application> query = entityManager.createQuery("SELECT a FROM Application a", Application.class);
@@ -59,7 +62,7 @@ public class ApplicationBean {
         List<MessageDto> messageDtos = messageBean.copyMessagesToDtoList(app.getMessages());
         StudentApplicationViewDto student = fetchStudentForApplication(app.getStudent().getId());
         CompanyApplicationViewDto company = fetchCompanyForApplication(app.getPosition().getUser().getId());
-        FileDto cv = studentBean.fetchStudentCvForApplication(app.getStudent().getId());
+        FileDto cv = fileBean.getCVByStudentId(student.getId());
 
         return new ApplicationViewDto(
                 app.getId(),
@@ -82,7 +85,7 @@ public class ApplicationBean {
 
         if (studentEntity == null) return null;
 
-        FileDto cvDto = studentBean.fetchStudentCvForApplication(studentId);
+        FileDto cvDto = fileBean.getCVByStudentId(studentEntity.getId());
 
         String yearString = String.valueOf(studentEntity.getYear());
 
