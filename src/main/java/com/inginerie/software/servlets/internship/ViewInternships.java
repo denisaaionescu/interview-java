@@ -32,6 +32,7 @@ public class ViewInternships extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        String searchValue = request.getParameter("searchValue");
         String page = request.getParameter("page");
         int currentPage = FIRST_PAGE;
 
@@ -52,7 +53,7 @@ public class ViewInternships extends HttpServlet {
             }
         }
 
-        PositionListViewDto positionListView = positionBean.getPositionListView(FIRST_PAGE, POSITIONS_ON_PAGE, currentPage, companyUserId);
+        PositionListViewDto positionListView = positionBean.getPositionListView(FIRST_PAGE, POSITIONS_ON_PAGE, currentPage, companyUserId, searchValue);
 
         request.setAttribute("positionListView", positionListView);
         request.getRequestDispatcher("/WEB-INF/pages/internships.jsp").forward(request, response);

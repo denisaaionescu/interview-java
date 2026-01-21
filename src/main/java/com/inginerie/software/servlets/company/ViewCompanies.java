@@ -31,12 +31,13 @@ public class ViewCompanies extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        String searchValue = request.getParameter("searchValue");
         String page = request.getParameter("page");
         int currentPage;
         try {
             currentPage = Integer.parseInt(page);
 
-            CompanyListViewDto companyListView = companyBean.getCompanyListView(FIRST_PAGE, COMPANIES_ON_PAGE, currentPage);
+            CompanyListViewDto companyListView = companyBean.getCompanyListView(FIRST_PAGE, COMPANIES_ON_PAGE, currentPage, searchValue);
 
             request.setAttribute("companyListView", companyListView);
             request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);

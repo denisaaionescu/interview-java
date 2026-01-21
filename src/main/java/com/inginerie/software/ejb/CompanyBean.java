@@ -7,6 +7,7 @@ import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -21,6 +22,9 @@ public class CompanyBean {
 
     @PersistenceContext
     EntityManager entityManager;
+
+    @Inject
+    HelperBean helperBean;
 
     public List<CompanyProfileDto> findAllCompanyProfiles() {
         try {
@@ -146,7 +150,7 @@ public class CompanyBean {
         return companies;
     }
 
-    public CompanyListViewDto getCompanyListView(int firstPage, int companiesOnPage, int currentPage) {
+    public CompanyListViewDto getCompanyListView(int firstPage, int companiesOnPage, int currentPage, String searchValue) {
         int companyProfileCount = countAllCompanies();
         int totalPages = (int) Math.ceil((float) companyProfileCount / companiesOnPage);
 
@@ -156,10 +160,19 @@ public class CompanyBean {
             currentPage = Math.clamp(currentPage, firstPage, totalPages);
         }
 
+        //            logica
+//            aduci toate datele
+//            filtrezi in fuctie de rol
+//            filtrezi dupa searchvalue
+//            faci paginare
+
         List<CompanyTableDto> companies = getSortedCompanyList(currentPage, companiesOnPage);
+        List<String> fieldsToSearch = List.of("representativeFirstName", "representativeLastName", "companyName");
+        List<CompanyTableDto> filteredCompanies = helperBean.getFilteredList(companies, fieldsToSearch, searchValue);
+
 
         return new CompanyListViewDto(
-                companies,
+                filteredCompanies,
                 currentPage,
                 totalPages,
                 companyProfileCount

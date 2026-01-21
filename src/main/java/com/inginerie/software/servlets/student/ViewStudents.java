@@ -15,7 +15,6 @@ import java.util.logging.Logger;
 @WebServlet(name = "ViewStudents", value = "/ViewStudents")
 public class ViewStudents extends HttpServlet {
 
-    private static final Logger LOG = Logger.getLogger(ViewStudents.class.getName());
     private static final int STUDENTS_ON_PAGE = 10;
     private static final int FIRST_PAGE = 1;
 
@@ -26,11 +25,12 @@ public class ViewStudents extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String page = request.getParameter("page");
+        String searchValue = request.getParameter("searchValue");
         int currentPage;
         try {
             currentPage = Integer.parseInt(page);
 
-        StudentListViewDto studentListView = studentBean.getStudentListView(FIRST_PAGE, STUDENTS_ON_PAGE, currentPage);
+            StudentListViewDto studentListView = studentBean.getStudentListView(FIRST_PAGE, STUDENTS_ON_PAGE, currentPage, searchValue);
 
             request.setAttribute("studentListView", studentListView);
             request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);

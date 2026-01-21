@@ -52,6 +52,9 @@ public class StudentBean {
     @Inject
     ApplicationBean applicationBean;
 
+    @Inject
+    HelperBean helperBean;
+
     public List<StudentProfileDto> findAllStudents() {
         try {
             TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
@@ -622,7 +625,7 @@ public class StudentBean {
         return students;
     }
 
-    public StudentListViewDto getStudentListView(int firstPage, int studentsOnPage, int currentPage) {
+    public StudentListViewDto getStudentListView(int firstPage, int studentsOnPage, int currentPage, String searchValue) {
         int studentCount = countAllStudents();
         int totalPages = (int) Math.ceil((float) studentCount / studentsOnPage);
 
@@ -632,10 +635,12 @@ public class StudentBean {
             currentPage = Math.clamp(currentPage, firstPage, totalPages);
         }
 
+        List<String> fieldsToSearch = List.of("firstName", "lastName", "major");
         List<StudentTableDto> students = getSortedStudentList(currentPage, studentsOnPage);
+        List<StudentTableDto> searchedStudents = helperBean.getFilteredList(students, fieldsToSearch, searchValue);
 
         return new StudentListViewDto(
-                students,
+                searchedStudents,
                 currentPage,
                 totalPages,
                 studentCount

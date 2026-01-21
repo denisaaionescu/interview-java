@@ -10,6 +10,7 @@ import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -22,6 +23,9 @@ import java.util.logging.Logger;
 @Stateless
 public class PositionBean {
     private static final Logger LOG = Logger.getLogger(PositionBean.class.getName());
+
+    @Inject
+    HelperBean helperBean;
 
     @PersistenceContext
     EntityManager entityManager;
@@ -501,10 +505,13 @@ public class PositionBean {
         }
     }
 
-    public PositionListViewDto getPositionListView(int firstPage, int positionsOnPage, int currentPage, Long companyUserId) {
+    public PositionListViewDto getPositionListView(int firstPage, int positionsOnPage, int currentPage, Long companyUserId, String searchValue) {
         int totalNumberOfPages = getTotalNumberOfPages(positionsOnPage, companyUserId);
         List<PositionTableDto> positions = getSortedPositionList(currentPage, positionsOnPage, companyUserId);
-        return new PositionListViewDto(positions, totalNumberOfPages, currentPage, positions.size());
+        List<String> fieldsToSearch = List.of("title");
+        List<PositionTableDto> filteredPositions = helperBean.getFilteredList(positions, fieldsToSearch, searchValue);
+
+        return new PositionListViewDto(filteredPositions, totalNumberOfPages, currentPage, positions.size());
     }
 }
 
