@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/sidebar.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/statusBadge.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/applicationProfileCard.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tags/applicationPositionCard.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/${cssFilename}.css">
 </head>
 <body>

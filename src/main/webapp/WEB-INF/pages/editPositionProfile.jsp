@@ -1,0 +1,43 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<t:pageTemplateWithMenu cssFilename="editPositionProfile">
+
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h2>Edit Position Profile</h2>
+            <p>Update your position information below.</p>
+        </div>
+
+        <form action="${pageContext.request.contextPath}/EditPositionProfile" method="POST" class="styled-form">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" value="${internship.title}" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Tell students about your company...">${internship.description}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="requirements">Requirements</label>
+                <textarea id="requirements" name="requirements" rows="4" placeholder="Requirements...">${internship.requirements}</textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="slots">Number of slots</label>
+                    <input type="text" id="slots" name="slots" value="${internship.slots}" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicationDeadline">Application Deadline</label>
+                    <input type="date" id="applicationDeadline" name="applicationDeadline" value="${internship.applicationDeadline}" required>
+                </div>
+            </div>
+            <div class="form-actions">
+                <t:button text="Cancel" cssClass="cancel-btn" href="ViewInternship?id=${internship.id}"/>
+                <t:button text="Save Changes" cssClass="submit-btn"/>
+            </div>
+        </form>
+    </div>
+</t:pageTemplateWithMenu>
