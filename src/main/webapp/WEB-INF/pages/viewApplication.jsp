@@ -7,7 +7,7 @@
 <t:pageTemplateWithMenu cssFilename="viewApplication">
     <div class="view-wrapper">
         <header class="application-header">
-            <h1 class="student-name">${user.firstName} ${user.lastName}</h1>
+            <h1 class="student-name">${application.student.firstName} ${application.student.lastName}</h1>
             <p class="at-company">applying for <strong>${application.positionTitle}</strong></p>
         </header>
 
@@ -22,7 +22,7 @@
                     <div class="messages-list">
                         <c:if test="${canSeeChat}">
                             <c:forEach var="msg" items="${application.messages}">
-                                <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
+                                <div class="message-wrapper ${msg.senderId == application.student.id ? 'received' : 'sent'}">
                                     <div class="message-bubble">
                                         <p>${msg.content}</p>
                                         <span class="message-time">
@@ -106,15 +106,15 @@
                                 <t:statusBadge status="${application.status}"/>
                             </s:sidebarItem>
                             <s:sidebarItem label="application date">
-                                <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
+                                <fmt:formatDate value="${application.applicationDate}" pattern="dd MM yyyy"/>
                             </s:sidebarItem>
                             <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                             <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
-                            <s:sidebarItem label="company name" value="${user.companyProfile.name}"/>
-                            <s:sidebarItem label="company domain" value="${user.companyProfile.domain}"/>
-                            <s:sidebarItem label="company representative" value="${user.firstName} ${user.lastName}"/>
-                            <s:sidebarItem label="representative email" value="${user.email}"
-                                           href="mailto:${user.email}"/>
+                            <s:sidebarItem label="company name" value="${application.company.companyName}"/>
+<%--                            <s:sidebarItem label="company domain" value="${application.company.domain}"/>--%>
+                            <s:sidebarItem label="company representative" value="${application.company.firstName} ${application.company.lastName}"/>
+                            <s:sidebarItem label="representative email" value="${application.company.email}"
+                                           href="mailto:${application.company.email}"/>
                         </s:sidebar>
 
                     </c:otherwise>
