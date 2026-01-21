@@ -7,7 +7,7 @@
 <%@ attribute name="icon" required="false" %>
 <%@ attribute name="text" required="true" %>
 <%-- For label (import button) --%>
-<%@ attribute name="for" required="false" %>
+<%@ attribute name="targetId" required="false" %>
 
 <c:set var="iconButton">
     <c:choose>
@@ -18,15 +18,10 @@
             <img src="${pageContext.request.contextPath}/assets/plus.png" alt="" class="icon">
         </c:when>
         <c:when test="${icon == 'import'}">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
+            <img src="${pageContext.request.contextPath}/assets/import.png" alt="" class="icon">
         </c:when>
         <c:when test="${icon == 'export'}">
-
+            <img src="${pageContext.request.contextPath}/assets/export.png" alt="" class="icon">
         </c:when>
     </c:choose>
 </c:set>
@@ -45,10 +40,22 @@
 <c:set var="onClickDialog" value="return confirm('Are you sure?');" />
 
 <c:choose>
-    <c:when test="${href != null}">
+    <%-- 1. If href is present => it's a link --%>
+    <c:when test="${not empty href}">
         <a href="${pageContext.request.contextPath}/${href}" class="default-btn ${cssClass}">${iconButton} ${text}</a>
     </c:when>
+
+    <%-- 2. If for is present => it's a label --%>
+    <c:when test="${not empty targetId}">
+        <label for="${targetId}" class="default-btn ${cssClass}">
+                ${iconButton} ${text}
+        </label>
+    </c:when>
+
+    <%-- 3. Otherwise is a basic submit button--%>
     <c:otherwise>
-        <button type="submit" class="default-btn ${cssClass}" onclick="${onClickDialog}">${iconButton} ${text}</button>
+        <button type="submit" class="default-btn ${cssClass}" onclick="return confirm('Are you sure?');">
+                ${iconButton} ${text}
+        </button>
     </c:otherwise>
 </c:choose>

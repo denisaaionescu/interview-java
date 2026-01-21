@@ -59,7 +59,6 @@
                                     href="mailto:${application.student.email}"/>
                             <s:sidebarItem label="student major" value="${application.student.major}"/>
                             <s:sidebarItem label="student year" value="${application.student.year}"/>
-                            <s:sidebarItem label="student description" value="${application.student.description}"/>
                             <s:sidebarItem label="cv" value="${application.student.cv.fileName}"
                                            href="${pageContext.request.contextPath}/ViewCv?id=${application.student.cv.id}"/>
                             <s:sidebarItem label="application date">
