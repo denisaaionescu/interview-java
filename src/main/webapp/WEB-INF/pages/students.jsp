@@ -7,10 +7,7 @@
 
     <div class="table-wrapper">
         <div class="actions-container">
-            <div class="search-box">
-                <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
-                <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
-            </div>
+            <t:searchBox placeholder="Search students by name or major..." searchValue="${param.searchValue}"/>
             <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <form method="POST" action="${pageContext.request.contextPath}/ViewStudents" class="delete-form">
                     <t:button text="Delete All Students" cssClass="delete-btn" icon="delete" action="deleteAll"/>

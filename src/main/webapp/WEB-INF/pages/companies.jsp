@@ -7,12 +7,7 @@
 
     <div class="table-wrapper">
         <div class="actions-container">
-            <div class="search-container">
-                <div class="search-box">
-                    <input type="text" id="company-search" placeholder="Search companies..." autocomplete="off">
-                    <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
-                </div>
-            </div>
+            <t:searchBox placeholder="Search companies by name or representative name..." searchValue="${param.searchValue}"/>
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <form method="POST" action="${pageContext.request.contextPath}/ViewCompanies" class="delete-form">
                     <t:button text="Delete All Companies" cssClass="delete-btn" icon="delete" action="deleteAll"/>

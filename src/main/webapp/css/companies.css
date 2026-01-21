@@ -99,41 +99,6 @@
 .delete-form {
     display: flex;
 }
-.search-container {
-}
-.search-icon {
-    width: 20px;
-    height: 20px;
-}
-.search-box {
-    position: relative;
-    max-width: 400px;
-}
-
-#company-search {
-    width: 100%;
-    padding: 12px 20px 12px 45px;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 12px;
-    color: white;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: all 0.3s;
-}
-
-#company-search:focus {
-    border-color: #4facfe;
-    outline: none;
-}
-
-.search-icon {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #555;
-}
 
 .admin-actions {
     margin-top: 20px;

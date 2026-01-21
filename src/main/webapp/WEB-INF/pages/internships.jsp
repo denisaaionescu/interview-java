@@ -8,11 +8,7 @@
 
     <div class="table-wrapper">
         <div class="actions-container">
-            <div class="search-box">
-                <input type="text" id="internship-search" placeholder="Search by title or company..."
-                       autocomplete="off">
-                <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
-            </div>
+            <t:searchBox placeholder="Search internships by title..." searchValue="${param.searchValue}"/>
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <div class="add-delete-buttons">
                     <t:button text="Add Internship" cssClass="add-btn" icon="add" href="AddInternship"/>
