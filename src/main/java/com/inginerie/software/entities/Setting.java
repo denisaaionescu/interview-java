@@ -7,13 +7,14 @@ import jakarta.persistence.*;
 public class Setting {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "key", unique = true, nullable = false)
-    private String key;
+    @Column(name = "settingKey", unique = true, nullable = false)
+    private String settingKey;
 
-    @Column(name = "value")
-    private String value;
+    @Column(name = "settingValue")
+    private String settingValue;
 
     public Long getId() {
         return id;
@@ -23,19 +24,19 @@ public class Setting {
         this.id = id;
     }
 
-    public String getKey() {
-        return key;
+    public String getSettingKey() {
+        return settingKey;
     }
 
-    public void setKey(String key) {
-        this.key = key;
+    public void setSettingKey(String settingKey) {
+        this.settingKey = settingKey;
     }
 
-    public String getValue() {
-        return value;
+    public String getSettingValue() {
+        return settingValue;
     }
 
-    public void setValue(String value) {
-        this.value = value;
+    public void setSettingValue(String settingValue) {
+        this.settingValue = settingValue;
     }
 }

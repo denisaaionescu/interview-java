@@ -15,8 +15,10 @@ import java.util.logging.Logger;
 @Stateless
 public class SettingBean {
     private static final Logger LOG = Logger.getLogger(SettingBean.class.getName());
-    private static final DateTimeFormatter DISPLAY_DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+//    private static final DateTimeFormatter DISPLAY_DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    private static final DateTimeFormatter DISPLAY_DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter STORAGE_DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
+//    private static final DateTimeFormatter STORAGE_DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -27,10 +29,10 @@ public class SettingBean {
 
         List<Setting> settings = entityManager.createQuery("SELECT s FROM Setting s", Setting.class).getResultList();
         for (Setting setting : settings) {
-            String formattedValue = formatValueForDisplay(setting.getKey(), setting.getValue());
+            String formattedValue = formatValueForDisplay(setting.getSettingKey(), setting.getSettingValue());
             settingDtos.add(new SettingDto(
                     setting.getId(),
-                    setting.getKey(),
+                    setting.getSettingKey(),
                     formattedValue
             ));
         }
@@ -51,17 +53,22 @@ public class SettingBean {
         String storageValue = formatValueForStorage(key, displayValue);
         try {
             Setting setting = entityManager.createQuery(
-                    "SELECT s FROM Setting s WHERE s.key = :key", Setting.class)
+                    "SELECT s FROM Setting s WHERE s.settingKey = :key", Setting.class)
                     .setParameter("key", key)
                     .getSingleResult();
-            setting.setValue(storageValue);
+            setting.setSettingValue(storageValue);
         } catch (Exception e) {
             LOG.warning("Setting with key " + key + " not found for update.");
         }
     }
 
     private String formatValueForStorage(String key, String displayValue) {
-//        TODO
-        return null;
+        LOG.info("Formatting value for storage for key: " + key + " with display value: " + displayValue);
+        if (key.toLowerCase().contains("deadline")) {
+            LocalDate date = LocalDate.parse(displayValue, DISPLAY_DATE_FORMAT);
+            return date.format(STORAGE_DATE_FORMAT);
+        } else {
+            return displayValue;
+        }
     }
 }
