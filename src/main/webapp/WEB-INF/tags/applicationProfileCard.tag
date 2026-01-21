@@ -19,6 +19,6 @@
             Applied: <fmt:formatDate value="${applicationDate}" pattern="dd MMM yyyy"/>
         </span>
     </div>
-    <t:button text="View Application" cssClass="view-item-btn" href="ViewApplication?id=${applicationId}"/>
+    <t:button text="View Application" href="ViewApplication?id=${applicationId}"/>
 </div>
 

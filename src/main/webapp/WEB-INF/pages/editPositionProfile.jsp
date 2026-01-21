@@ -35,8 +35,8 @@
                 </div>
             </div>
             <div class="form-actions">
-                <t:button text="Cancel" cssClass="cancel-btn" href="ViewInternship?id=${internship.id}"/>
-                <t:button text="Save Changes" cssClass="submit-btn"/>
+                <t:button text="Cancel" href="ViewInternship?id=${internship.id}"/>
+                <t:button text="Save Changes"/>
             </div>
         </form>
     </div>
