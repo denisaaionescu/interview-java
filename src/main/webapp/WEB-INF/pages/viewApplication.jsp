@@ -47,7 +47,7 @@
             <aside class="sidebar">
                 <c:choose>
                     <%--Application Sidebar (for companies)--%>
-                    <c:when test="${!pageContext.request.isUserInRole('STUDENT')}">
+                    <c:when test="${currentUser != application.student.email}">
 
                         <s:sidebar title="Application Details">
                             <s:sidebarItem label="status">
