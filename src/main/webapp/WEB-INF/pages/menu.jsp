@@ -2,7 +2,42 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/tags/navbar.css">
+<c:if test="${pageContext.request.isUserInRole('ADMIN')}">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</c:if>
 
+<c:if test="${pageContext.request.isUserInRole('ADMIN')}">
+<script>
+    // WebSocket pentru notificari admin
+    var contextRoot = "${pageContext.request.contextPath}";
+    var wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    var wsUrl = wsProtocol + window.location.host + contextRoot + "/ws/admin-notifications";
+
+    console.log("Admin: conectare la " + wsUrl);
+
+    const socket = new WebSocket(wsUrl);
+
+    socket.onmessage = function(event) {
+        const message = event.data;
+
+        Toastify({
+            text: message,
+            duration: 60000,
+            close: true,
+            gravity: "top",
+            position: "right",
+            stopOnFocus: true,
+            style: {
+                background: "linear-gradient(to right, #00b09b, #96c93d)",
+            }
+        }).showToast();
+    };
+
+    socket.onopen = function() { console.log("Admin conectat la notificari!"); };
+    socket.onerror = function(err) { console.error("Eroare WebSocket:", err); };
+</script>
+</c:if>
 <nav class="navbar">
     <div class="navbar-container">
         <a href="${pageContext.request.contextPath}/">

@@ -3,6 +3,7 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.company.CompanyTableDto;
+import com.inginerie.software.endpoints.AdminNotificationEndpoint;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
@@ -72,6 +73,8 @@ public class CompanyBean {
             cp.setUser(user);
 
             entityManager.persist(cp);
+            AdminNotificationEndpoint.broadcast("O nouă companie s-a înregistrat: " + name);
+            // ------------------
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
