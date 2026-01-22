@@ -17,10 +17,6 @@ import java.util.logging.Logger;
 public class ViewCompanies extends HttpServlet {
     private static final Logger LOG = Logger.getLogger(ViewCompanies.class.getName());
 
-    //    private static final int DEFAULT_PAGE = 1;
-    private static final int COMPANIES_ON_PAGE = 10;
-    private static final int FIRST_PAGE = 1;
-
     @Inject
     UserBean userBean;
 
@@ -37,7 +33,7 @@ public class ViewCompanies extends HttpServlet {
         try {
             currentPage = Integer.parseInt(page);
 
-            CompanyListViewDto companyListView = companyBean.getCompanyListView(FIRST_PAGE, COMPANIES_ON_PAGE, currentPage, searchValue);
+            CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue);
 
             request.setAttribute("companyListView", companyListView);
             request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);

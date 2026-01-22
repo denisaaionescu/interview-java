@@ -1,4 +1,4 @@
-package com.inginerie.software.common;
+package com.inginerie.software.common.pagination;
 
 public class ItemsPerPage {
     public static final int STUDENTS_ON_PAGE = 10;

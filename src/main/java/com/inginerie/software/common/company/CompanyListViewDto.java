@@ -1,33 +1,27 @@
 package com.inginerie.software.common.company;
 
+import com.inginerie.software.common.pagination.Pagination;
+
 import java.util.List;
 
 public class CompanyListViewDto {
     private final List<CompanyTableDto> companies;
-    private final int currentPage;
-    private final int totalPages;
-    private final int companyProfileCount;
+    private Pagination pagination;
 
-    public CompanyListViewDto(List<CompanyTableDto> companies, int currentPage, int totalPages, int companyProfileCount) {
+    public CompanyListViewDto(List<CompanyTableDto> companies, Pagination pagination) {
         this.companies = companies;
-        this.currentPage = currentPage;
-        this.totalPages = totalPages;
-        this.companyProfileCount = companyProfileCount;
+        this.pagination = pagination;
     }
 
     public List<CompanyTableDto> getCompanies() {
         return companies;
     }
 
-    public int getCurrentPage() {
-        return currentPage;
+    public void setPagination(Pagination pagination) {
+        this.pagination = pagination;
     }
 
-    public int getTotalPages() {
-        return totalPages;
-    }
-
-    public int getCompanyProfileCount() {
-        return companyProfileCount;
+    public Pagination getPagination() {
+        return pagination;
     }
 }

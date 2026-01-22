@@ -55,6 +55,6 @@
             </div>
         </form>
 
-        <t:paginationButtons currentPage="${companyListView.currentPage}" totalPages="${companyListView.totalPages}" />
+        <t:paginationButtons currentPage="${companyListView.pagination.currentPage}" totalPages="${companyListView.pagination.totalPages}" />
     </div>
 </t:pageTemplateWithMenu>

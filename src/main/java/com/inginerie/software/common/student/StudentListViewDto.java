@@ -1,8 +1,6 @@
 package com.inginerie.software.common.student;
 
-import com.inginerie.software.common.ItemsPerPage;
-import com.inginerie.software.common.Pagination;
-import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.pagination.Pagination;
 
 import java.util.List;
 

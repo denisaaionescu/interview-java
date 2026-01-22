@@ -1,5 +1,7 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.pagination.ItemsPerPage;
+import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.company.CompanyTableDto;
@@ -120,14 +122,12 @@ public class CompanyBean {
     }
 
 
-    public List<CompanyTableDto> getSortedCompanyList(int currentPage, int companiesOnPage) {
-        LOG.info("getSortedCompanyList - currentPage: " + currentPage + ", companiesOnPage: " + companiesOnPage);
+    public List<CompanyTableDto> getSortedCompanyList() {
+        LOG.info("getSortedCompanyList");
         List<CompanyTableDto> companies = new ArrayList<>();
         try {
             TypedQuery<CompanyProfile> typedQuery =
                     entityManager.createQuery("SELECT c FROM CompanyProfile c JOIN FETCH c.user ORDER BY c.user.status, c.name", CompanyProfile.class);
-            typedQuery.setFirstResult((currentPage - 1) * companiesOnPage);
-            typedQuery.setMaxResults(companiesOnPage);
             List<CompanyProfile> companyProfiles = typedQuery.getResultList();
 
             for (CompanyProfile cp : companyProfiles) {
@@ -150,32 +150,24 @@ public class CompanyBean {
         return companies;
     }
 
-    public CompanyListViewDto getCompanyListView(int firstPage, int companiesOnPage, int currentPage, String searchValue) {
-        int companyProfileCount = countAllCompanies();
-        int totalPages = (int) Math.ceil((float) companyProfileCount / companiesOnPage);
+    public CompanyListViewDto getCompanyListView(int currentPage, String searchValue) {
 
-        if (totalPages <= 0) {
-            currentPage = firstPage;
-        } else {
-            currentPage = Math.clamp(currentPage, firstPage, totalPages);
-        }
+//        get company list
+        List<CompanyTableDto> companies = getSortedCompanyList();
 
-        //            logica
-//            aduci toate datele
-//            filtrezi in fuctie de rol
-//            filtrezi dupa searchvalue
-//            faci paginare
-
-        List<CompanyTableDto> companies = getSortedCompanyList(currentPage, companiesOnPage);
+//        filter
         List<String> fieldsToSearch = List.of("representativeFirstName", "representativeLastName", "companyName");
         List<CompanyTableDto> filteredCompanies = helperBean.getFilteredList(companies, fieldsToSearch, searchValue);
 
+//        paginate
+        List<CompanyTableDto> paginatedCompanies = helperBean.getPaginatedList(filteredCompanies, currentPage, ItemsPerPage.COMPANIES_ON_PAGE);
 
         return new CompanyListViewDto(
-                filteredCompanies,
-                currentPage,
-                totalPages,
-                companyProfileCount
+                paginatedCompanies,
+                new Pagination(
+                        currentPage,
+                        (int) Math.ceil((float) filteredCompanies.size() / ItemsPerPage.COMPANIES_ON_PAGE)
+                )
         );
     }
 }
