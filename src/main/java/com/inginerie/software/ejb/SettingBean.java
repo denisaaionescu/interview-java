@@ -2,6 +2,7 @@ package com.inginerie.software.ejb;
 
 import com.inginerie.software.common.SettingDto;
 import com.inginerie.software.entities.Setting;
+import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -9,6 +10,7 @@ import jakarta.persistence.PersistenceContext;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -51,7 +53,7 @@ public class SettingBean {
         String storageValue = formatValueForStorage(key, displayValue);
         try {
             Setting setting = entityManager.createQuery(
-                    "SELECT s FROM Setting s WHERE s.settingKey = :key", Setting.class)
+                            "SELECT s FROM Setting s WHERE s.settingKey = :key", Setting.class)
                     .setParameter("key", key)
                     .getSingleResult();
             setting.setSettingValue(storageValue);
@@ -67,6 +69,21 @@ public class SettingBean {
             return date.format(STORAGE_DATE_FORMAT);
         } else {
             return displayValue;
+        }
+    }
+
+    public Date getFinalDeadlineSetting() {
+        try {
+            Setting setting = entityManager.createQuery(
+                            "SELECT s FROM Setting s WHERE s.settingKey = :key", Setting.class)
+                    .setParameter("key", "final deadline")
+                    .getSingleResult();
+            String value = setting.getSettingValue();
+            LocalDate localDate = LocalDate.parse(value, STORAGE_DATE_FORMAT);
+            return java.sql.Date.valueOf(localDate);
+        } catch (Exception e) {
+            LOG.warning("Final deadline setting not found.");
+            throw new EJBException("Final deadline setting not found.", e);
         }
     }
 }

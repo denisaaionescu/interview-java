@@ -32,6 +32,11 @@ public class ViewInternships extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        String success = request.getParameter("success");
+        if (success != null && success.equals("true")) {
+            request.setAttribute("message", "Internship position created successfully.");
+        }
+
         String page = request.getParameter("page");
         int currentPage = FIRST_PAGE;
 

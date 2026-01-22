@@ -10,6 +10,7 @@ import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -25,6 +26,9 @@ public class PositionBean {
 
     @PersistenceContext
     EntityManager entityManager;
+
+    @Inject
+    SettingBean settingBean;
 
     public List<PositionProfileDto> findAllPositions() {
         try {
@@ -78,6 +82,11 @@ public class PositionBean {
     public void createPosition(String title, String description,
                                String requirements, Integer availableSlots, Date applicationDeadline, Long userId, Status status) {
         try {
+
+            //final deadline check
+            if(applicationDeadline.after(settingBean.getFinalDeadlineSetting())){
+                throw new Exception("Application deadline cannot be before final deadline: " + settingBean.getFinalDeadlineSetting());
+            }
             Position position = new Position();
             position.setStatus(status);
             position.setTitle(title);

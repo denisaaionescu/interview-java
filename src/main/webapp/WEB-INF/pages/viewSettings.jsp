@@ -33,7 +33,7 @@
             </c:forEach>
 
             <div class="form-actions">
-                <t:button text="Save Changes" cssClass="submit-btn"/>
+                <t:button text="Save Changes"/>
             </div>
         </form>
 
