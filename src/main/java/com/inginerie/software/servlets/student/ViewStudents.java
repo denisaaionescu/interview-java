@@ -26,11 +26,12 @@ public class ViewStudents extends HttpServlet {
             throws ServletException, IOException {
         String page = request.getParameter("page");
         String searchValue = request.getParameter("searchValue");
+        String internshipStatus = request.getParameter("internshipStatus");
         int currentPage;
         try {
             currentPage = Integer.parseInt(page);
 
-            StudentListViewDto studentListView = studentBean.getStudentListView(FIRST_PAGE, STUDENTS_ON_PAGE, currentPage, searchValue);
+            StudentListViewDto studentListView = studentBean.getStudentListView(FIRST_PAGE, STUDENTS_ON_PAGE, currentPage, searchValue, internshipStatus);
 
             request.setAttribute("studentListView", studentListView);
             request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);

@@ -3,7 +3,7 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <t:pageTemplateWithMenu cssFilename="students">
-    <script src="${pageContext.request.contextPath}/scripts/search-students.js"></script>
+    <script src="${pageContext.request.contextPath}/scripts/students.js"></script>
 
     <div class="table-wrapper">
         <div class="actions-container">
@@ -19,9 +19,17 @@
             <span class="filter-label">Filter by internship status:</span>
             <div class="filter-row">
                 <div class="filter-buttons-group">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="true">Assigned</button>
-                    <button class="filter-btn" data-filter="false">Unassigned</button>
+                    <div class="filter-buttons-group">
+                        <button type="button"
+                                class="filter-btn ${empty param.internshipStatus ? 'active' : ''}"
+                                onclick="applyFilter('all')">All</button>
+                        <button type="button"
+                                class="filter-btn ${param.internshipStatus == 'assigned' ? 'active' : ''}"
+                                onclick="applyFilter('assigned')">Assigned</button>
+                        <button type="button"
+                                class="filter-btn ${param.internshipStatus == 'unassigned' ? 'active' : ''}"
+                                onclick="applyFilter('unassigned')">Unassigned</button>
+                    </div>
                 </div>
                 <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <div class="buttons-group">

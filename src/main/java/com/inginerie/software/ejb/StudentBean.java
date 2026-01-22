@@ -625,7 +625,28 @@ public class StudentBean {
         return students;
     }
 
-    public StudentListViewDto getStudentListView(int firstPage, int studentsOnPage, int currentPage, String searchValue) {
+    public List<StudentTableDto> filteredStudentsByInternshipStatus(List<StudentTableDto> initialList, String internshipStatus) {
+        LOG.info("filteredStudentsByInternshipStatus");
+        List<StudentTableDto> filteredList = new ArrayList<>();
+        try {
+            if (internshipStatus == null || internshipStatus.isEmpty()) {
+                return initialList;
+            }
+
+            for (StudentTableDto student : initialList) {
+                if (internshipStatus.equals("assigned") && student.isHasInternship()) {
+                    filteredList.add(student);
+                } else if (internshipStatus.equals("unassigned") && !student.isHasInternship()) {
+                    filteredList.add(student);
+                }
+            }
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+        return filteredList;
+    }
+
+    public StudentListViewDto getStudentListView(int firstPage, int studentsOnPage, int currentPage, String searchValue, String internshipStatus) {
         int studentCount = countAllStudents();
         int totalPages = (int) Math.ceil((float) studentCount / studentsOnPage);
 
@@ -637,10 +658,11 @@ public class StudentBean {
 
         List<String> fieldsToSearch = List.of("firstName", "lastName", "major");
         List<StudentTableDto> students = getSortedStudentList(currentPage, studentsOnPage);
-        List<StudentTableDto> searchedStudents = helperBean.getFilteredList(students, fieldsToSearch, searchValue);
+        List<StudentTableDto> filteredStudents = helperBean.getFilteredList(students, fieldsToSearch, searchValue);
+        List<StudentTableDto> filteredStudentsByInternshipStatus = filteredStudentsByInternshipStatus(filteredStudents, internshipStatus);
 
         return new StudentListViewDto(
-                searchedStudents,
+                filteredStudentsByInternshipStatus,
                 currentPage,
                 totalPages,
                 studentCount
