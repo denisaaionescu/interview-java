@@ -588,13 +588,11 @@ public class StudentBean {
     }
 
 
-    public List<StudentTableDto> getSortedStudentList(int currentPage, int studentsOnPage) {
+    public List<StudentTableDto> getSortedStudentList() {
         List<StudentTableDto> students = new ArrayList<>();
         try {
             TypedQuery<Student> typedQuery =
                     entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
-            typedQuery.setFirstResult((currentPage - 1) * studentsOnPage);
-            typedQuery.setMaxResults(studentsOnPage);
             List<Student> studentsFromDB = typedQuery.getResultList();
 
             for (Student s : studentsFromDB) {
@@ -646,26 +644,25 @@ public class StudentBean {
         return filteredList;
     }
 
-    public StudentListViewDto getStudentListView(int firstPage, int studentsOnPage, int currentPage, String searchValue, String internshipStatus) {
-        int studentCount = countAllStudents();
-        int totalPages = (int) Math.ceil((float) studentCount / studentsOnPage);
+    public StudentListViewDto getStudentListView(int currentPage, String searchValue, String internshipStatus) {
 
-        if (totalPages <= 0) {
-            currentPage = firstPage;
-        } else {
-            currentPage = Math.clamp(currentPage, firstPage, totalPages);
-        }
+//        get all students
+        List<StudentTableDto> students = getSortedStudentList();
 
+//        sort
         List<String> fieldsToSearch = List.of("firstName", "lastName", "major");
-        List<StudentTableDto> students = getSortedStudentList(currentPage, studentsOnPage);
         List<StudentTableDto> filteredStudents = helperBean.getFilteredList(students, fieldsToSearch, searchValue);
         List<StudentTableDto> filteredStudentsByInternshipStatus = filteredStudentsByInternshipStatus(filteredStudents, internshipStatus);
 
+//        paginate
+        List<StudentTableDto> paginatedStudents = helperBean.getPaginatedList(filteredStudentsByInternshipStatus, currentPage, ItemsPerPage.STUDENTS_ON_PAGE);
+
         return new StudentListViewDto(
-                filteredStudentsByInternshipStatus,
-                currentPage,
-                totalPages,
-                studentCount
+                paginatedStudents,
+                new Pagination(
+                        currentPage,
+                        (int) Math.ceil((float) filteredStudentsByInternshipStatus.size() / ItemsPerPage.STUDENTS_ON_PAGE)
+                )
         );
     }
 }

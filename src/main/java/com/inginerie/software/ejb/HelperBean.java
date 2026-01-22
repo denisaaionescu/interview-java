@@ -1,6 +1,7 @@
 package com.inginerie.software.ejb;
 
 import jakarta.ejb.Stateless;
+import org.apache.poi.ss.formula.functions.T;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -45,6 +46,7 @@ public class HelperBean {
                     Object value = field.get(obj);
                     if (value != null && value.toString().toLowerCase().contains(search)) {
                         filteredList.add(obj);
+                        break;
                     }
                 }
                 catch (NoSuchFieldException | SecurityException | IllegalArgumentException | IllegalAccessException ex) {
@@ -69,7 +71,7 @@ public class HelperBean {
      * @param itemsPerPage The number of items to be displayed per page.
      * @return             A sublist representing the requested page, or an empty list if the page is out of range.
      */
-    public List<Object> getPaginatedList(List<Object> fullList, int currentPage, int itemsPerPage) {
+    public <T> List<T> getPaginatedList(List<T> fullList, int currentPage, int itemsPerPage) {
         LOG.info("Paginating list for page " + currentPage + " with " + itemsPerPage + " items per page.");
 
         int fromIndex = (currentPage - 1) * itemsPerPage;

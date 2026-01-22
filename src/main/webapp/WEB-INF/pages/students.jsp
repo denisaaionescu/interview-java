@@ -75,7 +75,7 @@
             </div>
         </form>
 
-        <t:paginationButtons currentPage="${studentListView.currentPage}" totalPages="${studentListView.totalPages}"/>
+        <t:paginationButtons currentPage="${studentListView.pagination.currentPage}" totalPages="${studentListView.pagination.totalPages}"/>
 
     </div>
 
