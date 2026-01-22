@@ -27,8 +27,7 @@
                     <span class="photo-overlay">+</span>
                 </label>
 
-                <input type="file" name="photo" accept=".jpg,.jpeg,.png" class="photo-input" id="photoInput"
-                       onchange="document.getElementById('photoForm').submit();">
+                <input type="file" name="photo" accept=".jpg,.jpeg,.png" class="photo-input" id="photoInput">
             </form>
         </div>
 
