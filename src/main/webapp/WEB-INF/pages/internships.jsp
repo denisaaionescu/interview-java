@@ -4,7 +4,6 @@
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <t:pageTemplateWithMenu cssFilename="internships">
-    <script src="${pageContext.request.contextPath}/scripts/search-internships.js"></script>
 
     <div class="table-wrapper">
         <div class="actions-container">
@@ -51,6 +50,6 @@
 
         </form>
 
-        <t:paginationButtons currentPage="${positionListView.currentPage}" totalPages="${positionListView.totalPages}"/>
+        <t:paginationButtons currentPage="${positionListView.pagination.currentPage}" totalPages="${positionListView.pagination.totalPages}"/>
     </div>
 </t:pageTemplateWithMenu>

@@ -3,7 +3,6 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <t:pageTemplateWithMenu cssFilename="companies">
-    <script src="${pageContext.request.contextPath}/scripts/search-companies.js"></script>
 
     <div class="table-wrapper">
         <div class="actions-container">

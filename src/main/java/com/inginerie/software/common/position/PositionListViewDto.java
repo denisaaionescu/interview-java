@@ -1,35 +1,28 @@
 package com.inginerie.software.common.position;
 
+import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.position.PositionTableDto;
 
 import java.util.List;
 
 public class PositionListViewDto {
     private final List<PositionTableDto> positions;
-    private final int currentPage;
-    private final int totalPages;
-    private final int positionsCount;
+    private Pagination pagination;
 
-    public PositionListViewDto(List<PositionTableDto> positions, int currentPage, int totalPages, int positionsCount) {
+    public PositionListViewDto(List<PositionTableDto> positions, Pagination pagination) {
         this.positions = positions;
-        this.currentPage = currentPage;
-        this.totalPages = totalPages;
-        this.positionsCount = positionsCount;
+        this.pagination = pagination;
     }
 
     public List<PositionTableDto> getPositions() {
         return positions;
     }
 
-    public int getCurrentPage() {
-        return currentPage;
+    public Pagination getPagination() {
+        return pagination;
     }
 
-    public int getTotalPages() {
-        return totalPages;
-    }
-
-    public int getPositionsCount() {
-        return positionsCount;
+    public void setPagination(Pagination pagination) {
+        this.pagination = pagination;
     }
 }
