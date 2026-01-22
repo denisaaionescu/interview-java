@@ -63,15 +63,18 @@ public class ApplicationBean {
 
         Student student = app.getStudent();
 
-        StudentApplicationViewDto studentApplicationViewDto = new StudentApplicationViewDto(
-                student.getId(),
-                student.getFirstName(),
-                student.getLastName(),
-                student.getEmail(),
-                student.getMajor(),
-                String.valueOf(student.getYear()),
-                fileBean.getCVByStudentId(student.getId())
-        );
+        StudentApplicationViewDto studentApplicationViewDto = null;
+        if (student != null) {
+            studentApplicationViewDto = new StudentApplicationViewDto(
+                    student.getId(),
+                    student.getFirstName(),
+                    student.getLastName(),
+                    student.getEmail(),
+                    student.getMajor(),
+                    String.valueOf(student.getYear()),
+                    fileBean.getCVByStudentId(student.getId())
+            );
+        }
 
         User recruiter = app.getPosition().getUser();
 
