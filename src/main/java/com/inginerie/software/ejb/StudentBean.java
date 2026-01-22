@@ -5,6 +5,7 @@ import com.inginerie.software.common.*;
 import com.inginerie.software.common.application.ApplicationProfileDto;
 import com.inginerie.software.common.pagination.ItemsPerPage;
 import com.inginerie.software.common.pagination.Pagination;
+import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.student.*;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.File;
@@ -52,6 +53,9 @@ public class StudentBean {
 
     @Inject
     HelperBean helperBean;
+
+    @Inject
+    PositionBean positionBean;
 
     public List<StudentProfileDto> findAllStudents() {
         try {
@@ -132,7 +136,9 @@ public class StudentBean {
                 student.getMajor(),
                 pfp,
                 cv,
-                null
+                null,
+                null,
+                false
         );
     }
 
@@ -182,7 +188,9 @@ public class StudentBean {
                 student.getMajor(),
                 pfp,
                 cv,
-                applications
+                applications,
+                null,
+                false
         );
     }
 
@@ -512,6 +520,14 @@ public class StudentBean {
                 LOG.warning("Student not found with email: " + email);
                 return null;
             }
+            boolean hasInternship = false;
+            for (Application app: student.getApplications()) {
+                if(app.getStatus()==Status.APPROVED){
+                    hasInternship = true;
+                    break;
+                }
+            }
+
             FileDto profilePicture = fileBean.getPhotoByStudentId(student.getId());
             FileDto cv = fileBean.getCVByStudentId(student.getId());
 
@@ -528,6 +544,8 @@ public class StudentBean {
                 applications.add(appDto);
             }
 
+            List<PositionProfileDto> departmentPositions = positionBean.getFacultyPositions();
+
             return new StudentProfileDto(
                     student.getId(),
                     student.getFirstName(),
@@ -538,7 +556,9 @@ public class StudentBean {
                     student.getMajor(),
                     profilePicture,
                     cv,
-                    applications
+                    applications,
+                    departmentPositions,
+                    hasInternship
             );
         } catch (Exception ex) {
             LOG.severe("Error retrieving student profile for email: " + email + " - " + ex.getMessage());

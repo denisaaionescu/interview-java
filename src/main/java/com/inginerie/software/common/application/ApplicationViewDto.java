@@ -18,9 +18,8 @@ public class ApplicationViewDto {
     private final String positionTitle;
     private final StudentApplicationViewDto student;
     private final CompanyApplicationViewDto company;
-    private final FileDto cv;
 
-    public ApplicationViewDto(Long id, Status status, Date applicationDate, String interviewSummary, Integer finalGrade, List<MessageDto> messages, String positionTitle, StudentApplicationViewDto student, CompanyApplicationViewDto company, FileDto cv) {
+    public ApplicationViewDto(Long id, Status status, Date applicationDate, String interviewSummary, Integer finalGrade, List<MessageDto> messages, String positionTitle, StudentApplicationViewDto student, CompanyApplicationViewDto company) {
         this.id = id;
         this.status = status;
         this.applicationDate = applicationDate;
@@ -30,7 +29,6 @@ public class ApplicationViewDto {
         this.positionTitle = positionTitle;
         this.student = student;
         this.company = company;
-        this.cv = cv;
     }
 
     public Long getId() {
@@ -67,9 +65,5 @@ public class ApplicationViewDto {
 
     public CompanyApplicationViewDto getCompany() {
         return company;
-    }
-
-    public FileDto getCv() {
-        return cv;
     }
 }

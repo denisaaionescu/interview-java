@@ -7,19 +7,22 @@
 <t:pageTemplateWithMenu cssFilename="viewApplication">
     <div class="view-wrapper">
         <header class="application-header">
-            <h1 class="student-name">${user.firstName} ${user.lastName}</h1>
+            <h1 class="student-name">${application.student.firstName} ${application.student.lastName}</h1>
             <p class="at-company">applying for <strong>${application.positionTitle}</strong></p>
         </header>
 
         <div class="application-layout">
 
+            <c:set var="currentUser" value="${pageContext.request.remoteUser}" />
+            <c:set var="canSeeChat" value="${currentUser == application.student.email || currentUser == application.company.email}" />
+
             <main class="chat-area">
                 <section class="messages-container">
                     <h2 class="section-title">Conversation</h2>
                     <div class="messages-list">
-                        <c:if test="${!pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                        <c:if test="${canSeeChat}">
                             <c:forEach var="msg" items="${application.messages}">
-                                <div class="message-wrapper ${msg.senderId == user.id ? 'received' : 'sent'}">
+                                <div class="message-wrapper ${msg.senderId == application.student.id ? 'received' : 'sent'}">
                                     <div class="message-bubble">
                                         <p>${msg.content}</p>
                                         <span class="message-time">
@@ -33,15 +36,9 @@
 
                     <form class="chat-input-area" method="POST" action="${pageContext.request.contextPath}/SendMessage">
                         <input type="hidden" name="applicationId" value="${application.id}">
-                        <c:if test="${!pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                        <c:if test="${canSeeChat}">
                             <textarea name="messageContent" placeholder="Write a message..." required></textarea>
-                            <button type="submit" class="send-btn"
-                                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && empty application.messages}">
-                                        disabled title="Students cannot start the conversation"
-                                    </c:if>
-                            >
-                                Send
-                            </button>
+                            <button type="submit" class="send-btn">Send</button>
                         </c:if>
                     </form>
                 </section>
@@ -50,7 +47,7 @@
             <aside class="sidebar">
                 <c:choose>
                     <%--Application Sidebar (for companies)--%>
-                    <c:when test="${!pageContext.request.isUserInRole('STUDENT')}">
+                    <c:when test="${currentUser != application.student.email}">
 
                         <s:sidebar title="Application Details">
                             <s:sidebarItem label="status">
@@ -62,7 +59,6 @@
                                     href="mailto:${application.student.email}"/>
                             <s:sidebarItem label="student major" value="${application.student.major}"/>
                             <s:sidebarItem label="student year" value="${application.student.year}"/>
-                            <s:sidebarItem label="student description" value="${application.student.description}"/>
                             <s:sidebarItem label="cv" value="${application.student.cv.fileName}"
                                            href="${pageContext.request.contextPath}/ViewCv?id=${application.student.cv.id}"/>
                             <s:sidebarItem label="application date">
@@ -70,7 +66,7 @@
                             </s:sidebarItem>
                             <c:choose>
 
-                                <c:when test="${application.applicationStatus == 'PENDING'}">
+                                <c:when test="${application.status == 'PENDING'}">
                                     <c:if test="${application.interviewSummary != null}">
                                         <s:sidebarItem label="interview summary"
                                                        value="${application.interviewSummary}"/>
@@ -87,7 +83,7 @@
                                     </c:if>
                                 </c:when>
 
-                                <c:when test="${application.applicationStatus == 'APPROVED'}">
+                                <c:when test="${application.status == 'APPROVED'}">
                                     <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                                     <form metho="POST" action="${pageContext.request.contextPath}/EditApplication">
                                         <input type="hidden" name="applicationId" value="${application.id}">
@@ -110,15 +106,14 @@
                                 <t:statusBadge status="${application.status}"/>
                             </s:sidebarItem>
                             <s:sidebarItem label="application date">
-                                <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
+                                <fmt:formatDate value="${application.applicationDate}" pattern="dd MM yyyy"/>
                             </s:sidebarItem>
                             <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                             <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
-                            <s:sidebarItem label="company name" value="${user.company.name}"/>
-                            <s:sidebarItem label="company domain" value="${user.company.domain}"/>
-                            <s:sidebarItem label="company representative" value="${user.firstName} ${user.lastName}"/>
-                            <s:sidebarItem label="representative email" value="${user.email}"
-                                           href="mailto:${user.email}"/>
+                            <s:sidebarItem label="company name" value="${application.company.companyName}"/>
+                            <s:sidebarItem label="company representative" value="${application.company.firstName} ${application.company.lastName}"/>
+                            <s:sidebarItem label="representative email" value="${application.company.email}"
+                                           href="mailto:${application.company.email}"/>
                         </s:sidebar>
 
                     </c:otherwise>

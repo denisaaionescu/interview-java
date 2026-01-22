@@ -10,9 +10,10 @@
             <t:searchBox placeholder="Search internships by title..." searchValue="${param.searchValue}"/>
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <div class="add-delete-buttons">
-                    <t:button text="Add Internship" cssClass="add-btn" icon="add" href="AddInternship"/>
+                    <t:button text="Add Internship" icon="plus" href="AddInternship"/>
                     <form method="POST" action="${pageContext.request.contextPath}/ViewInternships" class="delete-form">
-                        <t:button text="Delete All Internships" cssClass="delete-btn" icon="delete" action="deleteAll"/>
+                        <input type="hidden" name="action" value="deleteAll">
+                        <t:button text="Delete All Internships" icon="minus"/>
                     </form>
                 </div>
             </c:if>
@@ -46,8 +47,6 @@
                     </c:if>
                 </c:forEach>
             </div>
-
-
         </form>
 
         <t:paginationButtons currentPage="${positionListView.pagination.currentPage}" totalPages="${positionListView.pagination.totalPages}"/>

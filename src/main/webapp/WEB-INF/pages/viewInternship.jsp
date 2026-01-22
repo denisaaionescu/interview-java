@@ -17,19 +17,18 @@
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                                 <input type="hidden" name="action" value="approve">
                                 <input type="hidden" name="positionId" value="${internship.id}">
-                                <button type="submit" class="default-btn accept" >Accept Position</button>
+                                <t:button text="Accept Position" style="accept"/>
                             </form>
                             <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
                                   style="display: inline;">
                                 <input type="hidden" name="action" value="reject">
                                 <input type="hidden" name="positionId" value="${internship.id}">
-                                <button type="submit"  class="default-btn reject">Reject Position</button>
+                                <t:button text="Reject Position" style="reject"/>
                             </form>
                         </c:if>
                         <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
-                            <t:button text="Delete Position" cssClass="delete-btn delete" href="ViewInternships" icon="delete"/>
-                            <t:button text="Edit Position" cssClass="default-btn" href="EditPositionProfile?id=${internship.id}"/>
-                            
+                            <t:button text="Delete Position" href="ViewInternships" icon="minus"/>
+                            <t:button text="Edit Position"  href="EditPositionProfile?id=${internship.id}"/>
                         </c:if>
                     </div>
                 </c:if>

@@ -3,10 +3,10 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.application.ApplicationViewDto;
 import com.inginerie.software.common.application.MessageDto;
 import com.inginerie.software.common.Status;
-import com.inginerie.software.entities.Application;
-import com.inginerie.software.entities.Message;
-import com.inginerie.software.entities.Position;
-import com.inginerie.software.entities.Student;
+import com.inginerie.software.common.company.CompanyApplicationViewDto;
+import com.inginerie.software.common.student.FileDto;
+import com.inginerie.software.common.student.StudentApplicationViewDto;
+import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
@@ -32,6 +32,9 @@ public class ApplicationBean {
     @Inject
     MessageBean messageBean;
 
+    @Inject
+    FileBean fileBean;
+
     public List<ApplicationViewDto> findAllApplications() {
         try {
             TypedQuery<Application> query = entityManager.createQuery("SELECT a FROM Application a", Application.class);
@@ -54,19 +57,45 @@ public class ApplicationBean {
 
     private ApplicationViewDto copyApplicationToDto(Application app) {
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
-        Status applicationStatus = app.getStatus();
-//      TODO
+
+        List<MessageDto> messageDtos = messageBean.copyMessagesToDtoList(app.getMessages());
+//        StudentApplicationViewDto student = fetchStudentForApplication(app.getStudent().getId());
+
+        Student student = app.getStudent();
+
+        StudentApplicationViewDto studentApplicationViewDto = null;
+        if (student != null) {
+            studentApplicationViewDto = new StudentApplicationViewDto(
+                    student.getId(),
+                    student.getFirstName(),
+                    student.getLastName(),
+                    student.getEmail(),
+                    student.getMajor(),
+                    String.valueOf(student.getYear()),
+                    fileBean.getCVByStudentId(student.getId())
+            );
+        }
+
+        User recruiter = app.getPosition().getUser();
+
+        CompanyApplicationViewDto companyApplicationViewDto = new CompanyApplicationViewDto(
+                recruiter.getId(),
+                recruiter.getFirstName(),
+                recruiter.getLastName(),
+                recruiter.getEmail(),
+                recruiter.getCompanyProfile() != null ? recruiter.getCompanyProfile().getName() : "Unknown Company"
+        );
+
         return new ApplicationViewDto(
                 app.getId(),
                 app.getStatus(),
                 app.getApplicationDate(),
                 app.getInterviewSummary(),
                 app.getFinalGrade(),
-                new ArrayList<MessageDto>(messageBean.copyMessagesToDtoList(app.getMessages())),
+                messageDtos,
                 positionTitle,
-                null,
-                null,
-                null
+                studentApplicationViewDto,
+                companyApplicationViewDto
         );
     }
 
@@ -202,7 +231,7 @@ public class ApplicationBean {
         ApplicationViewDto dto = createApplication(internshipId, studentId, null,
                 null, Status.PENDING, new Date(), new ArrayList<>());
 //        TODO
-        messageBean.createMessage(messageContent, new Date(), studentId, dto.getId());
+        messageBean.createMessage(messageContent, studentId, dto.getId());
     }
 
     public boolean hasStudentApplied(Long positionId, Long studentId) {

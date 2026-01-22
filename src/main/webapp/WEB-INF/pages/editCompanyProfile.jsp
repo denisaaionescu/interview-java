@@ -49,8 +49,8 @@
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" cssClass="cancel-btn" href="Profile?id=${profile.user.id}"/>
-                <t:button text="Save Changes" cssClass="submit-btn"/>
+                <t:button text="Cancel" href="Profile?id=${profile.user.id}"/>
+                <t:button text="Save Changes"/>
             </div>
         </form>
     </div>

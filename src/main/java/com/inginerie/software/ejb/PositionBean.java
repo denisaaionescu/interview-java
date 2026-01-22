@@ -178,52 +178,36 @@ public class PositionBean {
         }
     }
 
-    public List<PositionTableDto> findAllInFacultyPositions() {
-        LOG.info("=== findAllInFacultyPositions START ===");
+    public List<PositionProfileDto> getFacultyPositions() {
+        LOG.info("getFacultyPositions");
         try {
-            // First, get all approved positions
-            TypedQuery<Position> allQuery = entityManager.createQuery(
-                    "SELECT p FROM Position p WHERE p.status = :status ORDER BY p.applicationDeadline",
+            TypedQuery<Position> query = entityManager.createQuery(
+                    "SELECT p FROM Position p ORDER BY p.applicationDeadline",
                     Position.class);
-            allQuery.setParameter("status", Status.APPROVED);
-            List<Position> allPositions = allQuery.getResultList();
-            LOG.info("Total approved positions: " + allPositions.size());
+            List<Position> positions = query.getResultList();
 
-            // Filter manually for department representative positions
-            List<Position> inFacultyPositions = new ArrayList<>();
-            for (Position p : allPositions) {
-                LOG.info("Checking position: ID=" + p.getId() + ", Title=" + p.getTitle() +
-                        ", User=" + (p.getUser() != null ? p.getUser().getEmail() : "NULL"));
+            TypedQuery<Role> roleQuery = entityManager.createQuery(
+                    "SELECT r FROM Role r WHERE r.roleName = :roleName", Role.class);
+            roleQuery.setParameter("roleName", "DEPARTMENT_REPRESENTATIVE");
+            Role deptRepRole = roleQuery.getSingleResult();
 
-                if (p.getUser() != null) {
-                    String userEmail = p.getUser().getEmail();
+            List<PositionProfileDto> departmentPositions = new ArrayList<>();
 
-                    // Check if user has DEPARTMENT_REPRESENTATIVE role
-                    TypedQuery<Long> roleQuery = entityManager.createQuery(
-                            "SELECT COUNT(r) FROM Role r WHERE r.userEmail = :email AND r.roleName = :role",
-                            Long.class);
-                    roleQuery.setParameter("email", userEmail);
-                    roleQuery.setParameter("role", "DEPARTMENT_REPRESENTATIVE");
+            for (Position p : positions) {
+                LOG.info("Position ID: " + p.getId() + ", Title: " + p.getTitle());
 
-                    Long count = roleQuery.getSingleResult();
-                    LOG.info("  User " + userEmail + " has DEPARTMENT_REPRESENTATIVE role: " + (count > 0));
-
-                    if (count > 0) {
-                        inFacultyPositions.add(p);
-                        LOG.info("  -> Added to in-faculty positions!");
-                    }
+                if (p.getUser().getEmail().equals(deptRepRole.getUserEmail())) {
+                    departmentPositions.add(new PositionProfileDto(
+                            p.getId(),
+                            p.getTitle(),
+                            p.getApplicationDeadline(),
+                            p.getStatus()
+                    ));
                 }
             }
-
-            LOG.info("Found " + inFacultyPositions.size() + " in-faculty positions after filtering");
-
-            List<PositionTableDto> result = copyPositionsToDtoDetails(inFacultyPositions);
-            LOG.info("Returning " + result.size() + " DTOs");
-            LOG.info("=== findAllInFacultyPositions END ===");
-            return result;
+            return departmentPositions;
         } catch (Exception ex) {
-            LOG.severe("Error finding in-faculty positions: " + ex.getMessage());
-            ex.printStackTrace();
+            LOG.severe("Error finding faculty positions: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }

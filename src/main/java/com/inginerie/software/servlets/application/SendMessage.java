@@ -29,9 +29,8 @@ public class SendMessage extends HttpServlet {
             String content = request.getParameter("messageContent");
 
             Long userID = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
-            Date date = new Date();
 
-            messageBean.createMessage(content, date, userID, applicationId);
+            messageBean.createMessage(content, userID, applicationId);
 
             response.sendRedirect(request.getContextPath() + "/ViewApplication?id=" + applicationId);
 

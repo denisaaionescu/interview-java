@@ -27,6 +27,11 @@
                     <a href="${pageContext.request.contextPath}/ViewCompanies?page=1">Companies</a>
                 </li>
             </c:if>
+            <c:if test ="${!pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || !pageContext.request.isUserInRole('ADMIN')}">
+                <li class="nav-item">
+                    <a href="${pageContext.request.contextPath}/Settings">Settings</a>
+                </li>
+            </c:if>
         </ul>
     </div>
 
