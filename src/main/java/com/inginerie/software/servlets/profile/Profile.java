@@ -78,11 +78,9 @@ public class Profile extends HttpServlet {
                     LOG.info("User " + userId + " status changed to " + newStatus + " by " + userEmail);
 
                     if ("approve".equals(action)) {
-                        request.getSession().setAttribute("flashMessage", "Company profile has been successfully approved!");
-                        request.getSession().setAttribute("flashType", "success");
+                        request.getSession().setAttribute("message", "INFO:Company profile has been successfully approved!");
                     } else {
-                        request.getSession().setAttribute("flashMessage", "Company profile has been rejected.");
-                        request.getSession().setAttribute("flashType", "warning");
+                        request.getSession().setAttribute("message", "INFO:Company profile has been rejected.");
                     }
 
                     response.sendRedirect(request.getContextPath() + "/Profile?id=" + userId);

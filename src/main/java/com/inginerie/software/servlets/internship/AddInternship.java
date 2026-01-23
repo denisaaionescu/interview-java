@@ -62,7 +62,8 @@ public class AddInternship extends HttpServlet {
             request.getRequestDispatcher("/WEB-INF/pages/addInternship.jsp").forward(request, response);
             return;
         }
-        request.getSession().setAttribute("message", "Internship position created successfully.");
+
+        request.getSession().setAttribute("message", "INFO:Internship position created successfully.");
         response.sendRedirect(request.getContextPath() + "/ViewInternships");
     }
 }

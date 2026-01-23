@@ -1,41 +1,6 @@
-<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/tags/navbar.css">
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<script>
-    var contextRoot = "${pageContext.request.contextPath}";
-    var wsUrl = "ws://" + window.location.host + contextRoot + "/ws/admin-notifications";
-
-    const socket = new WebSocket(wsUrl);
-
-    socket.onmessage = function(event) {
-        const mesajPrimit = event.data;
-        Swal.fire({
-            title: 'Notificare Noua!',
-            text: mesajPrimit,
-            icon: 'info',
-            timer: 60000,
-            timerProgressBar: true,
-            showConfirmButton: true,
-            confirmButtonText: 'Am inteles',
-            position: 'center',
-            customClass: {
-                popup: 'glass-popup',
-                title: 'glass-title',
-                htmlContainer: 'glass-text',
-                confirmButton: 'glass-button'
-            },
-            backdrop: true,
-            allowOutsideClick: false
-        });
-    };
-
-    socket.onopen = function() { console.log("Conectat la sistemul de notificări."); };
-</script>
 
 <nav class="navbar">
     <div class="navbar-container">
@@ -94,29 +59,3 @@
         </div>
     </div>
 </nav>
-
-<c:if test="${not empty sessionScope.flashMessage}">
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                title: '${sessionScope.flashType == "success" ? "Success!" : "Notice"}',
-                text: '${sessionScope.flashMessage}',
-                icon: '${sessionScope.flashType}',
-
-                customClass: {
-                    popup: 'glass-popup',
-                    title: 'glass-title',
-                    htmlContainer: 'glass-text',
-                    confirmButton: 'glass-button'
-                },
-                buttonsStyling: false,
-                background: 'transparent',
-                backdrop: `rgba(0,0,0,0.6)`,
-                confirmButtonText: 'OK'
-            });
-        });
-    </script>
-
-    <c:remove var="flashMessage" scope="session" />
-    <c:remove var="flashType" scope="session" />
-</c:if>

@@ -9,6 +9,7 @@ import com.inginerie.software.common.position.PositionListViewDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.position.PositionViewDto;
+import com.inginerie.software.endpoints.AdminNotificationEndpoint;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -105,6 +106,8 @@ public class PositionBean {
             user.getPositions().add(position);
 
             entityManager.persist(position);
+
+            AdminNotificationEndpoint.broadcast("INFO:Un nou internship a fost adăugat: " + title);
 
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -336,7 +339,7 @@ public class PositionBean {
 
     //======================Used in ViewInternship servlet========================//
     public PositionViewDto getViewInternshipDetails(Long positionId, Long currentUserId, String userRole) {
-        LOG.info("getViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
+        LOG.info("dagetViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
         try {
             Position position = entityManager.find(Position.class, positionId);
             if (position == null) {
