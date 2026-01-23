@@ -39,10 +39,9 @@
 
         <div class="profile-picture-wrapper">
             <span class="profile-initial">
-               ${user.firstName.charAt(0)}
-                M
+               ${sessionUser.firstName.charAt(0)}
             </span>
-            <img src="${pageContext.request.contextPath}/UserPhoto?id=${user.id}"
+            <img src="${pageContext.request.contextPath}/UserPhoto?id=${sessionUser.id}"
                  class="profile-picture"
                  alt="Profile"
                  onerror="this.style.opacity='0';"
@@ -52,7 +51,7 @@
         <div class="profile-dropdown">
             <c:if test="${!pageContext.request.isUserInRole('ADMIN')}">
                 <a class="dropdown-btn profile-link" href="${pageContext.request.contextPath}/Profile">
-                        ${user.firstName} ${user.lastName}
+                    ${sessionUser.firstName} ${sessionUser.lastName}
                 </a>
             </c:if>
             <a class="dropdown-btn logout-btn" href="${pageContext.request.contextPath}/Logout">
