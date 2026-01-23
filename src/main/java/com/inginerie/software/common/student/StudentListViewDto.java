@@ -1,35 +1,27 @@
 package com.inginerie.software.common.student;
 
-import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.pagination.Pagination;
 
 import java.util.List;
 
 public class StudentListViewDto {
     private final List<StudentTableDto> students;
-    private final int currentPage;
-    private final int totalPages;
-    private final int studentsCount;
+    private Pagination pagination;
 
-    public StudentListViewDto(List<StudentTableDto> students, int currentPage, int totalPages, int studentsCount) {
+    public StudentListViewDto(List<StudentTableDto> students, Pagination pagination) {
         this.students = students;
-        this.currentPage = currentPage;
-        this.totalPages = totalPages;
-        this.studentsCount = studentsCount;
+        this.pagination = pagination;
     }
 
     public List<StudentTableDto> getStudents() {
         return students;
     }
 
-    public int getCurrentPage() {
-        return currentPage;
+    public void setPagination(Pagination pagination) {
+        this.pagination = pagination;
     }
 
-    public int getTotalPages() {
-        return totalPages;
-    }
-
-    public int getStudentsCount() {
-        return studentsCount;
+    public Pagination getPagination() {
+        return pagination;
     }
 }

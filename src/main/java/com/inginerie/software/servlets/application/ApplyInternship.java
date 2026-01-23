@@ -3,6 +3,7 @@ package com.inginerie.software.servlets.application;
 import com.inginerie.software.common.student.StudentProfileDto;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.*;
+import jakarta.ejb.EJBException;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -13,7 +14,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.logging.Logger;
 
 @WebServlet(name = "ApplyInternship", value = "/ApplyInternship")
@@ -27,12 +27,6 @@ public class ApplyInternship extends HttpServlet {
 
     @Inject
     ApplicationBean applicationBean;
-
-    @Inject
-    FileBean fileBean;
-
-    @Inject
-    PositionBean positionBean;
 
     private static final Logger LOG = Logger.getLogger(ApplyInternship.class.getName());
 
@@ -57,45 +51,19 @@ public class ApplyInternship extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        Long internshipId = Long.parseLong(request.getParameter("internshipId"));
         // Get form parameters from multipart request
-        String email = request.getParameter("email");
-        Long studentId = userBean.getUserIdByEmail(email);
-        StudentProfileDto student = studentBean.findStudentById(studentId);
-
-        // Check if student has already applied to this internship
-        if (applicationBean.hasStudentApplied(internshipId, studentId)) {
-            LOG.warning("Student with ID " + studentId + " has already applied to internship " + internshipId);
-            response.sendRedirect(request.getContextPath() + "/Internships");
-            return;
-        }
-
-
-        // Handle CV file upload
+        Long internshipId = Long.parseLong(request.getParameter("internshipId"));
+        String studentEmail = request.getParameter("email");
         Part cvPart = request.getPart("cvFile");
-        if (cvPart != null && cvPart.getSize() > 0) {
-            LOG.info("Processing CV upload for user email: " + email);
 
-            String cvContentType = cvPart.getContentType();
-            String fileName = cvPart.getSubmittedFileName();
-
-            try (InputStream fileContent = cvPart.getInputStream()) {
-                byte[] cvBytes = fileContent.readAllBytes();
-                fileBean.uploadStudentCV(studentId, fileName, cvContentType, cvBytes);
-                LOG.info("CV uploaded successfully for user email: " + email);
-            } catch (Exception e) {
-                LOG.severe("Error uploading CV: " + e.getMessage());
-                throw new ServletException("Error uploading CV", e);
-            }
-        }
-
-        // Get the message content from the form
         String messageContent = request.getParameter("messageContent");
 
-        // Create application with message
-        applicationBean.createApplicationWithMessage(internshipId, studentId, messageContent);
-
-
+        try {
+            applicationBean.createApplicationWithMessage(internshipId, studentEmail, messageContent, cvPart);
+        } catch (EJBException e) {
+            LOG.severe("Error applying for internship: " + e.getMessage());
+            request.getSession().setAttribute("message", "Error applying for internship: " + e.getMessage());
+        }
         response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + internshipId);
     }
 }

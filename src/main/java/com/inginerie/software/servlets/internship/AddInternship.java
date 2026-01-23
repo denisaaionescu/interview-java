@@ -50,9 +50,13 @@ public class AddInternship extends HttpServlet {
         Long userId = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
 
         Status status = request.isUserInRole("DEPARTMENT_REPRESENTATIVE") ? Status.APPROVED : Status.PENDING;
-
-        positionBean.createPosition(title, description, requirements, numberOfPositions, applicationDeadline, userId, status);
-
-        response.sendRedirect(request.getContextPath() + "/ViewInternships");
+        try {
+            positionBean.createPosition(title, description, requirements, numberOfPositions, applicationDeadline, userId, status);
+        } catch (Exception e) {
+            request.setAttribute("message", "Error creating internship position: " + e.getMessage());
+            request.getRequestDispatcher("/WEB-INF/pages/addInternship.jsp").forward(request, response);
+            return;
+        }
+        response.sendRedirect(request.getContextPath() + "/ViewInternships?success=true");
     }
 }

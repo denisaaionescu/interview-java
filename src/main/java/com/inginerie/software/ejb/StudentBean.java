@@ -3,6 +3,8 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.*;
 
 import com.inginerie.software.common.application.ApplicationProfileDto;
+import com.inginerie.software.common.pagination.ItemsPerPage;
+import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.student.*;
 import com.inginerie.software.entities.Application;
@@ -48,6 +50,9 @@ public class StudentBean {
 
     @Inject
     ApplicationBean applicationBean;
+
+    @Inject
+    HelperBean helperBean;
 
     @Inject
     PositionBean positionBean;
@@ -382,6 +387,12 @@ public class StudentBean {
 
                 // Expected columns: FirstName, LastName, Email, Password Hash, major, Year
 
+                int year = getCellValueAsInt(row.getCell(5));
+                if (year != 2 && year != 3) {
+                    LOG.warning("Skipping student with invalid year: " + getCellValueAsString(row.getCell(2)));
+                    continue;
+                }
+
                 StudentInputDto student = new StudentInputDto(
                         null,
                         getCellValueAsString(row.getCell(0)),
@@ -389,7 +400,7 @@ public class StudentBean {
                         getCellValueAsString(row.getCell(2)),
                         getCellValueAsString(row.getCell(3)),
                         getCellValueAsString(row.getCell(4)),
-                        getCellValueAsInt(row.getCell(5))
+                        year
                 );
 
                 // Validate required fields
@@ -400,7 +411,7 @@ public class StudentBean {
                 }
             }
 
-        } finally {
+        }finally {
             if (workbook != null) {
                 workbook.close();
             }
@@ -601,13 +612,11 @@ public class StudentBean {
     }
 
 
-    public List<StudentTableDto> getSortedStudentList(int currentPage, int studentsOnPage) {
+    public List<StudentTableDto> getSortedStudentList() {
         List<StudentTableDto> students = new ArrayList<>();
         try {
             TypedQuery<Student> typedQuery =
                     entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
-            typedQuery.setFirstResult((currentPage - 1) * studentsOnPage);
-            typedQuery.setMaxResults(studentsOnPage);
             List<Student> studentsFromDB = typedQuery.getResultList();
 
             for (Student s : studentsFromDB) {
@@ -638,23 +647,46 @@ public class StudentBean {
         return students;
     }
 
-    public StudentListViewDto getStudentListView(int firstPage, int studentsOnPage, int currentPage) {
-        int studentCount = countAllStudents();
-        int totalPages = (int) Math.ceil((float) studentCount / studentsOnPage);
+    public List<StudentTableDto> filteredStudentsByInternshipStatus(List<StudentTableDto> initialList, String internshipStatus) {
+        LOG.info("filteredStudentsByInternshipStatus");
+        List<StudentTableDto> filteredList = new ArrayList<>();
+        try {
+            if (internshipStatus == null || internshipStatus.isEmpty()) {
+                return initialList;
+            }
 
-        if (totalPages <= 0) {
-            currentPage = firstPage;
-        } else {
-            currentPage = Math.clamp(currentPage, firstPage, totalPages);
+            for (StudentTableDto student : initialList) {
+                if (internshipStatus.equals("assigned") && student.isHasInternship()) {
+                    filteredList.add(student);
+                } else if (internshipStatus.equals("unassigned") && !student.isHasInternship()) {
+                    filteredList.add(student);
+                }
+            }
+        } catch (Exception ex) {
+            throw new EJBException(ex);
         }
+        return filteredList;
+    }
 
-        List<StudentTableDto> students = getSortedStudentList(currentPage, studentsOnPage);
+    public StudentListViewDto getStudentListView(int currentPage, String searchValue, String internshipStatus) {
+
+//        get all students
+        List<StudentTableDto> students = getSortedStudentList();
+
+//        sort
+        List<String> fieldsToSearch = List.of("firstName", "lastName", "major");
+        List<StudentTableDto> filteredStudents = helperBean.getFilteredList(students, fieldsToSearch, searchValue);
+        List<StudentTableDto> filteredStudentsByInternshipStatus = filteredStudentsByInternshipStatus(filteredStudents, internshipStatus);
+
+//        paginate
+        List<StudentTableDto> paginatedStudents = helperBean.getPaginatedList(filteredStudentsByInternshipStatus, currentPage, ItemsPerPage.STUDENTS_ON_PAGE);
 
         return new StudentListViewDto(
-                students,
-                currentPage,
-                totalPages,
-                studentCount
+                paginatedStudents,
+                new Pagination(
+                        currentPage,
+                        helperBean.calculateTotalPages(filteredStudentsByInternshipStatus.size(), ItemsPerPage.STUDENTS_ON_PAGE)
+                )
         );
     }
 }
