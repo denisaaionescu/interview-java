@@ -6,6 +6,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Logger;
 
 @Stateless
@@ -30,5 +32,25 @@ public class RoleBean {
         query.setParameter("email", userEmail);
         Role role = query.getResultStream().findFirst().orElse(null);
         return role != null ? role.getRoleName() : "none";
+    }
+
+    public boolean canUserEditOtherProfiles(String userEmail) {
+        String role = getRoleByEmail(userEmail);
+
+        List<String> privilegedRoles = Arrays.asList("ADMIN", "DEPARTMENT_REPRESENTATIVE");
+
+        return privilegedRoles.contains(role);
+    }
+
+    public void updateRoleEmail(String oldEmail, String newEmail) {
+        if (oldEmail.equalsIgnoreCase(newEmail)) {
+            return;
+        }
+
+        entityManager.createQuery(
+                        "UPDATE Role r SET r.userEmail = :newEmail WHERE r.userEmail = :oldEmail")
+                .setParameter("newEmail", newEmail)
+                .setParameter("oldEmail", oldEmail)
+                .executeUpdate();
     }
 }
