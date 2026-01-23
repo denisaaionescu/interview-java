@@ -95,8 +95,7 @@
                             value="${internship.company.representativeEmail}"
                             href="mailto:${internship.company.representativeEmail}"/>
                     <%--Only students can apply to internships--%>
-<%--                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">--%>
-                    <c:if test="${pageContext.request.isUserInRole('STUDENT')}">
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">
                         <s:sidebarButton
                                 text="Apply Now"
                                 type="link"
