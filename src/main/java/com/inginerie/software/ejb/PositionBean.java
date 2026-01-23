@@ -32,6 +32,9 @@ public class PositionBean {
     @PersistenceContext
     EntityManager entityManager;
 
+    @Inject
+    SettingBean settingBean;
+
     public List<PositionProfileDto> findAllPositions() {
         try {
             TypedQuery<Position> query = entityManager.createQuery(
@@ -84,6 +87,11 @@ public class PositionBean {
     public void createPosition(String title, String description,
                                String requirements, Integer availableSlots, Date applicationDeadline, Long userId, Status status) {
         try {
+
+            //final deadline check
+            if(applicationDeadline.after(settingBean.getFinalDeadlineSetting())){
+                throw new Exception("Application deadline cannot be before final deadline: " + settingBean.getFinalDeadlineSetting());
+            }
             Position position = new Position();
             position.setStatus(status);
             position.setTitle(title);
