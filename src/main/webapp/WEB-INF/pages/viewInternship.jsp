@@ -95,7 +95,9 @@
                             value="${internship.company.representativeEmail}"
                             href="mailto:${internship.company.representativeEmail}"/>
                     <%--Only students can apply to internships--%>
-                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && now.time < internship.applicationDeadline.time}">
+                    <fmt:formatDate var="todayDate" value="${now}" pattern="yyyyMMdd"/>
+                    <fmt:formatDate var="deadlineDate" value="${internship.applicationDeadline}" pattern="yyyyMMdd"/>
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && todayDate <= deadlineDate}">
                         <s:sidebarButton
                                 text="Apply Now"
                                 type="link"
