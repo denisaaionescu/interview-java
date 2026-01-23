@@ -387,6 +387,12 @@ public class StudentBean {
 
                 // Expected columns: FirstName, LastName, Email, Password Hash, major, Year
 
+                int year = getCellValueAsInt(row.getCell(5));
+                if (year != 2 && year != 3) {
+                    LOG.warning("Skipping student with invalid year: " + getCellValueAsString(row.getCell(2)));
+                    continue;
+                }
+
                 StudentInputDto student = new StudentInputDto(
                         null,
                         getCellValueAsString(row.getCell(0)),
@@ -394,7 +400,7 @@ public class StudentBean {
                         getCellValueAsString(row.getCell(2)),
                         getCellValueAsString(row.getCell(3)),
                         getCellValueAsString(row.getCell(4)),
-                        getCellValueAsInt(row.getCell(5))
+                        year
                 );
 
                 // Validate required fields
@@ -405,7 +411,7 @@ public class StudentBean {
                 }
             }
 
-        } finally {
+        }finally {
             if (workbook != null) {
                 workbook.close();
             }
