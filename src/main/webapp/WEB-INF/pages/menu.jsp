@@ -8,35 +8,37 @@
 </c:if>
 
 <c:if test="${pageContext.request.isUserInRole('ADMIN')}">
-<script>
-    // WebSocket pentru notificari admin
-    var contextRoot = "${pageContext.request.contextPath}";
-    var wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    var wsUrl = wsProtocol + window.location.host + contextRoot + "/ws/admin-notifications";
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    console.log("Admin: conectare la " + wsUrl);
+    <script>
+        // 2. Conectarea la WebSocket (Rămâne neschimbată, ea asigură comunicarea cu colegii)
+        var contextRoot = "${pageContext.request.contextPath}";
+        var wsUrl = "ws://" + window.location.host + contextRoot + "/ws/admin-notifications";
 
-    const socket = new WebSocket(wsUrl);
+        const socket = new WebSocket(wsUrl);
 
-    socket.onmessage = function(event) {
-        const message = event.data;
+        // 3. Când vine mesajul de la server...
+        socket.onmessage = function(event) {
+            const mesajPrimit = event.data;
 
-        Toastify({
-            text: message,
-            duration: 60000,
-            close: true,
-            gravity: "top",
-            position: "right",
-            stopOnFocus: true,
-            style: {
-                background: "linear-gradient(to right, #00b09b, #96c93d)",
-            }
-        }).showToast();
-    };
+            // ... Afișăm fereastra mare cu SweetAlert2
+            Swal.fire({
+                title: 'Notificare Noua!',
+                text: mesajPrimit,
+                icon: 'info',               // Poate fi 'success', 'error', 'warning', 'info'
+                timer: 60000,               // Dispare singur după 1 minut (60000 ms)
+                timerProgressBar: true,     // Arată o bară de progres jos
+                showConfirmButton: true,    // Buton de "OK"
+                confirmButtonText: 'Am inteles',
+                position: 'center',         // Apare pe mijloc (sau 'top-end' pt colț)
+                backdrop: true,             // Întunecă fundalul ca să iasă în evidență
+                allowOutsideClick: false    // Nu o poți închide dând click aiurea, trebuie să vezi mesajul
+            });
+        };
 
-    socket.onopen = function() { console.log("Admin conectat la notificari!"); };
-    socket.onerror = function(err) { console.error("Eroare WebSocket:", err); };
-</script>
+        socket.onopen = function() { console.log("Conectat la sistemul de notificări."); };
+    </script>
+
 </c:if>
 <nav class="navbar">
     <div class="navbar-container">
