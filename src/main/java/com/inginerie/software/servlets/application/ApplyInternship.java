@@ -14,7 +14,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.logging.Logger;
 
 @WebServlet(name = "ApplyInternship", value = "/ApplyInternship")
@@ -28,10 +27,6 @@ public class ApplyInternship extends HttpServlet {
 
     @Inject
     ApplicationBean applicationBean;
-
-    @Inject
-    FileBean fileBean;
-
 
     private static final Logger LOG = Logger.getLogger(ApplyInternship.class.getName());
 
@@ -64,15 +59,11 @@ public class ApplyInternship extends HttpServlet {
         String messageContent = request.getParameter("messageContent");
 
         try {
-
+            applicationBean.createApplicationWithMessage(internshipId, studentEmail, messageContent, cvPart);
         } catch (EJBException e) {
             LOG.severe("Error applying for internship: " + e.getMessage());
-            response.sendRedirect(request.getContextPath() + "/Internships?message= " + e.getMessage());
-            return;
+            request.getSession().setAttribute("message", "Error applying for internship: " + e.getMessage());
         }
-
-        applicationBean.createApplicationWithMessage(internshipId, studentEmail, messageContent, cvPart);
-
         response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + internshipId);
     }
 }
