@@ -77,6 +77,14 @@ public class Profile extends HttpServlet {
                     userBean.updateUserStatus(userId, newStatus);
                     LOG.info("User " + userId + " status changed to " + newStatus + " by " + userEmail);
 
+                    if ("approve".equals(action)) {
+                        request.getSession().setAttribute("flashMessage", "Company profile has been successfully approved!");
+                        request.getSession().setAttribute("flashType", "success");
+                    } else {
+                        request.getSession().setAttribute("flashMessage", "Company profile has been rejected.");
+                        request.getSession().setAttribute("flashType", "warning");
+                    }
+
                     response.sendRedirect(request.getContextPath() + "/Profile?id=" + userId);
                     return;
                 } catch (NumberFormatException e) {

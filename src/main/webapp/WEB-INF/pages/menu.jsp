@@ -2,44 +2,41 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/tags/navbar.css">
-<c:if test="${pageContext.request.isUserInRole('ADMIN')}">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-</c:if>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<c:if test="${pageContext.request.isUserInRole('ADMIN')}">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    var contextRoot = "${pageContext.request.contextPath}";
+    var wsUrl = "ws://" + window.location.host + contextRoot + "/ws/admin-notifications";
 
-    <script>
-        // 2. Conectarea la WebSocket (Rămâne neschimbată, ea asigură comunicarea cu colegii)
-        var contextRoot = "${pageContext.request.contextPath}";
-        var wsUrl = "ws://" + window.location.host + contextRoot + "/ws/admin-notifications";
+    const socket = new WebSocket(wsUrl);
 
-        const socket = new WebSocket(wsUrl);
+    socket.onmessage = function(event) {
+        const mesajPrimit = event.data;
+        Swal.fire({
+            title: 'Notificare Noua!',
+            text: mesajPrimit,
+            icon: 'info',
+            timer: 60000,
+            timerProgressBar: true,
+            showConfirmButton: true,
+            confirmButtonText: 'Am inteles',
+            position: 'center',
+            customClass: {
+                popup: 'glass-popup',
+                title: 'glass-title',
+                htmlContainer: 'glass-text',
+                confirmButton: 'glass-button'
+            },
+            backdrop: true,
+            allowOutsideClick: false
+        });
+    };
 
-        // 3. Când vine mesajul de la server...
-        socket.onmessage = function(event) {
-            const mesajPrimit = event.data;
+    socket.onopen = function() { console.log("Conectat la sistemul de notificări."); };
+</script>
 
-            // ... Afișăm fereastra mare cu SweetAlert2
-            Swal.fire({
-                title: 'Notificare Noua!',
-                text: mesajPrimit,
-                icon: 'info',               // Poate fi 'success', 'error', 'warning', 'info'
-                timer: 60000,               // Dispare singur după 1 minut (60000 ms)
-                timerProgressBar: true,     // Arată o bară de progres jos
-                showConfirmButton: true,    // Buton de "OK"
-                confirmButtonText: 'Am inteles',
-                position: 'center',         // Apare pe mijloc (sau 'top-end' pt colț)
-                backdrop: true,             // Întunecă fundalul ca să iasă în evidență
-                allowOutsideClick: false    // Nu o poți închide dând click aiurea, trebuie să vezi mesajul
-            });
-        };
-
-        socket.onopen = function() { console.log("Conectat la sistemul de notificări."); };
-    </script>
-
-</c:if>
 <nav class="navbar">
     <div class="navbar-container">
         <a href="${pageContext.request.contextPath}/">
@@ -73,11 +70,9 @@
     </div>
 
     <div class="profile-container">
-
         <div class="profile-picture-wrapper">
             <span class="profile-initial">
-               ${user.firstName.charAt(0)}
-                M
+               ${user.firstName.charAt(0)}M
             </span>
             <img src="${pageContext.request.contextPath}/UserPhoto?id=${user.id}"
                  class="profile-picture"
@@ -98,3 +93,29 @@
         </div>
     </div>
 </nav>
+
+<c:if test="${not empty sessionScope.flashMessage}">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                title: '${sessionScope.flashType == "success" ? "Success!" : "Notice"}',
+                text: '${sessionScope.flashMessage}',
+                icon: '${sessionScope.flashType}',
+
+                customClass: {
+                    popup: 'glass-popup',
+                    title: 'glass-title',
+                    htmlContainer: 'glass-text',
+                    confirmButton: 'glass-button'
+                },
+                buttonsStyling: false,
+                background: 'transparent',
+                backdrop: `rgba(0,0,0,0.6)`,
+                confirmButtonText: 'OK'
+            });
+        });
+    </script>
+
+    <c:remove var="flashMessage" scope="session" />
+    <c:remove var="flashType" scope="session" />
+</c:if>

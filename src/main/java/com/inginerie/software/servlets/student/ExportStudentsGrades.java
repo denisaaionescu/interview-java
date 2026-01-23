@@ -2,6 +2,7 @@ package com.inginerie.software.servlets.student;
 
 import com.inginerie.software.common.student.ExportGradesDto;
 import com.inginerie.software.ejb.StudentBean;
+import com.inginerie.software.endpoints.AdminNotificationEndpoint;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -66,6 +67,7 @@ public class ExportStudentsGrades extends HttpServlet {
                 sheet.autoSizeColumn(i);
             }
 
+            AdminNotificationEndpoint.broadcast("Export studenti realizat cu succes! Fisierul contine " + exportGradesDtoList.size() + " studenti.");
             workbook.write(out);
             out.flush();
         } catch (Exception e) {
