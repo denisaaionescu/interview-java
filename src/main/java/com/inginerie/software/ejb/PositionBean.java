@@ -505,7 +505,7 @@ public class PositionBean {
                 paginatedPositions,
                 new Pagination(
                         currentPage,
-                        (int) Math.ceil((double) filteredPositions.size() / ItemsPerPage.POSITIONS_ON_PAGE)
+                        helperBean.calculateTotalPages(filteredPositions.size(), ItemsPerPage.POSITIONS_ON_PAGE)
                 )
         );
     }

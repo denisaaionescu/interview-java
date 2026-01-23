@@ -8,7 +8,6 @@ function performSearch() {
     const searchValue = searchInput.value;
     const urlParams = new URLSearchParams(window.location.search);
 
-    // Folosim 'search' pentru a fi compatibili cu ${param.search}
     urlParams.set('searchValue', searchValue);
     urlParams.set('page', '1');
 

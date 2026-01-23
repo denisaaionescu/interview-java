@@ -166,7 +166,7 @@ public class CompanyBean {
                 paginatedCompanies,
                 new Pagination(
                         currentPage,
-                        (int) Math.ceil((float) filteredCompanies.size() / ItemsPerPage.COMPANIES_ON_PAGE)
+                        helperBean.calculateTotalPages(filteredCompanies.size(), ItemsPerPage.COMPANIES_ON_PAGE)
                 )
         );
     }

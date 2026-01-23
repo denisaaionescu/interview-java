@@ -20,23 +20,25 @@
             <span class="filter-label">Filter by internship status:</span>
             <div class="filter-row">
                 <div class="filter-buttons-group">
-                    <div class="filter-buttons-group">
-                        <button type="button"
-                                class="filter-btn ${empty param.internshipStatus ? 'active' : ''}"
-                                onclick="applyFilter('all')">All</button>
-                        <button type="button"
-                                class="filter-btn ${param.internshipStatus == 'assigned' ? 'active' : ''}"
-                                onclick="applyFilter('assigned')">Assigned</button>
-                        <button type="button"
-                                class="filter-btn ${param.internshipStatus == 'unassigned' ? 'active' : ''}"
-                                onclick="applyFilter('unassigned')">Unassigned</button>
-                    </div>
+                    <button type="button"
+                            class="filter-btn ${empty param.internshipStatus ? 'active' : ''}"
+                            onclick="applyFilter('all')">All
+                    </button>
+                    <button type="button"
+                            class="filter-btn ${param.internshipStatus == 'assigned' ? 'active' : ''}"
+                            onclick="applyFilter('assigned')">Assigned
+                    </button>
+                    <button type="button"
+                            class="filter-btn ${param.internshipStatus == 'unassigned' ? 'active' : ''}"
+                            onclick="applyFilter('unassigned')">Unassigned
+                    </button>
                 </div>
                 <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <div class="buttons-group">
-                        <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
+                        <form action="${pageContext.request.contextPath}/ImportStudents" method="POST"
+                              enctype="multipart/form-data"
                               class="import-form">
-                            <t:button text="Import Students" icon="import" targetId="excel-upload" />
+                            <t:button text="Import Students" icon="import" targetId="excel-upload"/>
                             <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
                                    onchange="this.form.submit()" style="display: none;">
                         </form>
@@ -72,7 +74,8 @@
             </c:forEach>
         </div>
 
-        <t:paginationButtons currentPage="${studentListView.pagination.currentPage}" totalPages="${studentListView.pagination.totalPages}"/>
+        <t:paginationButtons currentPage="${studentListView.pagination.currentPage}"
+                             totalPages="${studentListView.pagination.totalPages}"/>
 
     </div>
 

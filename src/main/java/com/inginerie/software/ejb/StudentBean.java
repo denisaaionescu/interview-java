@@ -679,7 +679,7 @@ public class StudentBean {
                 paginatedStudents,
                 new Pagination(
                         currentPage,
-                        (int) Math.ceil((float) filteredStudentsByInternshipStatus.size() / ItemsPerPage.STUDENTS_ON_PAGE)
+                        helperBean.calculateTotalPages(filteredStudentsByInternshipStatus.size(), ItemsPerPage.STUDENTS_ON_PAGE)
                 )
         );
     }

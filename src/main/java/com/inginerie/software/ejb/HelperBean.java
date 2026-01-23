@@ -1,7 +1,6 @@
 package com.inginerie.software.ejb;
 
 import jakarta.ejb.Stateless;
-import org.apache.poi.ss.formula.functions.T;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -74,6 +73,10 @@ public class HelperBean {
     public <T> List<T> getPaginatedList(List<T> fullList, int currentPage, int itemsPerPage) {
         LOG.info("Paginating list for page " + currentPage + " with " + itemsPerPage + " items per page.");
 
+        if (currentPage < 1) {
+            currentPage = 1;
+        }
+
         int fromIndex = (currentPage - 1) * itemsPerPage;
         if (fromIndex >= fullList.size()) {
             return new ArrayList<>();
@@ -81,5 +84,12 @@ public class HelperBean {
 
         int toIndex = Math.min(fromIndex + itemsPerPage, fullList.size());
         return fullList.subList(fromIndex, toIndex);
+    }
+
+    public int calculateTotalPages(int totalItems, int itemsPerPage) {
+        if (itemsPerPage <= 0) {
+            throw new IllegalArgumentException("Items per page must be greater than zero.");
+        }
+        return Math.max(1, (int) Math.ceil((double) totalItems / itemsPerPage));
     }
 }
