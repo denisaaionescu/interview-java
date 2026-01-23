@@ -20,6 +20,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.logging.Logger;
 
 @Stateless
@@ -277,5 +278,39 @@ public class ApplicationBean {
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
+    }
+
+    public void updateApplicationStatus(String applicationId, Status newStatus, String interviewSummary) {
+
+        Long appId;
+        try {
+            appId = Long.parseLong(applicationId);
+        } catch (NumberFormatException e) {
+            throw new EJBException(e);
+        }
+
+        Application app = entityManager.find(Application.class, appId);
+
+        if (app == null) {
+            throw new EJBException("Application not found with ID: " + applicationId);
+        }
+
+        if(newStatus == Status.APPROVED){
+            Position position = app.getPosition();
+            position.setAvailableSlots(position.getAvailableSlots() -1);
+            entityManager.merge(position);
+            //unenroll other applications for the same student
+            List<Application> applications = app.getStudent().getApplications();
+            for (Application application : applications) {
+                if(!Objects.equals(application.getId(), app.getId())){
+                    entityManager.remove(application);
+                    entityManager.flush();
+                }
+            }
+         }
+        app.setStatus(newStatus);
+        app.setInterviewSummary(interviewSummary);
+        entityManager.merge(app);
+        entityManager.flush();
     }
 }
