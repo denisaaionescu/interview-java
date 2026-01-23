@@ -19,9 +19,6 @@ public class ViewInternships extends HttpServlet {
 
     private static final Logger LOG = Logger.getLogger(ViewInternships.class.getName());
 
-    private static final int POSITIONS_ON_PAGE = 10;
-    private static final int FIRST_PAGE = 1;
-
     @Inject
     private PositionBean positionBean;
 
@@ -37,16 +34,8 @@ public class ViewInternships extends HttpServlet {
             request.setAttribute("message", "Internship position created successfully.");
         }
 
+        String searchValue = request.getParameter("searchValue");
         String page = request.getParameter("page");
-        int currentPage = FIRST_PAGE;
-
-        if (page != null && !page.isEmpty()) {
-            try {
-                currentPage = Integer.parseInt(page);
-            } catch (NumberFormatException e) {
-                currentPage = FIRST_PAGE;
-            }
-        }
 
         Long companyUserId = null;
 
@@ -57,7 +46,8 @@ public class ViewInternships extends HttpServlet {
             }
         }
 
-        PositionListViewDto positionListView = positionBean.getPositionListView(FIRST_PAGE, POSITIONS_ON_PAGE, currentPage, companyUserId);
+        Integer currentPage = Integer.parseInt(page);
+        PositionListViewDto positionListView = positionBean.getPositionListView(currentPage, companyUserId, searchValue);
 
         request.setAttribute("positionListView", positionListView);
         request.getRequestDispatcher("/WEB-INF/pages/internships.jsp").forward(request, response);

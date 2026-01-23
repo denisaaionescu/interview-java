@@ -3,14 +3,11 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <t:pageTemplateWithMenu cssFilename="students">
-    <script src="${pageContext.request.contextPath}/scripts/search-students.js"></script>
+    <script src="${pageContext.request.contextPath}/scripts/students.js"></script>
 
     <div class="table-wrapper">
         <div class="actions-container">
-            <div class="search-box">
-                <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
-                <input type="text" id="student-search" placeholder="Search by student name..." autocomplete="off">
-            </div>
+            <t:searchBox placeholder="Search students by name or major..." searchValue="${param.searchValue}"/>
             <c:if test="${pageContext.request.isUserInRole('ADMIN')||pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <form method="POST" action="${pageContext.request.contextPath}/ViewStudents" class="delete-form">
                     <input type="hidden" name="action" value="deleteAll">
@@ -23,15 +20,25 @@
             <span class="filter-label">Filter by internship status:</span>
             <div class="filter-row">
                 <div class="filter-buttons-group">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="true">Assigned</button>
-                    <button class="filter-btn" data-filter="false">Unassigned</button>
+                    <button type="button"
+                            class="filter-btn ${empty param.internshipStatus ? 'active' : ''}"
+                            onclick="applyFilter('all')">All
+                    </button>
+                    <button type="button"
+                            class="filter-btn ${param.internshipStatus == 'assigned' ? 'active' : ''}"
+                            onclick="applyFilter('assigned')">Assigned
+                    </button>
+                    <button type="button"
+                            class="filter-btn ${param.internshipStatus == 'unassigned' ? 'active' : ''}"
+                            onclick="applyFilter('unassigned')">Unassigned
+                    </button>
                 </div>
                 <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <div class="buttons-group">
-                        <form action="${pageContext.request.contextPath}/ImportStudents" method="POST" enctype="multipart/form-data"
+                        <form action="${pageContext.request.contextPath}/ImportStudents" method="POST"
+                              enctype="multipart/form-data"
                               class="import-form">
-                            <t:button text="Import Students" icon="import" targetId="excel-upload" />
+                            <t:button text="Import Students" icon="import" targetId="excel-upload"/>
                             <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
                                    onchange="this.form.submit()" style="display: none;">
                         </form>
@@ -67,7 +74,8 @@
             </c:forEach>
         </div>
 
-        <t:paginationButtons currentPage="${studentListView.currentPage}" totalPages="${studentListView.totalPages}"/>
+        <t:paginationButtons currentPage="${studentListView.pagination.currentPage}"
+                             totalPages="${studentListView.pagination.totalPages}"/>
 
     </div>
 

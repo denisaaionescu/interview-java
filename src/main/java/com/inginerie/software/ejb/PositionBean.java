@@ -3,6 +3,8 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.application.ApplicationPositionViewDto;
 import com.inginerie.software.common.company.CompanyPositionViewDto;
+import com.inginerie.software.common.pagination.ItemsPerPage;
+import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.position.PositionListViewDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
@@ -23,6 +25,9 @@ import java.util.logging.Logger;
 @Stateless
 public class PositionBean {
     private static final Logger LOG = Logger.getLogger(PositionBean.class.getName());
+
+    @Inject
+    HelperBean helperBean;
 
     @PersistenceContext
     EntityManager entityManager;
@@ -435,8 +440,8 @@ public class PositionBean {
         }
     }
 
-    public List<PositionTableDto> getSortedPositionList(int currentPage, int positionsOnPage, Long companyUserId) {
-        LOG.info("getSortedPositionList - currentPage: " + currentPage + ", positionsOnPage: " + positionsOnPage);
+    public List<PositionTableDto> getSortedPositionList(Long companyUserId) {
+        LOG.info("getSortedPositionList - companyUserId: " + companyUserId);
         List<PositionTableDto> positions = new ArrayList<>();
         try {
             TypedQuery<Position> typedQuery = entityManager.createQuery(
@@ -452,8 +457,6 @@ public class PositionBean {
                 typedQuery.setParameter("userId", companyUserId);
             }
 
-            typedQuery.setFirstResult((currentPage - 1) * positionsOnPage);
-            typedQuery.setMaxResults(positionsOnPage);
             List<Position> positionsFromDB = typedQuery.getResultList();
 
             for (Position p : positionsFromDB) {
@@ -494,10 +497,37 @@ public class PositionBean {
         }
     }
 
-    public PositionListViewDto getPositionListView(int firstPage, int positionsOnPage, int currentPage, Long companyUserId) {
-        int totalNumberOfPages = getTotalNumberOfPages(positionsOnPage, companyUserId);
-        List<PositionTableDto> positions = getSortedPositionList(currentPage, positionsOnPage, companyUserId);
-        return new PositionListViewDto(positions, totalNumberOfPages, currentPage, positions.size());
+    public PositionListViewDto getPositionListView(int currentPage, Long companyUserId, String searchValue) {
+
+//        get
+        List<PositionTableDto> positions = getSortedPositionList(companyUserId);
+
+//        filter
+        List<String> fieldsToSearch = List.of("title");
+        List<PositionTableDto> filteredPositions = helperBean.getFilteredList(positions, fieldsToSearch, searchValue);
+
+//        paginate
+        List<PositionTableDto> paginatedPositions = helperBean.getPaginatedList(filteredPositions, currentPage, ItemsPerPage.POSITIONS_ON_PAGE);
+
+        return new PositionListViewDto(
+                paginatedPositions,
+                new Pagination(
+                        currentPage,
+                        helperBean.calculateTotalPages(filteredPositions.size(), ItemsPerPage.POSITIONS_ON_PAGE)
+                )
+        );
+    }
+
+    public boolean hasAvailableSlots(Long internshipId) {
+        try {
+            Position position = entityManager.find(Position.class, internshipId);
+            if (position == null) {
+                throw new EJBException("Position not found with ID: " + internshipId);
+            }
+            return position.getAvailableSlots() > 0;
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
     }
 }
 

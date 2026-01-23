@@ -72,12 +72,12 @@ public class ImportStudents extends HttpServlet {
                     successCount, failCount, errorMessages
             );
             request.getSession().setAttribute("outcome", outcome);
-            response.sendRedirect(request.getContextPath() + "/Students");
+            response.sendRedirect(request.getContextPath() + "/ViewStudents?page=1");
 
         } catch (Exception e) {
             String error = "{\"error\": \"" + e.getMessage() + "\"}";
             request.getSession().setAttribute("error", error);
-            response.sendRedirect(request.getContextPath() + "/Students");
+            response.sendRedirect(request.getContextPath() + "/ViewStudents?page=1");
         } finally {
             inputStream.close();
         }

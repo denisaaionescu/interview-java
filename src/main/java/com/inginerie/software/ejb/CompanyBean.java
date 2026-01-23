@@ -1,5 +1,7 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.pagination.ItemsPerPage;
+import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.company.CompanyTableDto;
@@ -7,6 +9,7 @@ import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -21,6 +24,9 @@ public class CompanyBean {
 
     @PersistenceContext
     EntityManager entityManager;
+
+    @Inject
+    HelperBean helperBean;
 
     public List<CompanyProfileDto> findAllCompanyProfiles() {
         try {
@@ -116,14 +122,12 @@ public class CompanyBean {
     }
 
 
-    public List<CompanyTableDto> getSortedCompanyList(int currentPage, int companiesOnPage) {
-        LOG.info("getSortedCompanyList - currentPage: " + currentPage + ", companiesOnPage: " + companiesOnPage);
+    public List<CompanyTableDto> getSortedCompanyList() {
+        LOG.info("getSortedCompanyList");
         List<CompanyTableDto> companies = new ArrayList<>();
         try {
             TypedQuery<CompanyProfile> typedQuery =
                     entityManager.createQuery("SELECT c FROM CompanyProfile c JOIN FETCH c.user ORDER BY c.user.status, c.name", CompanyProfile.class);
-            typedQuery.setFirstResult((currentPage - 1) * companiesOnPage);
-            typedQuery.setMaxResults(companiesOnPage);
             List<CompanyProfile> companyProfiles = typedQuery.getResultList();
 
             for (CompanyProfile cp : companyProfiles) {
@@ -146,23 +150,24 @@ public class CompanyBean {
         return companies;
     }
 
-    public CompanyListViewDto getCompanyListView(int firstPage, int companiesOnPage, int currentPage) {
-        int companyProfileCount = countAllCompanies();
-        int totalPages = (int) Math.ceil((float) companyProfileCount / companiesOnPage);
+    public CompanyListViewDto getCompanyListView(int currentPage, String searchValue) {
 
-        if (totalPages <= 0) {
-            currentPage = firstPage;
-        } else {
-            currentPage = Math.clamp(currentPage, firstPage, totalPages);
-        }
+//        get company list
+        List<CompanyTableDto> companies = getSortedCompanyList();
 
-        List<CompanyTableDto> companies = getSortedCompanyList(currentPage, companiesOnPage);
+//        filter
+        List<String> fieldsToSearch = List.of("representativeFirstName", "representativeLastName", "companyName");
+        List<CompanyTableDto> filteredCompanies = helperBean.getFilteredList(companies, fieldsToSearch, searchValue);
+
+//        paginate
+        List<CompanyTableDto> paginatedCompanies = helperBean.getPaginatedList(filteredCompanies, currentPage, ItemsPerPage.COMPANIES_ON_PAGE);
 
         return new CompanyListViewDto(
-                companies,
-                currentPage,
-                totalPages,
-                companyProfileCount
+                paginatedCompanies,
+                new Pagination(
+                        currentPage,
+                        helperBean.calculateTotalPages(filteredCompanies.size(), ItemsPerPage.COMPANIES_ON_PAGE)
+                )
         );
     }
 }

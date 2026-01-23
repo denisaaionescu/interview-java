@@ -1,6 +1,5 @@
 package com.inginerie.software.servlets.internship;
 
-import com.inginerie.software.common.Status;
 import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.UserBean;
@@ -29,6 +28,12 @@ public class ViewInternship extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        Object message = request.getSession().getAttribute("message");
+        if (message != null && !message.toString().isEmpty()) {
+            request.setAttribute("message", message.toString());
+            request.getSession().removeAttribute("message");
+        }
 
         String idParam = request.getParameter("id");
 
