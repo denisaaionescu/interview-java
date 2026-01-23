@@ -4,15 +4,10 @@
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <t:pageTemplateWithMenu cssFilename="internships">
-    <script src="${pageContext.request.contextPath}/scripts/search-internships.js"></script>
 
     <div class="table-wrapper">
         <div class="actions-container">
-            <div class="search-box">
-                <input type="text" id="internship-search" placeholder="Search by title or company..."
-                       autocomplete="off">
-                <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
-            </div>
+            <t:searchBox placeholder="Search internships by title..." searchValue="${param.searchValue}"/>
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <div class="add-delete-buttons">
                     <t:button text="Add Internship" icon="plus" href="AddInternship"/>
@@ -54,7 +49,6 @@
             </div>
         </form>
 
-        <t:paginationButtons currentPage="${positionListView.currentPage}" totalPages="${positionListView.totalPages}"/>
-
+        <t:paginationButtons currentPage="${positionListView.pagination.currentPage}" totalPages="${positionListView.pagination.totalPages}"/>
     </div>
 </t:pageTemplateWithMenu>
