@@ -13,7 +13,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Part;
 
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -27,7 +30,13 @@ public class ApplicationBean {
     EntityManager entityManager;
 
     @Inject
+    UserBean userBean;
+
+    @Inject
     StudentBean studentBean;
+
+    @Inject
+    PositionBean positionBean;
 
     @Inject
     MessageBean messageBean;
@@ -108,8 +117,7 @@ public class ApplicationBean {
     }
 
     public ApplicationViewDto createApplication(Long positionId, Long studentId, Integer finalGrade,
-                                                String interviewSummary, Status status, Date applicationDate,
-                                                List<Long> messageIds) {
+                                                String interviewSummary, Status status, Date applicationDate) {
         try {
             if (positionId == null || studentId == null) {
                 throw new EJBException("positionId and studentId are required");
@@ -134,13 +142,13 @@ public class ApplicationBean {
             app.setStatus(status);
             app.setApplicationDate(applicationDate);
 
-            if (messageIds != null && !messageIds.isEmpty()) {
-                List<Message> msgs = new ArrayList<>();
-                for (Long mid : messageIds) {
-                    Message m = entityManager.find(Message.class, mid);
-                    if (m != null) msgs.add(m);
-                }
-                app.setMessages(msgs);
+            List<Message> msgs = new ArrayList<>();
+            app.setMessages(msgs);
+
+            try {
+                position.setAvailableSlots(position.getAvailableSlots() - 1);
+            } catch (IllegalArgumentException e) {
+                throw new EJBException("Cannot create application: " + e.getMessage());
             }
 
             entityManager.persist(app);
@@ -215,7 +223,7 @@ public class ApplicationBean {
         LOG.info("Deleting all PENDING applications for student ID: " + studentId);
         try {
             int deletedCount = entityManager.createQuery(
-                    "DELETE FROM Application a WHERE a.student.id = :studentId AND a.status = :status")
+                            "DELETE FROM Application a WHERE a.student.id = :studentId AND a.status = :status")
                     .setParameter("studentId", studentId)
                     .setParameter("status", Status.PENDING)
                     .executeUpdate();
@@ -227,11 +235,40 @@ public class ApplicationBean {
         }
     }
 
-    public void createApplicationWithMessage(Long internshipId, Long studentId, String messageContent) {
+    public void createApplicationWithMessage(Long internshipId, String studentEmail, String messageContent, Part cvPart) {
+
+        Long studentId = userBean.getUserIdByEmail(studentEmail);
+
+        // Check if student has already applied to this internship
+        if (hasStudentApplied(internshipId, studentId)) {
+            LOG.warning("Student with ID " + studentId + " has already applied to internship " + internshipId);
+            throw new EJBException("Student with ID " + studentId + " has already applied to internship");
+        }
+
+        if (!positionBean.hasAvailableSlots(internshipId)) {
+            LOG.warning("No available slots for internship ID " + internshipId);
+            throw new EJBException("No available slots for internship ID " + internshipId);
+        }
+        // Handle CV file upload
+        if (cvPart != null && cvPart.getSize() > 0) {
+            LOG.info("Processing CV upload for user email: " + studentEmail);
+
+            String cvContentType = cvPart.getContentType();
+            String fileName = cvPart.getSubmittedFileName();
+
+            try (InputStream fileContent = cvPart.getInputStream()) {
+                byte[] cvBytes = fileContent.readAllBytes();
+                fileBean.uploadStudentCV(studentId, fileName, cvContentType, cvBytes);
+            } catch (Exception e) {
+                LOG.severe("Error uploading CV: " + e.getMessage());
+                throw new EJBException("Error uploading CV", e);
+            }
+        }
+
         ApplicationViewDto dto = createApplication(internshipId, studentId, null,
-                null, Status.PENDING, new Date(), new ArrayList<>());
-//        TODO
+                null, Status.PENDING, new Date());
         messageBean.createMessage(messageContent, studentId, dto.getId());
+
     }
 
     public boolean hasStudentApplied(Long positionId, Long studentId) {

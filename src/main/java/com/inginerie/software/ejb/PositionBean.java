@@ -509,6 +509,18 @@ public class PositionBean {
                 )
         );
     }
+
+    public boolean hasAvailableSlots(Long internshipId) {
+        try {
+            Position position = entityManager.find(Position.class, internshipId);
+            if (position == null) {
+                throw new EJBException("Position not found with ID: " + internshipId);
+            }
+            return position.getAvailableSlots() > 0;
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
 }
 
 
