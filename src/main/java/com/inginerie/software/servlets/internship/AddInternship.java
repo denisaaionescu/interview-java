@@ -44,7 +44,12 @@ public class AddInternship extends HttpServlet {
         } catch (ParseException e) {
             throw new RuntimeException(e);
         }
-        Integer numberOfPositions = Integer.parseInt(request.getParameter("numberOfSlots"));
+        Integer numberOfPositions = null;
+        try {
+            numberOfPositions = Integer.parseInt(request.getParameter("numberOfSlots"));
+        } catch (NumberFormatException e) {
+            response.sendRedirect(request.getContextPath() + "/AddInternship?=aadd");
+        }
         String requirements = request.getParameter("requirements");
 
         Long userId = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
@@ -57,6 +62,7 @@ public class AddInternship extends HttpServlet {
             request.getRequestDispatcher("/WEB-INF/pages/addInternship.jsp").forward(request, response);
             return;
         }
-        response.sendRedirect(request.getContextPath() + "/ViewInternships?success=true");
+        request.getSession().setAttribute("message", "Internship position created successfully.");
+        response.sendRedirect(request.getContextPath() + "/ViewInternships");
     }
 }
