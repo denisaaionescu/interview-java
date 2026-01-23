@@ -77,8 +77,8 @@
                                             <textarea name="interviewSummary" class="dark-textarea"
                                                       placeholder="Type interview notes..." required>
                                             </textarea>
-                                            <s:sidebarButton name="accept" type="form-submit" text="Accept"/>
-                                            <s:sidebarButton name="reject" type="form-submit" text="Reject"/>
+                                            <s:sidebarButton name="action" type="form-submit" text="Accept" value="Accept"/>
+                                            <s:sidebarButton name="action" type="form-submit" text="Reject" value="Reject"/>
                                         </form>
                                     </c:if>
                                 </c:when>

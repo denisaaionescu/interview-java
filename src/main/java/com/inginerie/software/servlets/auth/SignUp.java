@@ -32,7 +32,7 @@ public class SignUp extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
         Status status = Status.PENDING;
-        String role = request.getParameter("accountType").equals("Company") ? "COMPANY_REPRESENTATIVE" : "DEPARTMET_REPRESENTATIVE";
+        String role = request.getParameter("accountType").equals("Company") ? "COMPANY_REPRESENTATIVE" : "DEPARTMENT_REPRESENTATIVE";
 
         String companyName = request.getParameter("companyName");
         String domain = request.getParameter("domain");
