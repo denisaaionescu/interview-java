@@ -77,6 +77,9 @@ public class Position {
     }
 
     public void setAvailableSlots(int availableSlots) {
+        if (availableSlots < 0) {
+            throw new IllegalArgumentException("Available slots cannot be negative");
+        }
         this.availableSlots = availableSlots;
     }
 

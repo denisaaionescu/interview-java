@@ -3,16 +3,10 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <t:pageTemplateWithMenu cssFilename="companies">
-    <script src="${pageContext.request.contextPath}/scripts/search-companies.js"></script>
 
     <div class="table-wrapper">
         <div class="actions-container">
-            <div class="search-container">
-                <div class="search-box">
-                    <input type="text" id="company-search" placeholder="Search companies..." autocomplete="off">
-                    <img src="${pageContext.request.contextPath}/assets/search.png" alt="" class="search-icon">
-                </div>
-            </div>
+            <t:searchBox placeholder="Search companies by name or representative name..." searchValue="${param.searchValue}"/>
             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                 <form method="POST" action="${pageContext.request.contextPath}/ViewCompanies" class="delete-form">
                     <input type="hidden" name="action" value="deleteAll">
@@ -61,6 +55,6 @@
             </div>
         </form>
 
-        <t:paginationButtons currentPage="${companyListView.currentPage}" totalPages="${companyListView.totalPages}" />
+        <t:paginationButtons currentPage="${companyListView.pagination.currentPage}" totalPages="${companyListView.pagination.totalPages}" />
     </div>
 </t:pageTemplateWithMenu>
