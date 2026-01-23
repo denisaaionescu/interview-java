@@ -529,6 +529,7 @@ public class PositionBean {
             throw new EJBException(ex);
         }
     }
+
 }
 
 

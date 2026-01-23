@@ -5,16 +5,16 @@ import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.user.UserProfileDto;
+import com.inginerie.software.common.user.UserSessionDto;
 import com.inginerie.software.entities.CompanyProfile;
 import com.inginerie.software.entities.Position;
+import com.inginerie.software.entities.Student;
 import com.inginerie.software.entities.User;
 import jakarta.annotation.Nonnull;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -291,6 +291,26 @@ public class UserBean {
         } catch (Exception ex) {
             LOG.severe("Error updating user status: " + ex.getMessage());
             throw new EJBException(ex);
+        }
+    }
+
+    public UserSessionDto findUserContextByEmail(String email) {
+        if (email == null) return null;
+
+        try {
+            // Querying Student directly ensures you get the right subclass
+            User user = entityManager.createQuery(
+                            "SELECT u FROM User u WHERE u.email = :email", User.class)
+                    .setParameter("email", email)
+                    .getSingleResult();
+
+            return new UserSessionDto(user.getId(), user.getFirstName(), user.getLastName());
+        } catch (NoResultException e) {
+            LOG.info("No student found with email: " + email);
+            return null;
+        } catch (NonUniqueResultException e) {
+            LOG.severe("Data Integrity Error: Multiple students found with email: " + email);
+            return null;
         }
     }
 

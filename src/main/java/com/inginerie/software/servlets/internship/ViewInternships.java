@@ -29,9 +29,9 @@ public class ViewInternships extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String success = request.getParameter("success");
-        if (success != null && success.equals("true")) {
-            request.setAttribute("message", "Internship position created successfully.");
+        Object success = request.getSession().getAttribute("message");
+        if (success != null && success.toString().equals("true")) {
+            request.setAttribute("message", success);
         }
 
         String searchValue = request.getParameter("searchValue");
@@ -46,7 +46,12 @@ public class ViewInternships extends HttpServlet {
             }
         }
 
-        Integer currentPage = Integer.parseInt(page);
+        Integer currentPage = null;
+        try {
+            currentPage = Integer.parseInt(page);
+        } catch (NumberFormatException e) {
+            currentPage = 1;
+        }
         PositionListViewDto positionListView = positionBean.getPositionListView(currentPage, companyUserId, searchValue);
 
         request.setAttribute("positionListView", positionListView);
