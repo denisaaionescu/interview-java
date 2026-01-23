@@ -145,12 +145,6 @@ public class ApplicationBean {
             List<Message> msgs = new ArrayList<>();
             app.setMessages(msgs);
 
-            try {
-                position.setAvailableSlots(position.getAvailableSlots() - 1);
-            } catch (IllegalArgumentException e) {
-                throw new EJBException("Cannot create application: " + e.getMessage());
-            }
-
             entityManager.persist(app);
             entityManager.flush();
             return copyApplicationToDto(app);
