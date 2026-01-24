@@ -77,7 +77,7 @@
                                             </c:if>
 
                                             <c:if test="${application.interviewSummary == null}">
-                                                <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
+                                                <form method="POST" action="${pageContext.request.contextPath}/AcceptApplication">
                                                     <input type="hidden" name="applicationId" value="${application.id}">
                                                     <label for="interviewSummary" class="item-label">
                                                         Interview Summary
@@ -92,7 +92,7 @@
 
                                         <c:when test="${application.status == 'APPROVED'}">
                                             <s:sidebarItem label="interview summary" text="${application.interviewSummary}"/>
-                                            <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
+                                            <form method="POST" action="${pageContext.request.contextPath}/AcceptApplication">
                                                 <input type="hidden" name="applicationId" value="${application.id}">
                                                 <label for="finalGrade" class="item-label">
                                                     Final Grade

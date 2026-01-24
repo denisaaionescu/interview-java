@@ -24,13 +24,13 @@
 
             <div class="table-body">
                 <c:forEach var="companies" items="${companyListView.companies}">
-                    <div class="table-row ${companies.companyStatus  == 'PENDING' ? 'row-pending' : ''}">
+                    <div class="table-row ${companies.companyStatus  == 'PENDING' && !pageContext.request.isUserInRole('STUDENT')? 'row-pending' : ''}">
                         <div class="company-name">
                             <a href="${pageContext.request.contextPath}/Profile?id=${companies.representativeId}">
                                     ${companies.companyName}
                             </a>
 
-                            <c:if test="${companies.companyStatus == 'PENDING'}">
+                            <c:if test="${companies.companyStatus == 'PENDING' && !pageContext.request.isUserInRole('STUDENT')}">
                                 <span class="pending-mini-tag">Pending</span>
                             </c:if>
                         </div>
