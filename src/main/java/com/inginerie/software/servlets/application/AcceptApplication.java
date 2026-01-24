@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.logging.Logger;
 @DeclareRoles({"COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
-@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"DEPARTMENT_REPRESENTATIVE","ADMIN"}),
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"DEPARTMENT_REPRESENTATIVE"}),
         httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"DEPARTMENT_REPRESENTATIVE"})})
 @WebServlet(name = "AcceptApplication", value = "/AcceptApplication")
 public class AcceptApplication extends HttpServlet {
