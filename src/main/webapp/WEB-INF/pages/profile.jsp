@@ -151,36 +151,36 @@
                     <c:when test="${profileDto.isStudent}">
 
                         <s:sidebar title="Student Details">
-                            <s:sidebarItem label="year" value="${student.year}"/>
-                            <s:sidebarItem label="major" value="${student.major}"/>
+                            <s:sidebarItem label="year" text="${student.year}"/>
+                            <s:sidebarItem label="major" text="${student.major}"/>
                             <s:sidebarItem
                                     label="cv"
-                                    value="${student.cv.fileName}"
+                                    text="${student.cv.fileName}"
                                     href="${pageContext.request.contextPath}/ViewCv?id=${student.cv.id}">
                             </s:sidebarItem>
-                            <s:sidebarItem label="total applications" value="${student.applications.size()}"/>
+                            <s:sidebarItem label="total applications" text="${student.applications.size()}"/>
                         </s:sidebar>
 
                     </c:when>
                     <c:otherwise>
 
                         <s:sidebar title="Company Details">
-                            <s:sidebarItem label="company name" value="${user.companyProfile.name}"/>
-                            <s:sidebarItem label="domain" value="${user.companyProfile.domain}"/>
+                            <s:sidebarItem label="company name" text="${user.companyProfile.name}"/>
+                            <s:sidebarItem label="domain" text="${user.companyProfile.domain}"/>
                             <s:sidebarItem
                                     label="website"
-                                    value="${user.companyProfile.website}"
+                                    text="${user.companyProfile.website}"
                                     href="http://${user.companyProfile.website}">
                             </s:sidebarItem>
-                            <s:sidebarItem label="contact person" value="${user.firstName} ${user.lastName}"/>
+                            <s:sidebarItem label="contact person" text="${user.firstName} ${user.lastName}"/>
                             <s:sidebarItem
                                     label="email"
-                                    value="${user.email}"
+                                    text="${user.email}"
                                     href="mailto:${user.email}"/>
                             <s:sidebarItem label="status">
                                 <t:statusBadge status="${user.status}"/>
                             </s:sidebarItem>
-                            <s:sidebarItem label="posted positions" value="${positions.size()}"/>
+                            <s:sidebarItem label="posted positions" text="${positions.size()}"/>
                         </s:sidebar>
 
                     </c:otherwise>

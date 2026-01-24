@@ -56,11 +56,11 @@
                             </s:sidebarItem>
                             <s:sidebarItem
                                     label="student email"
-                                    value="${application.student.email}"
+                                    text="${application.student.email}"
                                     href="mailto:${application.student.email}"/>
-                            <s:sidebarItem label="student major" value="${application.student.major}"/>
-                            <s:sidebarItem label="student year" value="${application.student.year}"/>
-                            <s:sidebarItem label="cv" value="${application.student.cv.fileName}"
+                            <s:sidebarItem label="student major" text="${application.student.major}"/>
+                            <s:sidebarItem label="student year" text="${application.student.year}"/>
+                            <s:sidebarItem label="cv" text="${application.student.cv.fileName}"
                                            href="${pageContext.request.contextPath}/ViewCv?id=${application.student.cv.id}"/>
                             <s:sidebarItem label="application date">
                                 <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
@@ -73,7 +73,7 @@
                                         <c:when test="${application.status == 'PENDING'}">
                                             <c:if test="${application.interviewSummary != null}">
                                                 <s:sidebarItem label="interview summary"
-                                                               value="${application.interviewSummary}"/>
+                                                               text="${application.interviewSummary}"/>
                                             </c:if>
 
                                             <c:if test="${application.interviewSummary == null}">
@@ -91,7 +91,7 @@
                                         </c:when>
 
                                         <c:when test="${application.status == 'APPROVED'}">
-                                            <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
+                                            <s:sidebarItem label="interview summary" text="${application.interviewSummary}"/>
                                             <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
                                                 <input type="hidden" name="applicationId" value="${application.id}">
                                                 <label for="finalGrade" class="item-label">
@@ -107,8 +107,8 @@
 
                                 <%-- Otherwise you are able to see only the results--%>
                                 <c:otherwise>
-                                    <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
-                                    <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
+                                    <s:sidebarItem label="interview summary" text="${application.interviewSummary}"/>
+                                    <s:sidebarItem label="final grade" text="${application.finalGrade}"/>
                                 </c:otherwise>
                             </c:choose>
 
@@ -116,7 +116,7 @@
 
                     </c:when>
 
-                    <%--Company Details Sidebar (for applicant  student)--%>
+                    <%--Company Details Sidebar (for student)--%>
                     <c:otherwise>
 
                         <s:sidebar title="Application Details">
@@ -124,16 +124,16 @@
                                 <t:statusBadge status="${application.status}"/>
                             </s:sidebarItem>
                             <s:sidebarItem label="application date">
-                                <fmt:formatDate value="${application.applicationDate}" pattern="dd MM yyyy"/>
+                                <fmt:formatDate value="${application.applicationDate}" pattern="dd.MM.yyyy"/>
                             </s:sidebarItem>
-                            <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
-                            <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
+                            <s:sidebarItem label="interview summary" text="${application.interviewSummary}"/>
+                            <s:sidebarItem label="final grade" text="${application.finalGrade}"/>
                             <s:sidebarItem
                                     label="company name"
                                     href="${pageContext.request.contextPath}/Profile?id=${application.company.id}"
-                                    value="${application.company.companyName}"/>
-                            <s:sidebarItem label="company representative" value="${application.company.firstName} ${application.company.lastName}"/>
-                            <s:sidebarItem label="representative email" value="${application.company.email}"
+                                    text="${application.company.companyName}"/>
+                            <s:sidebarItem label="company representative" text="${application.company.firstName} ${application.company.lastName}"/>
+                            <s:sidebarItem label="representative email" text="${application.company.email}"
                                            href="mailto:${application.company.email}"/>
                         </s:sidebar>
 
