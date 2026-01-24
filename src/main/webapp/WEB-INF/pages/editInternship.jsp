@@ -1,6 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <t:pageTemplateWithMenu cssFilename="editInternship">
 
@@ -11,6 +12,7 @@
         </div>
 
         <form action="${pageContext.request.contextPath}/EditInternship" method="POST" class="styled-form">
+            <input type="hidden" name="id" value="${internship.id}"/>
             <div class="form-group">
                 <label for="title">Title</label>
                 <input type="text" id="title" name="title" value="${internship.title}" required>
@@ -31,7 +33,8 @@
                 </div>
                 <div class="form-group">
                     <label for="applicationDeadline">Application Deadline</label>
-                    <input type="date" id="applicationDeadline" name="applicationDeadline" value="${internship.applicationDeadline}" required>
+                    <fmt:formatDate value="${internship.applicationDeadline}" pattern="yyyy-MM-dd" var="formattedDeadline" />
+                    <input type="date" id="applicationDeadline" name="applicationDeadline" value="${formattedDeadline}" required>
                 </div>
             </div>
             <div class="form-actions">
