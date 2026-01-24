@@ -7,7 +7,8 @@
 <t:pageTemplateWithMenu cssFilename="viewApplication">
     <div class="view-wrapper">
         <header class="application-header">
-            <h1 class="student-name">${application.student.firstName} ${application.student.lastName}</h1>
+            <a href="${pageContext.request.contextPath}/Profile?id=${application.student.id}"
+               class="student-name">${application.student.firstName} ${application.student.lastName}</a>
             <p class="at-company">applying for <strong>${application.positionTitle}</strong></p>
         </header>
 
@@ -110,7 +111,10 @@
                             </s:sidebarItem>
                             <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
                             <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
-                            <s:sidebarItem label="company name" value="${application.company.companyName}"/>
+                            <s:sidebarItem
+                                    label="company name"
+                                    href="${pageContext.request.contextPath}/Profile?id=${application.company.id}"
+                                    value="${application.company.companyName}"/>
                             <s:sidebarItem label="company representative" value="${application.company.firstName} ${application.company.lastName}"/>
                             <s:sidebarItem label="representative email" value="${application.company.email}"
                                            href="mailto:${application.company.email}"/>
