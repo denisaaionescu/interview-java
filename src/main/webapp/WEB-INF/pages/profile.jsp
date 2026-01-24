@@ -35,9 +35,8 @@
                                 </form>
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('STUDENT')}">
-                                <t:button text="Edit profile" href="EditStudentProfile"/>
+                                <t:button text="Edit profile" href="EditStudentProfile?id=${student.id}"/>
                             </c:if>
-
                         </div>
                     </div>
                 </div>
