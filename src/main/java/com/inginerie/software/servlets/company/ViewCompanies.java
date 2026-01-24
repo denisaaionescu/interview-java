@@ -33,7 +33,8 @@ public class ViewCompanies extends HttpServlet {
         try {
             currentPage = Integer.parseInt(page);
 
-            CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue);
+            String userEmail = request.getUserPrincipal().getName();
+            CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue, userEmail);
 
             request.setAttribute("companyListView", companyListView);
             request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);

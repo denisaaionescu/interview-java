@@ -1,11 +1,13 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.Status;
 import com.inginerie.software.common.pagination.ItemsPerPage;
 import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.company.CompanyTableDto;
 import com.inginerie.software.entities.CompanyProfile;
+import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -27,6 +29,9 @@ public class CompanyBean {
 
     @Inject
     HelperBean helperBean;
+
+    @Inject
+    RoleBean roleBean;
 
     public List<CompanyProfileDto> findAllCompanyProfiles() {
         try {
@@ -150,7 +155,7 @@ public class CompanyBean {
         return companies;
     }
 
-    public CompanyListViewDto getCompanyListView(int currentPage, String searchValue) {
+    public CompanyListViewDto getCompanyListView(int currentPage, String searchValue, String userEmail) {
 
 //        get company list
         List<CompanyTableDto> companies = getSortedCompanyList();
@@ -159,8 +164,12 @@ public class CompanyBean {
         List<String> fieldsToSearch = List.of("representativeFirstName", "representativeLastName", "companyName");
         List<CompanyTableDto> filteredCompanies = helperBean.getFilteredList(companies, fieldsToSearch, searchValue);
 
+//        filter by role
+        String userRole = roleBean.getRoleByEmail(userEmail);
+        List<CompanyTableDto> filteredCompaniesByUserRole = filterCompaniesByRole(filteredCompanies, userRole);
+
 //        paginate
-        List<CompanyTableDto> paginatedCompanies = helperBean.getPaginatedList(filteredCompanies, currentPage, ItemsPerPage.COMPANIES_ON_PAGE);
+        List<CompanyTableDto> paginatedCompanies = helperBean.getPaginatedList(filteredCompaniesByUserRole, currentPage, ItemsPerPage.COMPANIES_ON_PAGE);
 
         return new CompanyListViewDto(
                 paginatedCompanies,
@@ -170,4 +179,28 @@ public class CompanyBean {
                 )
         );
     }
+
+    public List<CompanyTableDto> filterCompaniesByRole(List<CompanyTableDto> companies, String userRole) {
+        if (userRole.equals("ADMIN") || userRole.equals("DEPARTMENT_REPRESENTATIVE")) {
+            return companies;
+        }
+
+//        companies can't see any other company
+        if (userRole.equals("COMPANY_REPRESENTATIVE")) {
+            return new ArrayList<>();
+        }
+
+        List<CompanyTableDto> filteredCompanies = new ArrayList<>();
+
+        for (CompanyTableDto company : companies) {
+//            students cand see only approved companies
+            if (userRole.equals("STUDENT")) {
+                if (company.getCompanyStatus() == Status.APPROVED) {
+                    filteredCompanies.add(company);
+                }
+            }
+        }
+
+        return filteredCompanies;
+    };
 }
