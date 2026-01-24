@@ -69,7 +69,7 @@
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                                 <t:button text="Delete" href="Profile?id=${user.id}" icon="minus"/>
-                                <t:button text="Edit profile" href="EditCompanyProfile"/>
+                                <t:button text="Edit profile" href="EditCompanyProfile?id=${user.id}"/>
                             </c:if>
                         </div>
                     </div>
