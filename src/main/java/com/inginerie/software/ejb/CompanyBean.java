@@ -170,4 +170,14 @@ public class CompanyBean {
                 )
         );
     }
+
+    public void deleteAllCompanies() {
+        TypedQuery<CompanyProfile> q = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
+        List<CompanyProfile> companies = q.getResultList();
+
+        for (CompanyProfile c : companies) {
+            CompanyProfile managed = entityManager.contains(c) ? c : entityManager.merge(c);
+            entityManager.remove(managed);
+        }
+    }
 }

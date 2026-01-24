@@ -46,6 +46,15 @@ public class ViewCompanies extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        if ("deleteAll".equals(action)) {
+            companyBean.deleteAllCompanies();
+
+            request.getSession().setAttribute("message", "All companies have been deleted successfully.");
+        }
+        response.sendRedirect(request.getContextPath() + "/ViewCompanies");
+
     }
 }
 
