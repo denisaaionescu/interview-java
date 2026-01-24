@@ -49,12 +49,16 @@ public class ViewCompanies extends HttpServlet {
         String action = request.getParameter("action");
 
         if ("deleteAll".equals(action)) {
-            companyBean.deleteAllCompanies();
+            boolean isAuthorized = request.isUserInRole("DEPARTMENT_REPRESENTATIVE") || request.isUserInRole("ADMIN");
 
-            request.getSession().setAttribute("message", "All companies have been deleted successfully.");
+            if (isAuthorized) {
+                companyBean.deleteAllCompanies();
+                request.getSession().setAttribute("message", "All companies and their associated data have been deleted successfully.");
+            } else {
+                request.getSession().setAttribute("message", "Unauthorized action! Only Department Representatives or Admins can perform this.");
+            }
         }
         response.sendRedirect(request.getContextPath() + "/ViewCompanies");
-
     }
 }
 

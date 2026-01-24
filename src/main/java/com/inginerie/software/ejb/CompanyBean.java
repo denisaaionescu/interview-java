@@ -171,13 +171,18 @@ public class CompanyBean {
         );
     }
 
-    public void deleteAllCompanies() {
-        TypedQuery<CompanyProfile> q = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
-        List<CompanyProfile> companies = q.getResultList();
+    public void deleteAllCompanies( ) {
+        List<User> companyUsers = entityManager.createQuery(
+                        "SELECT u FROM User u WHERE u.companyProfile IS NOT NULL", User.class)
+                .getResultList();
 
-        for (CompanyProfile c : companies) {
-            CompanyProfile managed = entityManager.contains(c) ? c : entityManager.merge(c);
-            entityManager.remove(managed);
+        for (User user : companyUsers) {
+            entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
+                    .setParameter("email", user.getEmail())
+                    .executeUpdate();
+
+            entityManager.remove(user);
         }
+        entityManager.flush();
     }
 }
