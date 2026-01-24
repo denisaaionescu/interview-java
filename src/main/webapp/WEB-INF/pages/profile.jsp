@@ -19,7 +19,14 @@
                     <div class="den">
                         <div class="profile-info">
                             <h1 class="profile-title">${student.firstName} ${student.lastName}</h1>
-                            <div class="profile-subtitle">${student.email}</div>
+                            <div class="email-status">
+                                <span class="profile-subtitle">${student.email}</span>
+                                <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                                <span class="status-badge ${student.hasInternship ? 'assigned' : 'unassigned'}">
+                                    ${student.hasInternship ? 'Assigned' : 'Unassigned'}
+                                </span>
+                                </c:if>
+                            </div>
                         </div>
                         <div class="profile-actions">
                             <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">
@@ -179,7 +186,7 @@
                             <s:sidebarItem label="status">
                                 <t:statusBadge status="${user.status}"/>
                             </s:sidebarItem>
-                            <s:sidebarItem label="posted positions" text="${positions.size()}"/>
+                           <s:sidebarItem label="posted positions" text="${user.acceptedPositions.size()}"/>
                         </s:sidebar>
 
                     </c:otherwise>

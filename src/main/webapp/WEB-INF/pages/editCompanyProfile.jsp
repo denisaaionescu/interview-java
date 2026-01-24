@@ -32,7 +32,7 @@
 
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea id="description" name="description" rows="4" placeholder="Tell students about your company...">${profile.description}</textarea>
+                <textarea id="description" name="description" rows="4" placeholder="Tell students about your company..." style="resize: none;">${profile.description}</textarea>
             </div>
 
             <div class="form-row">
@@ -52,7 +52,7 @@
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" href="Profile"/>
+                <t:button text="Cancel" href="Profile?id=${profile.representativeId}"/>
                 <t:button text="Save Changes"/>
             </div>
         </form>

@@ -79,7 +79,7 @@
 
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea id="description" name="description" rows="4" placeholder="Tell us about yourself...">${student.description}</textarea>
+                <textarea id="description" name="description" rows="4" placeholder="Tell us about yourself..." style="resize: none;">${student.description}</textarea>
             </div>
 
             <div class="form-group">
@@ -97,11 +97,9 @@
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" href="StudentProfile?id=${student.id}"/>
-
-                <t:button text="Save Changes" style="accept" />
+                <t:button text="Cancel" href="Profile?id=${student.id}"/>
+                <t:button text="Save Changes"/>
             </div>
-
         </form>
     </div>
 </t:pageTemplateWithMenu>
