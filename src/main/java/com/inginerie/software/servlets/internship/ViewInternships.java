@@ -52,7 +52,9 @@ public class ViewInternships extends HttpServlet {
         } catch (NumberFormatException e) {
             currentPage = 1;
         }
-        PositionListViewDto positionListView = positionBean.getPositionListView(currentPage, companyUserId, searchValue);
+
+        String userEmail = request.getUserPrincipal().getName();
+        PositionListViewDto positionListView = positionBean.getPositionListView(currentPage, companyUserId, searchValue, userEmail);
 
         request.setAttribute("positionListView", positionListView);
         request.getRequestDispatcher("/WEB-INF/pages/internships.jsp").forward(request, response);
