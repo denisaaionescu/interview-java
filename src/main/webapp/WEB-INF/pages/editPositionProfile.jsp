@@ -11,6 +11,7 @@
         </div>
 
         <form action="${pageContext.request.contextPath}/EditPositionProfile" method="POST" class="styled-form">
+            <input type="hidden" name="id" value="${internship.id}"/>
             <div class="form-group">
                 <label for="title">Title</label>
                 <input type="text" id="title" name="title" value="${internship.title}" required>
