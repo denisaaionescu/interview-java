@@ -37,7 +37,7 @@
 
             <div class="form-group">
                 <label for="messageContent">About Me</label>
-                <textarea id="messageContent" name="messageContent" rows="4" placeholder="Tell us about yourself, your skills and why you're interested in this position...">${student.description}</textarea>
+                <textarea id="messageContent" name="messageContent" rows="4" placeholder="Tell us about yourself, your skills and why you're interested in this position..." style="resize: none;">${student.description}</textarea>
             </div>
 
             <div class="form-group">

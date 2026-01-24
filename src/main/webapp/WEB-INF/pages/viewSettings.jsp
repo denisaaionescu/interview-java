@@ -31,10 +31,11 @@
                     </c:choose>
                 </div>
             </c:forEach>
-
+           <c:if test="${!pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
             <div class="form-actions">
                 <t:button text="Save Changes"/>
             </div>
+              </c:if>
         </form>
 
     </div>

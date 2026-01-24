@@ -17,11 +17,11 @@
             </div>
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea id="description" name="description" rows="4" placeholder="Tell students about your company...">${internship.description}</textarea>
+                <textarea id="description" name="description" rows="4" placeholder="Tell students about your company..." style="resize: none;">${internship.description} </textarea>
             </div>
             <div class="form-group">
                 <label for="requirements">Requirements</label>
-                <textarea id="requirements" name="requirements" rows="4" placeholder="Requirements...">${internship.requirements}</textarea>
+                <textarea id="requirements" name="requirements" rows="4" placeholder="Requirements..." style="resize: none;">${internship.requirements}</textarea>
             </div>
 
             <div class="form-row">
