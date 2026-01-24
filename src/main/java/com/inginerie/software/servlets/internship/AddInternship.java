@@ -3,6 +3,7 @@ package com.inginerie.software.servlets.internship;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.ejb.PositionBean;
 import com.inginerie.software.ejb.UserBean;
+import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -12,7 +13,9 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-
+@DeclareRoles({"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"}),
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})})
 @WebServlet(name = "AddInternship", value = "/AddInternship")
 public class AddInternship extends HttpServlet {
 

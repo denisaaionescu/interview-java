@@ -29,6 +29,7 @@
                             <a href="${pageContext.request.contextPath}/Profile?id=${companies.representativeId}">
                                     ${companies.companyName}
                             </a>
+
                             <c:if test="${companies.companyStatus == 'PENDING'}">
                                 <span class="pending-mini-tag">Pending</span>
                             </c:if>
