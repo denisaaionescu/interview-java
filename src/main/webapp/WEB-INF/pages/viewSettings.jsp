@@ -35,7 +35,7 @@
             <div class="form-actions">
                 <t:button text="Save Changes"/>
             </div>
-              </c:if>
+           </c:if>
         </form>
 
     </div>

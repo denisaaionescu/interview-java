@@ -13,17 +13,17 @@
         <form action="${pageContext.request.contextPath}/AddInternship" method="POST" class="styled-form">
             <div class="form-group">
                 <label for="title">Position Title</label>
-                <input type="text" id="title" name="title" placeholder="e.g. Java Backend Developer" required style="resize: none;">
+                <input type="text" id="title" name="title" placeholder="e.g. Java Backend Developer" required>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="applicationDeadline">Application Deadline</label>
-                    <input type="date" id="applicationDeadline" name="applicationDeadline" required style="resize: none;">
+                    <input type="date" id="applicationDeadline" name="applicationDeadline" required>
                 </div>
                 <div class="form-group">
                     <label for="numberOfSlots">Number of Slots</label>
-                    <input type="number" id="numberOfSlots" name="numberOfSlots" min="1" placeholder="e.g. 3" required style="resize: none;">
+                    <input type="number" id="numberOfSlots" name="numberOfSlots" min="1" placeholder="e.g. 3">
                 </div>
             </div>
 
