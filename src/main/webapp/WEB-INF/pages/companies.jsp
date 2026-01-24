@@ -24,33 +24,28 @@
 
             <div class="table-body">
                 <c:forEach var="companies" items="${companyListView.companies}">
-                    <c:set var="isPending" value="${companies.companyStatus == 'PENDING'}"/>
-                    <c:set var="canSeePending"
-                           value="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}"/>
-                    <c:if test="${canSeePending || !isPending}">
-                        <div class="table-row ${companies.companyStatus  == 'PENDING' ? 'row-pending' : ''}">
-                            <div class="company-name">
-                                <a href="${pageContext.request.contextPath}/Profile?id=${companies.representativeId}">
-                                        ${companies.companyName}
-                                </a>
-                                <c:if test="${companies.companyStatus == 'PENDING'}">
-                                    <span class="pending-mini-tag">Pending</span>
-                                </c:if>
-                            </div>
-
-                            <div class="company-domain">
-                                <span class="domain-text">${companies.companyDomain}</span>
-                            </div>
-
-                            <div class="representative-name">
-                                <span>${companies.representativeFirstName} ${companies.representativeLastName}</span>
-                            </div>
-
-                            <div class="representative-email">
-                                <span>${companies.representativeEmail}</span>
-                            </div>
+                    <div class="table-row ${companies.companyStatus  == 'PENDING' ? 'row-pending' : ''}">
+                        <div class="company-name">
+                            <a href="${pageContext.request.contextPath}/Profile?id=${companies.representativeId}">
+                                    ${companies.companyName}
+                            </a>
+                            <c:if test="${companies.companyStatus == 'PENDING'}">
+                                <span class="pending-mini-tag">Pending</span>
+                            </c:if>
                         </div>
-                    </c:if>
+
+                        <div class="company-domain">
+                            <span class="domain-text">${companies.companyDomain}</span>
+                        </div>
+
+                        <div class="representative-name">
+                            <span>${companies.representativeFirstName} ${companies.representativeLastName}</span>
+                        </div>
+
+                        <div class="representative-email">
+                            <span>${companies.representativeEmail}</span>
+                        </div>
+                    </div>
                 </c:forEach>
             </div>
         </form>

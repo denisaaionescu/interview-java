@@ -1,6 +1,6 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@attribute name="label" required="true" %>
-<%@attribute name="value" required="false" %>
+<%@attribute name="text" required="false" %>
 <%@attribute name="href" required="false"%>
 
 <div class="sidebar-item">
@@ -8,13 +8,13 @@
     <c:choose>
         <c:when test="${not empty href}">
             <div >
-                <a class="item-link" href="${href}">${value}</a>
+                <a class="item-link" href="${href}">${text}</a>
             </div>
             <jsp:doBody/>
         </c:when>
         <c:otherwise>
             <div class="item-value">
-                ${value}
+                ${text}
                 <jsp:doBody/>
             </div>
         </c:otherwise>
