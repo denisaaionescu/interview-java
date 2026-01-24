@@ -82,7 +82,7 @@
                                                     <label for="interviewSummary" class="item-label">
                                                         Interview Summary
                                                         <textarea name="interviewSummary" id="interviewSummary" class="dark-textarea"
-                                                                  placeholder="Type interview notes..." required></textarea>
+                                                                  placeholder="Type interview notes..." required style="resize: none;"></textarea>
                                                     </label>
                                                     <s:sidebarButton name="action" type="form-submit" text="Accept" value="Accept"/>
                                                     <s:sidebarButton name="action" type="form-submit" text="Reject" value="Reject"/>

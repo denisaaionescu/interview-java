@@ -17,7 +17,36 @@
 .profile-photo-form {
     flex-shrink: 0;
 }
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+.email-status{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-direction: row;
+}
+.email-status .profile-subtitle {
+    margin-bottom: 0;
+}
+.assigned {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
 
+.unassigned {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
 .profile-photo {
     width: 120px;
     height: 120px;

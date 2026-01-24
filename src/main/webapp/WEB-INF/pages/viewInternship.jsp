@@ -11,34 +11,33 @@
         <div class="internship-header">
             <div class="title-buttons-container">
                 <h1 class="internship-title">${internship.title}</h1>
-                <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-                    <div class="accept-delete">
-                        <c:if test="${internship.status == 'PENDING'}">
-                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
-                                <input type="hidden" name="action" value="approve">
-                                <input type="hidden" name="positionId" value="${internship.id}">
-                                <t:button text="Accept Position" style="accept"/>
-                            </form>
-                            <form method="POST" action="${pageContext.request.contextPath}/ViewInternship"
-                                  style="display: inline;">
-                                <input type="hidden" name="action" value="reject">
-                                <input type="hidden" name="positionId" value="${internship.id}">
-                                <t:button text="Reject Position" style="reject"/>
-                            </form>
-                        </c:if>
-                        <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
-                            <t:button text="Delete Position" href="ViewInternships" icon="minus"/>
-                            <t:button text="Edit Position"  href="EditPositionProfile?id=${internship.id}"/>
-                        </c:if>
-                    </div>
-                </c:if>
+                <div class="accept-delete">
+                    <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && internship.status == 'PENDING'}">
+                        <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                            <input type="hidden" name="action" value="approve">
+                            <input type="hidden" name="positionId" value="${internship.id}">
+                            <t:button text="Accept Position" style="accept"/>
+                        </form>
+                        <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                            <input type="hidden" name="action" value="reject">
+                            <input type="hidden" name="positionId" value="${internship.id}">
+                            <t:button text="Reject Position" style="reject"/>
+                        </form>
+                    </c:if>
+
+                    <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')) && (internship.status == 'APPROVED' || internship.status == 'REJECTED')}">
+                        <t:button text="Delete Position" href="ViewInternships" icon="minus"/>
+                        <t:button text="Edit Position"  href="EditInternship?id=${internship.id}"/>
+                    </c:if>
+                </div>
             </div>
             <div class="company-name">
                 at ${internship.company.companyName}
-                <span class="position-status status-${internship.status}">${internship.status}</span>
+                <c:if test="${!pageContext.request.isUserInRole('STUDENT')}">
+                    <span class="position-status status-${internship.status}">${internship.status}</span>
+                </c:if>
             </div>
         </div>
-
         <div class="content-grid">
             <div class="main-content">
                 <div class="content-section">
@@ -70,7 +69,6 @@
                                                 applicationDate="${app.applicationDate}"
                                                 status="${app.status}"
                                                 id="${app.id}"/>
-
                                     </c:forEach>
                                 </div>
                             </c:otherwise>
@@ -83,8 +81,7 @@
                 <s:sidebar title="Position Details">
                     <s:sidebarItem label="available slots" text="${internship.numberOfSlots}"/>
                     <s:sidebarItem label="applications deadline">
-                        <fmt:formatDate value="${internship.applicationDeadline}"
-                                        pattern="dd MMM yyyy"/>
+                        <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd MMM yyyy"/>
                     </s:sidebarItem>
                     <s:sidebarItem label="company" text="${internship.company.companyName}"/>
                     <s:sidebarItem
@@ -94,10 +91,11 @@
                             label="contact email"
                             text="${internship.company.representativeEmail}"
                             href="mailto:${internship.company.representativeEmail}"/>
-                    <%--Only students can apply to internships--%>
+
                     <fmt:formatDate var="todayDate" value="${now}" pattern="yyyyMMdd"/>
                     <fmt:formatDate var="deadlineDate" value="${internship.applicationDeadline}" pattern="yyyyMMdd"/>
-                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && todayDate <= deadlineDate}">
+
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && todayDate <= deadlineDate }">
                         <s:sidebarButton
                                 text="Apply Now"
                                 type="link"

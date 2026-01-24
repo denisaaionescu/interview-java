@@ -20,6 +20,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
 import jakarta.persistence.TypedQuery;
+import jakarta.servlet.http.Part;
 import jakarta.validation.ConstraintViolationException;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.*;
@@ -56,6 +57,9 @@ public class StudentBean {
 
     @Inject
     PositionBean positionBean;
+
+    @Inject
+    PasswordBean passwordBean;
 
     public List<StudentProfileDto> findAllStudents() {
         try {
@@ -689,4 +693,70 @@ public class StudentBean {
                 )
         );
     }
+    public StudentEditProfileDto getProfileData(String idParam, String userEmail, boolean isStaff) {
+        Student student;
+
+        if (isStaff) {
+            Long id = Long.parseLong(idParam);
+            student = entityManager.find(Student.class, id);
+        } else {
+            student = entityManager.createQuery("SELECT s FROM Student s WHERE s.email = :email", Student.class)
+                    .setParameter("email", userEmail)
+                    .getResultStream().findFirst().orElse(null);
+        }
+
+
+        if (student == null) return null;
+
+        return new StudentEditProfileDto(
+                student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getEmail(),
+                null,
+                student.getMajor(),
+                student.getDescription(),
+                student.getYear(),
+                fileBean.getPhotoByStudentId(student.getId()),
+                fileBean.getCVByStudentId(student.getId())
+        );
+    }
+
+    public void updateStudent(Long studentId, boolean isStaff,
+                              String fName, String lName, String email,
+                              String major, String yearStr, String pass,
+                              String desc, Part photo, Part cv) {
+
+        Student student = entityManager.find(Student.class, studentId);
+
+        if (isStaff) {
+            student.setFirstName(fName);
+            student.setLastName(lName);
+            student.setMajor(major);
+            student.setYear(Integer.parseInt(yearStr));
+
+            if (!email.equals(student.getEmail())) {
+                roleBean.updateRoleEmail(student.getEmail(), email);
+                student.setEmail(email);
+            }
+
+            if (pass != null && !pass.trim().isEmpty()) {
+                student.setPasswordHash(passwordBean.convertToSha256(pass));
+            }
+        }
+
+        student.setDescription(desc);
+
+        try {
+            if (photo != null && photo.getSize() > 0) {
+                fileBean.uploadStudentPhoto(studentId, photo.getSubmittedFileName(), photo.getContentType(), photo.getInputStream().readAllBytes());
+            }
+            if (cv != null && cv.getSize() > 0) {
+                fileBean.uploadStudentCV(studentId, cv.getSubmittedFileName(), cv.getContentType(), cv.getInputStream().readAllBytes());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
