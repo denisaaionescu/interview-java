@@ -1,4 +1,4 @@
-package com.inginerie.software.servlets.profile;
+package com.inginerie.software.servlets.internship;
 
 import com.inginerie.software.common.position.PositionEditDto;
 import com.inginerie.software.ejb.PositionBean;
@@ -13,8 +13,8 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-@WebServlet(name = "EditPositionProfile", value = "/EditPositionProfile")
-public class EditPositionProfile extends HttpServlet {
+@WebServlet(name = "EditInternship", value = "/EditInternship")
+public class EditInternship extends HttpServlet {
 
     @Inject
     PositionBean positionBean;
