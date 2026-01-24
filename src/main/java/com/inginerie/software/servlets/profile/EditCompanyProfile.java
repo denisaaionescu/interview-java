@@ -67,6 +67,7 @@ public class EditCompanyProfile extends HttpServlet {
                 "ana.ionescu@techcorp.com",
                 Status.APPROVED,
                 companyProfile,
+                null,
                 null
         );
 

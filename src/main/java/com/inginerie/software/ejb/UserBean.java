@@ -91,6 +91,7 @@ public class UserBean {
                             u.getCompanyProfile().getWebsite(),
                             u.getCompanyProfile().getDescription()
                     ) : null,
+                    null,
                     null
 
             );
@@ -147,6 +148,7 @@ public class UserBean {
         );
 
         List<PositionProfileDto> positionProfileDtos = new ArrayList<>();
+        List<PositionProfileDto> acceptedPositions = new ArrayList<>();
         for (Position position : user.getPositions()) {
             PositionProfileDto positionProfileDto = new PositionProfileDto(
                     position.getId(),
@@ -155,6 +157,9 @@ public class UserBean {
                     position.getStatus()
             );
             positionProfileDtos.add(positionProfileDto);
+            if (position.getStatus() == Status.APPROVED) {
+                acceptedPositions.add(positionProfileDto);
+            }
         }
 
         return new UserProfileDto(
@@ -164,7 +169,8 @@ public class UserBean {
                 user.getEmail(),
                 user.getStatus(),
                 companyProfileDto,
-                positionProfileDtos
+                positionProfileDtos,
+                acceptedPositions
         );
     }
 
@@ -192,6 +198,7 @@ public class UserBean {
                     user.getEmail(),
                     user.getStatus(),
                     companyProfileDto,
+                    null,
                     null
             );
             userProfileDtos.add(userProfileDto);

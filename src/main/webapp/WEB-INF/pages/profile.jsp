@@ -180,7 +180,8 @@
                             <s:sidebarItem label="status">
                                 <t:statusBadge status="${user.status}"/>
                             </s:sidebarItem>
-                            <s:sidebarItem label="posted positions" value="${positions.size()}"/>
+<%--                            <s:sidebarItem label="posted positions" value="${user.positions.size()}"/>--%>
+                           <s:sidebarItem label="posted positions" value="${user.acceptedPositions.size()}"/>
                         </s:sidebar>
 
                     </c:otherwise>

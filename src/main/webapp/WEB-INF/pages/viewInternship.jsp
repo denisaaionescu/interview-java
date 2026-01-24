@@ -28,14 +28,16 @@
                         </c:if>
                         <c:if test="${internship.status == 'APPROVED' || internship.status == 'REJECTED'}">
                             <t:button text="Delete Position" href="ViewInternships" icon="minus"/>
-                            <t:button text="Edit Position"  href="EditPositionProfile?id=${internship.id}"/>
+                            <t:button text="Edit Position"  href="EditInternship?id=${internship.id}"/>
                         </c:if>
                     </div>
                 </c:if>
             </div>
             <div class="company-name">
                 at ${internship.company.companyName}
+                <c:if test="${!pageContext.request.isUserInRole('STUDENT')}">
                 <span class="position-status status-${internship.status}">${internship.status}</span>
+                </c:if>
             </div>
         </div>
 

@@ -2,7 +2,7 @@
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<t:pageTemplateWithMenu cssFilename="editPositionProfile">
+<t:pageTemplateWithMenu cssFilename="editInternship">
 
     <div class="form-wrapper">
         <div class="form-header">
@@ -10,7 +10,7 @@
             <p>Update your position information below.</p>
         </div>
 
-        <form action="${pageContext.request.contextPath}/EditPositionProfile" method="POST" class="styled-form">
+        <form action="${pageContext.request.contextPath}/EditInternship" method="POST" class="styled-form">
             <div class="form-group">
                 <label for="title">Title</label>
                 <input type="text" id="title" name="title" value="${internship.title}" required>
