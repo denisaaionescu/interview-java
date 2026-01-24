@@ -83,18 +83,18 @@
 
             <aside class="sidebar">
                 <s:sidebar title="Position Details">
-                    <s:sidebarItem label="available slots" value="${internship.numberOfSlots}"/>
+                    <s:sidebarItem label="available slots" text="${internship.numberOfSlots}"/>
                     <s:sidebarItem label="applications deadline">
                         <fmt:formatDate value="${internship.applicationDeadline}"
                                         pattern="dd MMM yyyy"/>
                     </s:sidebarItem>
-                    <s:sidebarItem label="company" value="${internship.company.companyName}"/>
+                    <s:sidebarItem label="company" text="${internship.company.companyName}"/>
                     <s:sidebarItem
                             label="contact person"
-                            value="${internship.company.representativeFirstName} ${internship.company.representativeLastName}"/>
+                            text="${internship.company.representativeFirstName} ${internship.company.representativeLastName}"/>
                     <s:sidebarItem
                             label="contact email"
-                            value="${internship.company.representativeEmail}"
+                            text="${internship.company.representativeEmail}"
                             href="mailto:${internship.company.representativeEmail}"/>
                     <%--Only students can apply to internships--%>
                     <fmt:formatDate var="todayDate" value="${now}" pattern="yyyyMMdd"/>
