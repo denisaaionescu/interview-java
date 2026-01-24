@@ -40,6 +40,24 @@ public class ViewStudents extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        if ("deleteAll".equals(action)) {
+            boolean isAuthorized = request.isUserInRole("DEPARTMENT_REPRESENTATIVE") || request.isUserInRole("ADMIN");
+
+            if (isAuthorized) {
+                try {
+                    studentBean.deleteAllStudents();
+                    request.getSession().setAttribute("message", "All students have been deleted successfully.");
+                } catch (Exception e) {
+                    request.getSession().setAttribute("message", "Error deleting students: " + e.getMessage());
+                }
+            } else {
+                request.getSession().setAttribute("message", "Unauthorized action! Only Department Representatives or Admins can perform this.");
+            }
+        }
+
+        response.sendRedirect(request.getContextPath() + "/ViewStudents");
 
     }
 }
