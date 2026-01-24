@@ -9,6 +9,7 @@
     </head>
     <body>
         <main class="container-fluid mt-5">
+            <t:messageBox />
             <jsp:doBody/>
         </main>
     </body>

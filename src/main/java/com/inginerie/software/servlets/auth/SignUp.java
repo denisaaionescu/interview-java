@@ -40,7 +40,6 @@ public class SignUp extends HttpServlet {
         String description = request.getParameter("companyDescription");
 
         userBean.createUser(firstName, lastName, email, password, status, role, companyName, domain, website, description);
-
         response.sendRedirect(request.getContextPath()+"/Login");
     }
 }
