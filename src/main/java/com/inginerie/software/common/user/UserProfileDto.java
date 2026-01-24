@@ -14,8 +14,9 @@ public class UserProfileDto {
     private final Status status;
     private final CompanyProfileDto companyProfile;
     private final List<PositionProfileDto> positions;
+    private final List<PositionProfileDto> acceptedPositions;
 
-    public UserProfileDto(Long id, String firstName, String lastName, String email, Status status, CompanyProfileDto companyProfile, List<PositionProfileDto> positions) {
+    public UserProfileDto(Long id, String firstName, String lastName, String email, Status status, CompanyProfileDto companyProfile, List<PositionProfileDto> positions, List<PositionProfileDto> acceptedPositions) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -23,6 +24,7 @@ public class UserProfileDto {
         this.status = status;
         this.companyProfile = companyProfile;
         this.positions = positions;
+        this.acceptedPositions = acceptedPositions;
     }
 
     public Long getId() {
@@ -51,5 +53,9 @@ public class UserProfileDto {
 
     public List<PositionProfileDto> getPositions() {
         return positions;
+    }
+
+    public List<PositionProfileDto> getAcceptedPositions() {
+        return acceptedPositions;
     }
 }
