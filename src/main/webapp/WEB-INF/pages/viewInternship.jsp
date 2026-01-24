@@ -99,7 +99,7 @@
                     <%--Only students can apply to internships--%>
                     <fmt:formatDate var="todayDate" value="${now}" pattern="yyyyMMdd"/>
                     <fmt:formatDate var="deadlineDate" value="${internship.applicationDeadline}" pattern="yyyyMMdd"/>
-                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && todayDate <= deadlineDate}">
+                    <c:if test="${pageContext.request.isUserInRole('STUDENT') && todayDate <= deadlineDate }">
                         <s:sidebarButton
                                 text="Apply Now"
                                 type="link"

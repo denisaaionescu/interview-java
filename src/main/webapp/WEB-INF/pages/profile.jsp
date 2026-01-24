@@ -19,7 +19,12 @@
                     <div class="den">
                         <div class="profile-info">
                             <h1 class="profile-title">${student.firstName} ${student.lastName}</h1>
-                            <div class="profile-subtitle">${student.email}</div>
+                            <div class="email-status">
+                                <span class="profile-subtitle">${student.email}</span>
+                                <span class="status-badge ${student.hasInternship ? 'assigned' : 'unassigned'}">
+                                    ${student.hasInternship ? 'Assigned' : 'Unassigned'}
+                                </span>
+                            </div>
                         </div>
                         <div class="profile-actions">
                             <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">
