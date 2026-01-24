@@ -1,4 +1,5 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <%@ attribute name="applicantName" %>
 <%@ attribute name="applicationDate" type="java.util.Date" %>
 <%@ attribute name="status" %>
@@ -21,7 +22,5 @@
         </div>
     </div>
 
-    <a href="ViewApplication?id=${id}" class="view-app-btn">
-        View Application
-    </a>
+    <t:button text="View Application" href="ViewApplication?id=${id}"/>
 </div>
