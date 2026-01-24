@@ -10,6 +10,7 @@ import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.endpoints.AdminNotificationEndpoint;
+import com.inginerie.software.common.position.*;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -528,6 +529,64 @@ public class PositionBean {
                 throw new EJBException("Position not found with ID: " + internshipId);
             }
             return position.getAvailableSlots() > 0;
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public PositionEditDto getPositionForEdit(Long positionId, Long currentUserId, boolean isCompany) {
+        try {
+            Position p = entityManager.find(Position.class, positionId);
+            if (p == null) {
+                return null;
+            }
+
+            if (isCompany && !p.getUser().getId().equals(currentUserId)) {
+                return null;
+            }
+
+            return new PositionEditDto(
+                    p.getId(),
+                    p.getTitle(),
+                    p.getDescription(),
+                    p.getRequirements(),
+                    p.getAvailableSlots(),
+                    p.getApplicationDeadline()
+            );
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public void updatePositionProfile(Long positionId, String title, String description,
+                                      String requirements, Integer slots, Date deadline,
+                                      Long currentUserId, boolean isCompany) {
+        try {
+            Position position = entityManager.find(Position.class, positionId);
+            if (position == null) {
+                throw new EJBException("Position not found");
+            }
+
+            if (isCompany && !position.getUser().getId().equals(currentUserId)) {
+                throw new SecurityException("Access denied: You cannot edit this position.");
+            }
+
+            if (deadline != null && !deadline.equals(position.getApplicationDeadline())) {
+                if (deadline.after(settingBean.getFinalDeadlineSetting())) {
+                    throw new EJBException("Application deadline cannot be after the final deadline.");
+                }
+            }
+
+            position.setTitle(title);
+            position.setDescription(description);
+            position.setRequirements(requirements);
+            position.setAvailableSlots(slots);
+            position.setApplicationDeadline(deadline);
+
+            entityManager.merge(position);
+
+        } catch (SecurityException se) {
+            throw new EJBException(se.getMessage());
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

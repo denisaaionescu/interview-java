@@ -8,6 +8,8 @@
 <%@ attribute name="text" required="true" %>
 <%-- For label (import button) --%>
 <%@ attribute name="targetId" required="false" %>
+<%@ attribute name="name" required="false" %>
+<%@ attribute name="value" required="false" %>
 
 <c:set var="iconButton">
     <c:choose>
@@ -37,7 +39,7 @@
     </c:choose>
 </c:set>
 
-<c:set var="onClickDialog" value="return confirm('Are you sure?');" />
+<c:set var="onClickDialog" value="return confirm('Are you sure?');"/>
 
 <c:choose>
     <%-- 1. If href is present => it's a link --%>
@@ -54,7 +56,8 @@
 
     <%-- 3. Otherwise is a basic submit button--%>
     <c:otherwise>
-        <button type="submit" class="default-btn ${cssClass}" onclick="return confirm('Are you sure?');">
+        <button name="${name}" value="${value}" type="submit" class="default-btn ${cssClass}"
+                onclick="return confirm('Are you sure?');">
                 ${iconButton} ${text}
         </button>
     </c:otherwise>
