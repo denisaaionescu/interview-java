@@ -65,41 +65,58 @@
                             <s:sidebarItem label="application date">
                                 <fmt:formatDate value="${application.applicationDate}" pattern="dd MMM yyyy"/>
                             </s:sidebarItem>
+
+                            <%-- You can accept/reject/grade a student only if you are the owner of the posted internship --%>
                             <c:choose>
+                                <c:when test="${sessionUser.id == application.company.id}">
+                                    <c:choose>
+                                        <c:when test="${application.status == 'PENDING'}">
+                                            <c:if test="${application.interviewSummary != null}">
+                                                <s:sidebarItem label="interview summary"
+                                                               value="${application.interviewSummary}"/>
+                                            </c:if>
 
-                                <c:when test="${application.status == 'PENDING'}">
-                                    <c:if test="${application.interviewSummary != null}">
-                                        <s:sidebarItem label="interview summary"
-                                                       value="${application.interviewSummary}"/>
-                                    </c:if>
-                                    <c:if test="${application.interviewSummary == null}">
-                                        <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
-                                            <input type="hidden" name="applicationId" value="${application.id}">
-                                            <textarea name="interviewSummary" class="dark-textarea"
-                                                      placeholder="Type interview notes..." required>
-                                            </textarea>
-                                            <s:sidebarButton name="action" type="form-submit" text="Accept" value="Accept"/>
-                                            <s:sidebarButton name="action" type="form-submit" text="Reject" value="Reject"/>
-                                        </form>
-                                    </c:if>
+                                            <c:if test="${application.interviewSummary == null}">
+                                                <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
+                                                    <input type="hidden" name="applicationId" value="${application.id}">
+                                                    <label for="interviewSummary" class="item-label">
+                                                        Interview Summary
+                                                        <textarea name="interviewSummary" id="interviewSummary" class="dark-textarea"
+                                                                  placeholder="Type interview notes..." required></textarea>
+                                                    </label>
+                                                    <s:sidebarButton name="action" type="form-submit" text="Accept" value="Accept"/>
+                                                    <s:sidebarButton name="action" type="form-submit" text="Reject" value="Reject"/>
+                                                </form>
+                                            </c:if>
+                                        </c:when>
+
+                                        <c:when test="${application.status == 'APPROVED'}">
+                                            <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
+                                            <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
+                                                <input type="hidden" name="applicationId" value="${application.id}">
+                                                <label for="finalGrade" class="item-label">
+                                                    Final Grade
+                                                    <input type="number" name="finalGrade" id="finalGrade" class="dark-input"
+                                                           placeholder="Enter grade (1-10)" min="1" max="10">
+                                                </label>
+                                                <s:sidebarButton name="grade" type="form-submit" text="Grade Student"/>
+                                            </form>
+                                        </c:when>
+                                    </c:choose>
                                 </c:when>
 
-                                <c:when test="${application.status == 'APPROVED'}">
+                                <%-- Otherwise you are able to see only the results--%>
+                                <c:otherwise>
                                     <s:sidebarItem label="interview summary" value="${application.interviewSummary}"/>
-                                    <form metho="POST" action="${pageContext.request.contextPath}/EditApplication">
-                                        <input type="hidden" name="applicationId" value="${application.id}">
-                                        <input type="number" name="finalGrade" class="dark-input"
-                                               placeholder="Enter grade (1-10)" min="1" max="10">
-                                        <s:sidebarButton name="grade" type="form-submit" text="Grade Student"/>
-                                    </form>
-                                </c:when>
-
+                                    <s:sidebarItem label="final grade" value="${application.finalGrade}"/>
+                                </c:otherwise>
                             </c:choose>
+
                         </s:sidebar>
 
                     </c:when>
 
-                    <%--Company Details Sidebar (for students)--%>
+                    <%--Company Details Sidebar (for applicant  student)--%>
                     <c:otherwise>
 
                         <s:sidebar title="Application Details">
