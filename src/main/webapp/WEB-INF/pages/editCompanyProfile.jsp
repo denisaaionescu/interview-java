@@ -52,7 +52,7 @@
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" href="Profile"/>
+                <t:button text="Cancel" href="Profile?id=${profile.representativeId}"/>
                 <t:button text="Save Changes"/>
             </div>
         </form>
