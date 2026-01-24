@@ -2,6 +2,7 @@ package com.inginerie.software.servlets.internship;
 
 import com.inginerie.software.common.position.PositionEditDto;
 import com.inginerie.software.ejb.PositionBean;
+import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -18,7 +19,8 @@ public class EditInternship extends HttpServlet {
 
     @Inject
     PositionBean positionBean;
-
+    @Inject
+    UserBean userBean;
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String idParam = request.getParameter("id");
@@ -29,6 +31,14 @@ public class EditInternship extends HttpServlet {
         }
 
         Long currentUserId = (Long) request.getSession().getAttribute("userId");
+
+        if (currentUserId == null) {
+            String userEmail = request.getRemoteUser();
+            if (userEmail != null) {
+                currentUserId = userBean.getUserIdByEmail(userEmail);
+                request.getSession().setAttribute("userId", currentUserId);
+            }
+        }
         boolean isCompany = request.isUserInRole("COMPANY_REPRESENTATIVE");
 
         PositionEditDto dto = positionBean.getPositionForEdit(Long.parseLong(idParam), currentUserId, isCompany);
@@ -39,7 +49,7 @@ public class EditInternship extends HttpServlet {
         }
 
         request.setAttribute("internship", dto);
-        request.getRequestDispatcher("/WEB-INF/pages/editPositionProfile.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/editInternship.jsp").forward(request, response);
     }
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
@@ -58,8 +68,14 @@ public class EditInternship extends HttpServlet {
 
             String deadlineStr = request.getParameter("applicationDeadline");
             Date deadline = new SimpleDateFormat("yyyy-MM-dd").parse(deadlineStr);
-
             Long currentUserId = (Long) request.getSession().getAttribute("userId");
+            if (currentUserId == null) {
+                String userEmail = request.getRemoteUser();
+                if (userEmail != null) {
+                    currentUserId = userBean.getUserIdByEmail(userEmail);
+                }
+            }
+
             boolean isCompany = request.isUserInRole("COMPANY_REPRESENTATIVE");
 
             positionBean.updatePositionProfile(
