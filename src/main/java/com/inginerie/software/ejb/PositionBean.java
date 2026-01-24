@@ -589,30 +589,34 @@ public class PositionBean {
         try {
             StringBuilder jpql = new StringBuilder("SELECT p FROM Position p");
 
-            if (isCompany) {
+            if (isCompany && currentUserId != null) {
                 jpql.append(" WHERE p.user.id = :userId");
             }
 
             TypedQuery<Position> query = entityManager.createQuery(jpql.toString(), Position.class);
 
-            if (isCompany) {
+            if (isCompany && currentUserId != null) {
                 query.setParameter("userId", currentUserId);
             }
 
             List<Position> positionsToDelete = query.getResultList();
 
             for (Position p : positionsToDelete) {
-                // Rupem legatura cu userul in memorie inainte de stergere
+                // deleted object would be re-saved by cascade without this step
                 if (p.getUser() != null) {
                     p.getUser().getPositions().remove(p);
+                    p.setUser(null);
                 }
+
                 entityManager.remove(p);
             }
 
-            LOG.info("Deleted " + positionsToDelete.size() + " positions.");
+            entityManager.flush();
+
+            LOG.info("Deleted " + positionsToDelete.size() + " positions" + (isCompany ? " for user " + currentUserId : " (Global Delete)"));
 
         } catch (Exception ex) {
-            LOG.severe("Error deleting all positions: " + ex.getMessage());
+            LOG.severe("Error deleting positions: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }
