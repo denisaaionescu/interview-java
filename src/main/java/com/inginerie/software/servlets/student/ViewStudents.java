@@ -24,10 +24,12 @@ public class ViewStudents extends HttpServlet {
         String pageString = request.getParameter("page");
         String searchValue = request.getParameter("searchValue");
         String internshipStatus = request.getParameter("internshipStatus");
+
         try {
             int currentPage = Integer.parseInt(pageString);
 
-            StudentListViewDto studentListView = studentBean.getStudentListView(currentPage, searchValue, internshipStatus);
+            String userEmail = request.getUserPrincipal().getName();
+            StudentListViewDto studentListView = studentBean.getStudentListView(currentPage, searchValue, internshipStatus, userEmail);
 
             request.setAttribute("studentListView", studentListView);
             request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
