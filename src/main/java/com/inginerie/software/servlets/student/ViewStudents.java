@@ -21,6 +21,7 @@ public class ViewStudents extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
         String pageString = request.getParameter("page");
         String searchValue = request.getParameter("searchValue");
         String internshipStatus = request.getParameter("internshipStatus");
@@ -34,8 +35,8 @@ public class ViewStudents extends HttpServlet {
             request.setAttribute("studentListView", studentListView);
             request.getRequestDispatcher("/WEB-INF/pages/students.jsp").forward(request, response);
 
-        } catch (NumberFormatException e) {
-            request.setAttribute("error", "Invalid page number. Showing first page.");
+        } catch (Exception e) {
+            request.getSession().setAttribute("message", "Error: " + e.getMessage());
         }
     }
 

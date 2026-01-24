@@ -29,35 +29,29 @@ public class ViewInternships extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        Object success = request.getSession().getAttribute("message");
-        if (success != null && success.toString().equals("true")) {
-            request.setAttribute("message", success);
-        }
-
         String searchValue = request.getParameter("searchValue");
         String page = request.getParameter("page");
 
-        Long companyUserId = null;
-
-        if (request.isUserInRole("COMPANY_REPRESENTATIVE")) {
-            String userEmail = request.getRemoteUser();
-            if (userEmail != null) {
-                companyUserId = userBean.getUserIdByEmail(userEmail);
-            }
-        }
-
-        Integer currentPage = null;
         try {
-            currentPage = Integer.parseInt(page);
-        } catch (NumberFormatException e) {
-            currentPage = 1;
+            int currentPage = Integer.parseInt(page);
+
+            Long companyUserId = null;
+            if (request.isUserInRole("COMPANY_REPRESENTATIVE")) {
+                String userEmail = request.getRemoteUser();
+                if (userEmail != null) {
+                    companyUserId = userBean.getUserIdByEmail(userEmail);
+                }
+            }
+
+            String userEmail = request.getUserPrincipal().getName();
+            PositionListViewDto positionListView = positionBean.getPositionListView(currentPage, companyUserId, searchValue, userEmail);
+
+            request.setAttribute("positionListView", positionListView);
+            request.getRequestDispatcher("/WEB-INF/pages/internships.jsp").forward(request, response);
+
+        } catch (Exception e) {
+            request.getSession().setAttribute("message", "Error: " +  e.getMessage());
         }
-
-        String userEmail = request.getUserPrincipal().getName();
-        PositionListViewDto positionListView = positionBean.getPositionListView(currentPage, companyUserId, searchValue, userEmail);
-
-        request.setAttribute("positionListView", positionListView);
-        request.getRequestDispatcher("/WEB-INF/pages/internships.jsp").forward(request, response);
     }
 
     @Override
