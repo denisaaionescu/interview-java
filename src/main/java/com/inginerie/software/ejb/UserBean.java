@@ -1,5 +1,6 @@
 package com.inginerie.software.ejb;
 
+import com.inginerie.software.common.company.CompanyEditProfileDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.Status;
@@ -310,6 +311,64 @@ public class UserBean {
         } catch (NonUniqueResultException e) {
             LOG.severe("Data Integrity Error: Multiple students found with email: " + email);
             return null;
+        }
+    }
+
+    public CompanyEditProfileDto getCompanyEditProfile(Long userId) {
+        LOG.info("getCompanyEditProfile for userId: " + userId);
+        try {
+            User user = entityManager.find(User.class, userId);
+
+            if (user == null) {
+                return null;
+            }
+
+            CompanyProfile cp = user.getCompanyProfile();
+
+            return new CompanyEditProfileDto(
+                    user.getId(),                // representativeId
+                    cp.getId(),                  // companyId
+                    cp.getName(),                // companyName
+                    cp.getDomain(),              // domain
+                    cp.getWebsite(),             // website
+                    cp.getDescription(),         // description
+                    user.getFirstName(),         // representativeFirstName
+                    user.getLastName(),          // representativeLastName
+                    user.getEmail()              // representativeEmail
+            );
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public boolean isEmailTaken(String email, Long currentUserId) {
+        List<User> users = entityManager.createQuery(
+                        "SELECT u FROM User u WHERE u.email = :email AND u.id <> :userId", User.class)
+                .setParameter("email", email)
+                .setParameter("userId", currentUserId)
+                .getResultList();
+        return !users.isEmpty();
+    }
+
+    public void updateUserContactDetails(Long userId, String firstName, String lastName, String newEmail) throws Exception {
+        User user = entityManager.find(User.class, userId);
+
+        if (user != null) {
+            String oldEmail = user.getEmail();
+
+            if (!oldEmail.equalsIgnoreCase(newEmail)) {
+                if (isEmailTaken(newEmail, userId)) {
+                    throw new Exception("Email already in use by another account.");
+                }
+            }
+
+            user.setFirstName(firstName);
+            user.setLastName(lastName);
+
+            if (!oldEmail.equalsIgnoreCase(newEmail)) {
+                user.setEmail(newEmail);
+                roleBean.updateRoleEmail(oldEmail, newEmail);
+            }
         }
     }
 }
