@@ -61,6 +61,24 @@ public class ViewInternships extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        if ("deleteAll".equals(action)) {
+            boolean isCompany = request.isUserInRole("COMPANY_REPRESENTATIVE");
+            Long currentUserId = null;
+
+            if (isCompany) {
+                String userEmail = request.getRemoteUser();
+                if (userEmail != null) {
+                    currentUserId = userBean.getUserIdByEmail(userEmail);
+                }
+            }
+
+            positionBean.deleteAllPositions(currentUserId, isCompany);
+
+            request.getSession().setAttribute("message", "All internships have been deleted successfully.");
+        }
+        response.sendRedirect(request.getContextPath() + "/ViewInternships");
 
     }
 }

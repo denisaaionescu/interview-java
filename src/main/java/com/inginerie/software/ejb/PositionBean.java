@@ -530,6 +530,38 @@ public class PositionBean {
         }
     }
 
+    public void deleteAllPositions(Long currentUserId, boolean isCompany) {
+        try {
+            StringBuilder jpql = new StringBuilder("SELECT p FROM Position p");
+
+            if (isCompany) {
+                jpql.append(" WHERE p.user.id = :userId");
+            }
+
+            TypedQuery<Position> query = entityManager.createQuery(jpql.toString(), Position.class);
+
+            if (isCompany) {
+                query.setParameter("userId", currentUserId);
+            }
+
+            List<Position> positionsToDelete = query.getResultList();
+
+            for (Position p : positionsToDelete) {
+                // Rupem legatura cu userul in memorie inainte de stergere
+                if (p.getUser() != null) {
+                    p.getUser().getPositions().remove(p);
+                }
+                entityManager.remove(p);
+            }
+
+            LOG.info("Deleted " + positionsToDelete.size() + " positions.");
+
+        } catch (Exception ex) {
+            LOG.severe("Error deleting all positions: " + ex.getMessage());
+            throw new EJBException(ex);
+        }
+    }
+
 }
 
 
