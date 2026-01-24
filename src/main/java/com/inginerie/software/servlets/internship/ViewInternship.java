@@ -33,7 +33,7 @@ public class ViewInternship extends HttpServlet {
         Object message = request.getSession().getAttribute("message");
         if (message != null && !message.toString().isEmpty()) {
             request.setAttribute("message", message.toString());
-            request.getSession().removeAttribute("message");
+//            request.getSession().removeAttribute("message");
         }
 
         String idParam = request.getParameter("id");

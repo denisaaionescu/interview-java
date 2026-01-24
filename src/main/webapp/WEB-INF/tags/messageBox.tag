@@ -1,7 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 <c:if test="${not empty sessionScope.message}">
     <script>
         document.addEventListener('DOMContentLoaded', function() {
