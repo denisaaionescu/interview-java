@@ -11,45 +11,48 @@
         </div>
 
         <form action="${pageContext.request.contextPath}/EditCompanyProfile" method="POST" class="styled-form">
+            <input type="hidden" name="userId" value="${profile.representativeId}">
+            <input type="hidden" name="companyId" value="${profile.companyId}">
+
             <div class="form-group">
                 <label for="companyName">Company Name</label>
-                <input type="text" id="companyName" name="companyName" value="${profile.user.companyProfile.name}" required>
+                <input type="text" id="companyName" name="companyName" value="${profile.companyName}" required>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="domain">Domain</label>
-                    <input type="text" id="domain" name="domain" value="${profile.user.companyProfile.domain}" placeholder="e.g. Software Development" required>
+                    <input type="text" id="domain" name="domain" value="${profile.domain}" placeholder="e.g. Software Development" required>
                 </div>
                 <div class="form-group">
                     <label for="website">Website</label>
-                    <input type="text" id="website" name="website" value="${profile.user.companyProfile.website}" placeholder="e.g. www.company.com" required>
+                    <input type="text" id="website" name="website" value="${profile.website}" placeholder="e.g. www.company.com" required>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea id="description" name="description" rows="4" placeholder="Tell students about your company...">${profile.user.companyProfile.description}</textarea>
+                <textarea id="description" name="description" rows="4" placeholder="Tell students about your company...">${profile.description}</textarea>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="firstName">Contact Person First Name</label>
-                    <input type="text" id="firstName" name="firstName" value="${profile.user.firstName}" required>
+                    <input type="text" id="firstName" name="firstName" value="${profile.representativeFirstName}" required>
                 </div>
                 <div class="form-group">
                     <label for="lastName">Contact Person Last Name</label>
-                    <input type="text" id="lastName" name="lastName" value="${profile.user.lastName}" required>
+                    <input type="text" id="lastName" name="lastName" value="${profile.representativeLastName}" required>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="${profile.user.email}" required>
+                <input type="email" id="email" name="email" value="${profile.representativeEmail}" required>
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" href="Profile?id=${profile.user.id}"/>
+                <t:button text="Cancel" href="Profile"/>
                 <t:button text="Save Changes"/>
             </div>
         </form>
