@@ -29,13 +29,11 @@
             <div class="table-body">
                 <c:forEach var="internship" items="${positionListView.positions}">
                     <c:set var="isPending" value="${internship.status == 'PENDING'}"/>
-                    <c:set var="canSeePending"
-                           value="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}"/>
-                    <c:if test="${canSeePending || !isPending}">
+                    <c:if test="${!isPending}">
                         <div class="table-row ${internship.status == 'PENDING' ? 'row-pending' : ''}">
                             <div class="internship-title">
                                 <a href="${pageContext.request.contextPath}/ViewInternship?id=${internship.id}">${internship.title}</a>
-                                <c:if test="${internship.status == 'PENDING'}">
+                                <c:if test="${isPending}">
                                     <span class="pending-mini-tag">Pending</span>
                                 </c:if>
                             </div>
@@ -49,6 +47,7 @@
             </div>
         </form>
 
-        <t:paginationButtons currentPage="${positionListView.pagination.currentPage}" totalPages="${positionListView.pagination.totalPages}"/>
+        <t:paginationButtons currentPage="${positionListView.pagination.currentPage}"
+                             totalPages="${positionListView.pagination.totalPages}"/>
     </div>
 </t:pageTemplateWithMenu>

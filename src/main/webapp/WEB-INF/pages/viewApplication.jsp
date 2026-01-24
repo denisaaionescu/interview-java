@@ -22,7 +22,7 @@
                     <div class="messages-list">
                         <c:if test="${canSeeChat}">
                             <c:forEach var="msg" items="${application.messages}">
-                                <div class="message-wrapper ${msg.senderId == application.student.id ? 'received' : 'sent'}">
+                                <div class="message-wrapper ${msg.senderId == sessionUser.id ? 'sent' : 'received'}">
                                     <div class="message-bubble">
                                         <p>${msg.content}</p>
                                         <span class="message-time">
