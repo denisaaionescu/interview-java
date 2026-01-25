@@ -66,7 +66,16 @@
                                 </form>
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-                                <t:button text="Delete" href="Profile?id=${user.id}" icon="minus"/>
+
+                                <form method="POST" action="${pageContext.request.contextPath}/Profile"
+                                      style="display: inline;"
+                                      onsubmit="return confirm('Are you sure you want to delete this profile? All associated data (positions, applications) will be removed.');">
+
+                                    <input type="hidden" name="userId" value="${user.id}">
+                                    <input type="hidden" name="action" value="delete">
+                                    <t:button name="action" value="delete" text="Delete" style="delete"/>
+                                </form>
+
                                 <t:button text="Edit profile" href="EditCompanyProfile?id=${user.id}"/>
                             </c:if>
                         </div>

@@ -792,4 +792,19 @@ public class StudentBean {
         }
     }
 
+    public void deleteAllStudents() {
+        List<Student> students = entityManager.createQuery(
+                        "SELECT s FROM Student s", Student.class)
+                .getResultList();
+
+        for (Student s : students) {
+            entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
+                    .setParameter("email", s.getEmail())
+                    .executeUpdate();
+
+            entityManager.remove(s);
+        }
+        entityManager.flush();
+    }
+
 }

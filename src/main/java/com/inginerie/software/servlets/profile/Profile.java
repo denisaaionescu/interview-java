@@ -53,5 +53,57 @@ public class Profile extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        String action = request.getParameter("action");
+        String userIdStr = request.getParameter("userId");
+
+        try {
+            if ("delete".equals(action) && userIdStr != null) {
+                Long userIdToDelete = Long.parseLong(userIdStr);
+
+                String currentUserEmail = request.getUserPrincipal().getName();
+                User currentUser = userBean.findUserByEmail(currentUserEmail);
+
+                boolean isSelfDelete = currentUser.getId().equals(userIdToDelete);
+                boolean canDelete = request.isUserInRole("ADMIN") ||
+                        request.isUserInRole("DEPARTMENT_REPRESENTATIVE") ||
+                        isSelfDelete;
+
+                if (canDelete) {
+                    userBean.deleteUserAccount(userIdToDelete);
+
+                    if (isSelfDelete) {
+                        request.getSession().invalidate();
+                        response.sendRedirect(request.getContextPath() + "/Login?message=AccountDeleted");
+                    } else {
+                        response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
+                    }
+                    return;
+                } else {
+                    throw new ServletException("Unauthorized deletion attempt.");
+                }
+            }
+
+            // ... (Aici rămâne restul logicii pentru approve, reject, assign etc.) ...
+            else if ("approve".equals(action)) {
+                // logica ta existentă
+                // ...
+                response.sendRedirect(request.getContextPath() + "/Profile?id=" + userIdStr);
+            }
+            // ... etc ...
+
+        } catch (Exception e) {
+            // ACUM 'userIdStr' ESTE VIZIBIL AICI
+            e.printStackTrace(); // Vezi eroarea în consolă
+            request.getSession().setAttribute("message", "Error: " + e.getMessage());
+
+            // Redirect corect în caz de eroare
+            if (userIdStr != null && !userIdStr.isEmpty()) {
+                response.sendRedirect(request.getContextPath() + "/Profile?id=" + userIdStr);
+            } else {
+                response.sendRedirect(request.getContextPath() + "/ViewCompanies");
+            }
+        }
     }
+
+
 }

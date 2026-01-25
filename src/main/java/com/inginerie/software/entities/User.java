@@ -30,8 +30,7 @@ public class User {
     @Column(name = "last_name")
     private String lastName;
 
-    @OneToOne(orphanRemoval = true)
-    @JoinColumn(name = "company_profile_id")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private CompanyProfile companyProfile;
 
     private Status status;

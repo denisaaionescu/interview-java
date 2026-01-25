@@ -161,31 +161,30 @@ public class PositionBean {
         LOG.info("Deleting position with ID: " + positionId);
         try {
             Position position = entityManager.find(Position.class, positionId);
+
             if (position != null) {
-                // Step 1: Delete all messages associated with applications of this position
-                int deletedMessages = entityManager.createQuery(
-                                "DELETE FROM Message m WHERE m.application.id IN " +
-                                        "(SELECT a.id FROM Application a WHERE a.position.id = :positionId)")
-                        .setParameter("positionId", positionId)
-                        .executeUpdate();
-                LOG.info("Deleted " + deletedMessages + " messages for position " + positionId);
+                if (position.getUser() != null) {
+                    position.getUser().getPositions().remove(position);
+                }
 
-                // Step 2: Delete all applications associated with this position
-                int deletedApplications = entityManager.createQuery(
-                                "DELETE FROM Application a WHERE a.position.id = :positionId")
-                        .setParameter("positionId", positionId)
-                        .executeUpdate();
-                LOG.info("Deleted " + deletedApplications + " applications for position " + positionId);
+                if (position.getApplications() != null) {
+                    for (Application app : position.getApplications()) {
+                        if (app.getStudent() != null) {
+                            app.getStudent().getApplications().remove(app);
+                        }
+                    }
+                }
 
-                // Step 3: Now delete the position itself
                 entityManager.remove(position);
+
+                entityManager.flush();
+
                 LOG.info("Successfully deleted position " + positionId);
             } else {
                 LOG.warning("Position not found with ID: " + positionId);
             }
         } catch (Exception ex) {
             LOG.severe("Error deleting position " + positionId + ": " + ex.getMessage());
-            ex.printStackTrace();
             throw new EJBException(ex);
         }
     }
@@ -612,6 +611,42 @@ public class PositionBean {
         } catch (SecurityException se) {
             throw new EJBException(se.getMessage());
         } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public void deleteAllPositions(Long currentUserId, boolean isCompany) {
+        try {
+            StringBuilder jpql = new StringBuilder("SELECT p FROM Position p");
+
+            if (isCompany && currentUserId != null) {
+                jpql.append(" WHERE p.user.id = :userId");
+            }
+
+            TypedQuery<Position> query = entityManager.createQuery(jpql.toString(), Position.class);
+
+            if (isCompany && currentUserId != null) {
+                query.setParameter("userId", currentUserId);
+            }
+
+            List<Position> positionsToDelete = query.getResultList();
+
+            for (Position p : positionsToDelete) {
+                // deleted object would be re-saved by cascade without this step
+                if (p.getUser() != null) {
+                    p.getUser().getPositions().remove(p);
+                    p.setUser(null);
+                }
+
+                entityManager.remove(p);
+            }
+
+            entityManager.flush();
+
+            LOG.info("Deleted " + positionsToDelete.size() + " positions" + (isCompany ? " for user " + currentUserId : " (Global Delete)"));
+
+        } catch (Exception ex) {
+            LOG.severe("Error deleting positions: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }

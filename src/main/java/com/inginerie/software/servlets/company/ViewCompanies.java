@@ -47,6 +47,19 @@ public class ViewCompanies extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        if ("deleteAll".equals(action)) {
+            boolean isAuthorized = request.isUserInRole("DEPARTMENT_REPRESENTATIVE") || request.isUserInRole("ADMIN");
+
+            if (isAuthorized) {
+                companyBean.deleteAllCompanies();
+                request.getSession().setAttribute("message", "All companies and their associated data have been deleted successfully.");
+            } else {
+                request.getSession().setAttribute("message", "Unauthorized action! Only Department Representatives or Admins can perform this.");
+            }
+        }
+        response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
     }
 }
 

@@ -203,4 +203,19 @@ public class CompanyBean {
 
         return filteredCompanies;
     }
+
+    public void deleteAllCompanies( ) {
+        List<User> companyUsers = entityManager.createQuery(
+                        "SELECT u FROM User u WHERE u.companyProfile IS NOT NULL", User.class)
+                .getResultList();
+
+        for (User user : companyUsers) {
+            entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
+                    .setParameter("email", user.getEmail())
+                    .executeUpdate();
+
+            entityManager.remove(user);
+        }
+        entityManager.flush();
+    }
 }
