@@ -17,11 +17,11 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" value="${user.firstName} ${user.lastName}" readonly class="readonly-field">
+                    <input type="text" id="name" name="name" value="${student.firstName} ${student.lastName}" readonly class="readonly-field">
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" value="${user.email}" readonly class="readonly-field">
+                    <input type="email" id="email" name="email" value="${student.email}" readonly class="readonly-field">
                 </div>
             </div>
 

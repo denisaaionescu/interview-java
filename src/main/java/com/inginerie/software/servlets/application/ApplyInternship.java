@@ -34,15 +34,20 @@ public class ApplyInternship extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        Long internshipId = Long.parseLong(request.getParameter("id"));
-        Long userID = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
+        Long internshipId = null;
+        try {
+            internshipId = Long.parseLong(request.getParameter("id"));
+        } catch (NumberFormatException e) {
+            throw new RuntimeException(e);
+        }
+        StudentProfileDto student = studentBean.getStudentProfileDtoByEmail(request.getUserPrincipal().getName());
 
-        StudentProfileDto student = studentBean.findStudentById(userID);
-//        TODO
-        UserProfileDto user = userBean.findUserById(userID);
+        if (student != null && student.isHasInternship()) {
+            request.getSession().setAttribute("message", "Error: You already have an internship and cannot apply for another one.");
+            response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + internshipId);
+            return;
+        }
 
-
-        request.setAttribute("user", user);
         request.setAttribute("student", student);
         request.setAttribute("internshipId", internshipId);
         request.getRequestDispatcher("/WEB-INF/pages/applyInternship.jsp").forward(request, response);
