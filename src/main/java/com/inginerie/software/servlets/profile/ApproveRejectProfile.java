@@ -23,6 +23,8 @@ public class ApproveRejectProfile extends HttpServlet {
         String action = request.getParameter("action");
 
         try {
+            Status newStatus = "approve".equals(action) ? Status.APPROVED : Status.REJECTED;
+            userBean.updateUserStatus(userId, newStatus);
             Long userId = Long.parseLong(userIdParam);
 
             if ("approve".equals(action)) {
@@ -38,6 +40,11 @@ public class ApproveRejectProfile extends HttpServlet {
 
                 response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
             }
+
+            String message = newStatus == Status.APPROVED
+                    ? "INFO:Company successfully approved"
+                    : "INFO:Company successfully rejected";
+            request.getSession().setAttribute("message", message);
 
         } catch (Exception e) {
             request.getSession().setAttribute("message", "Error: " + e.getMessage());

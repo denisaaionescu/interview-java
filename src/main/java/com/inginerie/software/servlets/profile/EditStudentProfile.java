@@ -62,11 +62,12 @@ public class EditStudentProfile extends HttpServlet {
                     request.getPart("photo"),
                     request.getPart("cv")
             );
-
+            request.getSession().setAttribute("message", "INFO:Successfully updated profile");
             response.sendRedirect(request.getContextPath() + "/Profile?id=" + studentId);
 
         } catch (Exception ex) {
             ex.printStackTrace();
+            request.getSession().setAttribute("message", "ERROR: " + ex.getMessage());
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Update failed: " + ex.getMessage());
         }
     }

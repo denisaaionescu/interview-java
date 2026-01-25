@@ -86,6 +86,7 @@ public class CompanyBean {
             cp.setUser(user);
 
             entityManager.persist(cp);
+            // ------------------
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

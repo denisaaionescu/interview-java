@@ -12,6 +12,7 @@
 
         <form action="${pageContext.request.contextPath}/ApplyInternship" method="POST" enctype="multipart/form-data" class="styled-form">
             <input type="hidden" name="internshipId" value="${internshipId}">
+            <input type="hidden" name="studentId" value="${student.id}">
 
             <div class="form-row">
                 <div class="form-group">

@@ -34,10 +34,18 @@ public class ProfileBean {
         UserProfileDto userProfileDto = null;
         boolean isStudent = false;
 
+        entityManager.clear();
+
         if (userIdParam != null && !userIdParam.isEmpty()) {
             LOG.info("Viewing other profile");
 
-            User user = entityManager.find(User.class, Long.parseLong(userIdParam));
+            Long userId = null;
+            try {
+                userId = Long.parseLong(userIdParam);
+            } catch (NumberFormatException e) {
+                throw new RuntimeException(e);
+            }
+            User user = entityManager.find(User.class, userId);
             if (roleBean.getRoleByEmail(user.getEmail()).equals("STUDENT")) {
                 isStudent = true;
                 studentProfileDto = studentBean.getStudentProfileDtoByEmail(user.getEmail());

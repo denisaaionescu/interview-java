@@ -31,7 +31,7 @@ public class ViewCompanies extends HttpServlet {
         String page = request.getParameter("page");
 
         try {
-            int currentPage = Integer.parseInt(page);
+            int currentPage = (page != null && !page.isEmpty()) ? Integer.parseInt(page) : 1;
 
             String userEmail = request.getUserPrincipal().getName();
             CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue, userEmail);
