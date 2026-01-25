@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "students")
 public class Student extends User {
     @Column(name = "major")
     private String major;

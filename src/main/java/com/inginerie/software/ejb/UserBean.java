@@ -220,6 +220,7 @@ public class UserBean {
 
             entityManager.persist(user);
             entityManager.flush();
+            entityManager.refresh(user);
 
             companyBean.createCompanyProfile(companyName,
                     companyDomain,
