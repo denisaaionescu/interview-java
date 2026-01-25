@@ -1,10 +1,8 @@
 package com.inginerie.software.servlets.profile;
 
 import com.inginerie.software.common.Status;
-import com.inginerie.software.common.student.StudentEditProfileDto;
 import com.inginerie.software.ejb.UserBean;
 import jakarta.inject.Inject;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
