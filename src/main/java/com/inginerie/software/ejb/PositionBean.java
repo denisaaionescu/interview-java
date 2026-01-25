@@ -9,7 +9,6 @@ import com.inginerie.software.common.position.PositionListViewDto;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.position.PositionTableDto;
 import com.inginerie.software.common.position.PositionViewDto;
-import com.inginerie.software.endpoints.AdminNotificationEndpoint;
 import com.inginerie.software.common.position.*;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
@@ -110,8 +109,6 @@ public class PositionBean {
             user.getPositions().add(position);
 
             entityManager.persist(position);
-
-            AdminNotificationEndpoint.broadcast("INFO:Un nou internship a fost adăugat: " + title);
 
         } catch (Exception ex) {
             throw new EJBException(ex);
