@@ -32,6 +32,9 @@ public class PositionBean {
     @Inject
     SettingBean settingBean;
 
+    @Inject
+    RoleBean roleBean;
+
     public List<PositionProfileDto> findAllPositions() {
         try {
             TypedQuery<Position> query = entityManager.createQuery(
@@ -494,7 +497,7 @@ public class PositionBean {
         }
     }
 
-    public PositionListViewDto getPositionListView(int currentPage, Long companyUserId, String searchValue) {
+    public PositionListViewDto getPositionListView(int currentPage, Long companyUserId, String searchValue, String userEmail) {
 
 //        get
         List<PositionTableDto> positions = getSortedPositionList(companyUserId);
@@ -503,16 +506,40 @@ public class PositionBean {
         List<String> fieldsToSearch = List.of("title");
         List<PositionTableDto> filteredPositions = helperBean.getFilteredList(positions, fieldsToSearch, searchValue);
 
+//        filter by role
+        String userRole = roleBean.getRoleByEmail(userEmail);
+        List<PositionTableDto> positionsFilteredByRole = filterPositionsByRole(filteredPositions, userRole);
+
 //        paginate
-        List<PositionTableDto> paginatedPositions = helperBean.getPaginatedList(filteredPositions, currentPage, ItemsPerPage.POSITIONS_ON_PAGE);
+        List<PositionTableDto> paginatedPositions = helperBean.getPaginatedList(positionsFilteredByRole, currentPage, ItemsPerPage.POSITIONS_ON_PAGE);
 
         return new PositionListViewDto(
                 paginatedPositions,
                 new Pagination(
                         currentPage,
-                        helperBean.calculateTotalPages(filteredPositions.size(), ItemsPerPage.POSITIONS_ON_PAGE)
+                        helperBean.calculateTotalPages(positionsFilteredByRole.size(), ItemsPerPage.POSITIONS_ON_PAGE)
                 )
         );
+    }
+
+    public List<PositionTableDto> filterPositionsByRole (List<PositionTableDto> positions, String userRole) {
+//      filter by company role is already done in function - getSortedPositionList
+        if (userRole.equals("ADMIN") || userRole.equals("DEPARTMENT_REPRESENTATIVE") || userRole.equals("COMPANY_REPRESENTATIVE")) {
+            return positions;
+        }
+
+        List<PositionTableDto> filteredPositions = new ArrayList<>();
+
+        for (PositionTableDto position : positions) {
+//          students can see only approved positions
+            if (userRole.equals("STUDENT")) {
+                if (position.getStatus() == Status.APPROVED) {
+                    filteredPositions.add(position);
+                }
+            }
+        }
+
+        return filteredPositions;
     }
 
     public boolean hasAvailableSlots(Long internshipId) {
