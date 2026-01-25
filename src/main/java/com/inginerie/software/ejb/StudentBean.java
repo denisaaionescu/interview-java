@@ -22,7 +22,6 @@ import jakarta.persistence.PersistenceException;
 import jakarta.persistence.TypedQuery;
 import jakarta.servlet.http.Part;
 import jakarta.validation.ConstraintViolationException;
-import org.apache.commons.math3.transform.RealTransformer;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -685,7 +684,7 @@ public class StudentBean {
 
 //        filter by user role
         String userRole = roleBean.getRoleByEmail(userEmail);
-        List<StudentTableDto> filteredInternshipsByRole = filterInternshipsByRole(filteredStudentsByInternshipStatus, userRole);
+        List<StudentTableDto> filteredInternshipsByRole = filterStudentsByRole(filteredStudentsByInternshipStatus, userRole);
 
 //        paginate
         List<StudentTableDto> paginatedStudents = helperBean.getPaginatedList(filteredInternshipsByRole, currentPage, ItemsPerPage.STUDENTS_ON_PAGE);
@@ -699,7 +698,7 @@ public class StudentBean {
         );
     }
 
-    public List<StudentTableDto> filterInternshipsByRole(List<StudentTableDto> students, String userRole) {
+    public List<StudentTableDto> filterStudentsByRole(List<StudentTableDto> students, String userRole) {
         if (userRole.equals("ADMIN") || userRole.equals("DEPARTMENT_REPRESENTATIVE")) {
             return students;
         }

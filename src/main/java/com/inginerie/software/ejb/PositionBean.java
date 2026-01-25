@@ -3,7 +3,6 @@ package com.inginerie.software.ejb;
 import com.inginerie.software.common.*;
 import com.inginerie.software.common.application.ApplicationPositionViewDto;
 import com.inginerie.software.common.company.CompanyPositionViewDto;
-import com.inginerie.software.common.company.CompanyTableDto;
 import com.inginerie.software.common.pagination.ItemsPerPage;
 import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.position.*;
@@ -518,7 +517,7 @@ public class PositionBean {
                 paginatedPositions,
                 new Pagination(
                         currentPage,
-                        helperBean.calculateTotalPages(filteredPositions.size(), ItemsPerPage.POSITIONS_ON_PAGE)
+                        helperBean.calculateTotalPages(positionsFilteredByRole.size(), ItemsPerPage.POSITIONS_ON_PAGE)
                 )
         );
     }

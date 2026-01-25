@@ -7,7 +7,6 @@ import com.inginerie.software.common.company.CompanyListViewDto;
 import com.inginerie.software.common.company.CompanyProfileDto;
 import com.inginerie.software.common.company.CompanyTableDto;
 import com.inginerie.software.entities.CompanyProfile;
-import com.inginerie.software.entities.Role;
 import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -193,7 +192,7 @@ public class CompanyBean {
         List<CompanyTableDto> filteredCompanies = new ArrayList<>();
 
         for (CompanyTableDto company : companies) {
-//            students cand see only approved companies
+//            students can see only approved companies
             if (userRole.equals("STUDENT")) {
                 if (company.getCompanyStatus() == Status.APPROVED) {
                     filteredCompanies.add(company);
@@ -202,5 +201,5 @@ public class CompanyBean {
         }
 
         return filteredCompanies;
-    };
+    }
 }
