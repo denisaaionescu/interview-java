@@ -72,11 +72,9 @@ public class Profile extends HttpServlet {
                     userBean.deleteUserAccount(userIdToDelete);
 
                     if (isSelfDelete) {
-                        // Dacă își șterge propriul cont -> Logout
                         request.getSession().invalidate();
                         response.sendRedirect(request.getContextPath() + "/Login?message=AccountDeleted");
                     } else {
-                        // Dacă adminul șterge -> Înapoi la listă
                         response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
                     }
                     return;

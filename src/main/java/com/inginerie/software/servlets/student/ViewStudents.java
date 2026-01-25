@@ -48,12 +48,12 @@ public class ViewStudents extends HttpServlet {
             if (isAuthorized) {
                 try {
                     studentBean.deleteAllStudents();
-                    request.getSession().setAttribute("message", "All students have been deleted successfully.");
+                    request.getSession().setAttribute("message", "INFO: All students have been deleted successfully.");
                 } catch (Exception e) {
-                    request.getSession().setAttribute("message", "Error deleting students: " + e.getMessage());
+                    request.getSession().setAttribute("message", "ERROR: Error deleting students: " + e.getMessage());
                 }
             } else {
-                request.getSession().setAttribute("message", "Unauthorized action! Only Department Representatives or Admins can perform this.");
+                request.getSession().setAttribute("message", "ERROR: Unauthorized action! Only Department Representatives or Admins can perform this.");
             }
         }
 
