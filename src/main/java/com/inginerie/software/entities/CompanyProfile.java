@@ -13,8 +13,7 @@ public class CompanyProfile {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @OneToOne(orphanRemoval = true)
-    @JoinColumn(name = "user_id")
+    @OneToOne(mappedBy = "companyProfile", cascade = CascadeType.ALL, orphanRemoval = true)
     private User user;
 
     @Column(name = "website")

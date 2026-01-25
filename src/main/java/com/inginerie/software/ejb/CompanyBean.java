@@ -76,13 +76,14 @@ public class CompanyBean {
             cp.setDomain(domain);
             cp.setWebsite(website);
             cp.setDescription(description);
-
             User user = entityManager.find(User.class, representativeId);
             user.setCompanyProfile(cp);
-            cp.setUser(user);
 
             entityManager.persist(cp);
-            // ------------------
+            entityManager.flush();
+            entityManager.refresh(cp);
+            entityManager.refresh(user);
+
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
