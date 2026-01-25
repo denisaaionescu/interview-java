@@ -33,7 +33,7 @@ public class ViewInternships extends HttpServlet {
         String page = request.getParameter("page");
 
         try {
-            int currentPage = Integer.parseInt(page);
+            int currentPage = (page != null && !page.isEmpty()) ? Integer.parseInt(page) : 1;
 
             Long companyUserId = null;
             if (request.isUserInRole("COMPANY_REPRESENTATIVE")) {

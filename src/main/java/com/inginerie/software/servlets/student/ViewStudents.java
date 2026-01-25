@@ -22,12 +22,12 @@ public class ViewStudents extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String pageString = request.getParameter("page");
+        String page = request.getParameter("page");
         String searchValue = request.getParameter("searchValue");
         String internshipStatus = request.getParameter("internshipStatus");
 
         try {
-            int currentPage = Integer.parseInt(pageString);
+            int currentPage = (page != null && !page.isEmpty()) ? Integer.parseInt(page) : 1;
 
             String userEmail = request.getUserPrincipal().getName();
             StudentListViewDto studentListView = studentBean.getStudentListView(currentPage, searchValue, internshipStatus, userEmail);
