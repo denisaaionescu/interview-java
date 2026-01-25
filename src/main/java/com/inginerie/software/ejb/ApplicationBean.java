@@ -344,4 +344,40 @@ public class ApplicationBean {
         app.setFinalGrade(finalGrade);
         entityManager.flush();
     }
+
+    public void handleFinalDeadlineReached() {
+        LOG.info("Final deadline has been reached! Deleting PENDING and REJECTED applications...");
+        try {
+            TypedQuery<Application> query = entityManager.createQuery(
+                    "SELECT a FROM Application a WHERE a.status = :statusPending or a.status = :statusRejected", Application.class);
+            query.setParameter("statusPending", Status.PENDING);
+            query.setParameter("statusRejected", Status.REJECTED);
+            List<Application> pendingApplications = query.getResultList();
+
+            LOG.info("Found " + pendingApplications.size() + " applications to delete");
+
+            for (Application app : pendingApplications) {
+                // Create a copy of the messages list to avoid ConcurrentModificationException
+                List<Message> messagesToDelete = new ArrayList<>(app.getMessages());
+
+                // Clear the association first
+                app.getMessages().clear();
+
+                // Then delete the messages
+                for (Message msg : messagesToDelete) {
+                    entityManager.remove(msg);
+                }
+
+                // Finally, remove the application
+                entityManager.remove(app);
+            }
+
+            entityManager.flush();
+            LOG.info("Successfully deleted " + pendingApplications.size() + " applications and their associated messages");
+        } catch (Exception e) {
+            LOG.severe("Error handling final deadline reached: " + e.getMessage());
+            e.printStackTrace();
+            throw new EJBException(e);
+        }
+    }
 }
