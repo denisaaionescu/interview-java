@@ -71,8 +71,7 @@
 
                                     <input type="hidden" name="userId" value="${user.id}">
                                     <input type="hidden" name="action" value="delete">
-
-                                    <input type="submit" value="DELETE TEST" style="background: red; color: white;">
+                                    <t:button name="action" value="delete" text="Delete" style="delete"/>
                                 </form>
 
                                 <t:button text="Edit profile" href="EditCompanyProfile?id=${user.id}"/>

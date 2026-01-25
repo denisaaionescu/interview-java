@@ -31,18 +31,29 @@ public class AcceptOrRejectInternship extends HttpServlet {
         if (action != null && positionId != null) {
             try {
                 Long posId = Long.parseLong(positionId);
-                if (action.equals("approve")) {
-                    positionBean.updatePositionStatus(posId, Status.APPROVED);
-                    request.getSession().setAttribute("message", "INFO: Successfully approved the internship.");
-                } else if (action.equals("reject")) {
-                    positionBean.updatePositionStatus(posId, Status.REJECTED);
-                    request.getSession().setAttribute("message", "INFO: Successfully rejected the internship.");
-                }
-            } catch (NumberFormatException e) {
-                throw new RuntimeException(e);
-            }
-        }
 
-        response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + positionId);
+                if ("approve".equals(action)) {
+                    positionBean.updatePositionStatus(posId, Status.APPROVED);
+                    request.getSession().setAttribute("message", "Info: Internship approved successfully.");
+
+                    response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + positionId);
+
+                } else if ("reject".equals(action)) {
+                    positionBean.deletePosition(posId);
+                    request.getSession().setAttribute("message", "Info: Internship rejected and deleted.");
+
+                    response.sendRedirect(request.getContextPath() + "/ViewInternships?page=1");
+                }
+
+            } catch (NumberFormatException e) {
+                request.getSession().setAttribute("message", "Error: Invalid ID.");
+                response.sendRedirect(request.getContextPath() + "/ViewInternships?page=1");
+            } catch (Exception e) {
+                request.getSession().setAttribute("message", "Error processing request: " + e.getMessage());
+                response.sendRedirect(request.getContextPath() + "/ViewInternships?page=1");
+            }
+        } else {
+            response.sendRedirect(request.getContextPath() + "/ViewInternships?page=1");
+        }
     }
 }

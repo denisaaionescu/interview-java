@@ -72,15 +72,15 @@ public class ViewInternships extends HttpServlet {
 
                 if (currentUserId != null) {
                     positionBean.deleteAllPositions(currentUserId, true);
-                    request.getSession().setAttribute("message", "All your internships and their applications have been deleted.");
+                    request.getSession().setAttribute("message", "Info: All your internships and their applications have been deleted.");
                 }
             }
             else if (isDepOrAdmin) {
                 positionBean.deleteAllPositions(null, false);
-                request.getSession().setAttribute("message", "All internships in the system have been deleted.");
+                request.getSession().setAttribute("message", "Info: All internships in the system have been deleted.");
             }
             else {
-                request.getSession().setAttribute("message", "Unauthorized action.");
+                request.getSession().setAttribute("message", "Error: Unauthorized action.");
             }
         }
         response.sendRedirect(request.getContextPath() + "/ViewInternships");

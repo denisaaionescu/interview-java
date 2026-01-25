@@ -63,6 +63,6 @@ public class AddInternship extends HttpServlet {
             return;
         }
         request.getSession().setAttribute("message", "Internship position created successfully.");
-        response.sendRedirect(request.getContextPath() + "/ViewInternships");
+        response.sendRedirect(request.getContextPath() + "/ViewInternships?page=1");
     }
 }
