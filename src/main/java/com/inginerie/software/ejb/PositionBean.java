@@ -5,6 +5,10 @@ import com.inginerie.software.common.application.ApplicationPositionViewDto;
 import com.inginerie.software.common.company.CompanyPositionViewDto;
 import com.inginerie.software.common.pagination.ItemsPerPage;
 import com.inginerie.software.common.pagination.Pagination;
+import com.inginerie.software.common.position.PositionListViewDto;
+import com.inginerie.software.common.position.PositionProfileDto;
+import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.common.position.*;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
@@ -336,7 +340,7 @@ public class PositionBean {
 
     //======================Used in ViewInternship servlet========================//
     public PositionViewDto getViewInternshipDetails(Long positionId, Long currentUserId, String userRole) {
-        LOG.info("getViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
+        LOG.info("dagetViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
         try {
             Position position = entityManager.find(Position.class, positionId);
             if (position == null) {

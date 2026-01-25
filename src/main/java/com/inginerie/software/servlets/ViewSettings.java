@@ -43,7 +43,7 @@ public class ViewSettings extends HttpServlet {
                 String value = request.getParameter(key);
                 settingBean.updateSetting(key, value);
             }
-
+            request.getSession().setAttribute("message", "INFO:Successfully modified the date.");
             response.sendRedirect("Settings");
         } catch (Exception e) {
             e.printStackTrace();

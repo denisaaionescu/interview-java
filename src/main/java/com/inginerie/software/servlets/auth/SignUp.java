@@ -40,7 +40,7 @@ public class SignUp extends HttpServlet {
         String description = request.getParameter("companyDescription");
 
         userBean.createUser(firstName, lastName, email, password, status, role, companyName, domain, website, description);
-
+        request.getSession().setAttribute("message", "INFO: Account created successfully. Please wait for approval.");
         response.sendRedirect(request.getContextPath()+"/Login");
     }
 }

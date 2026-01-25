@@ -33,7 +33,7 @@ public class ViewInternship extends HttpServlet {
         Object message = request.getSession().getAttribute("message");
         if (message != null && !message.toString().isEmpty()) {
             request.setAttribute("message", message.toString());
-            request.getSession().removeAttribute("message");
+//            request.getSession().removeAttribute("message");
         }
 
         String idParam = request.getParameter("id");
@@ -95,10 +95,10 @@ public class ViewInternship extends HttpServlet {
                 Long posId = Long.parseLong(positionId);
                 if (action.equals("approve")) {
                     positionBean.updatePositionStatus(posId, Status.APPROVED);
-                    request.getSession().setAttribute("message", "Successfully approved the internship.");
+                    request.getSession().setAttribute("message", "INFO:Successfully approved the internship.");
                 } else if (action.equals("reject")) {
                     positionBean.updatePositionStatus(posId, Status.REJECTED);
-                    request.getSession().setAttribute("message", "Successfully rejected the internship.");
+                    request.getSession().setAttribute("message", "INFO:Successfully rejected the internship.");
                 }
             } catch (NumberFormatException e) {
                 throw new RuntimeException(e);
