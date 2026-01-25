@@ -24,8 +24,8 @@ public class ApproveRejectProfile extends HttpServlet {
 
         try {
             Status newStatus = "approve".equals(action) ? Status.APPROVED : Status.REJECTED;
-            userBean.updateUserStatus(userId, newStatus);
             Long userId = Long.parseLong(userIdParam);
+            userBean.updateUserStatus(userId, newStatus);
 
             if ("approve".equals(action)) {
                 userBean.updateUserStatus(userId, Status.APPROVED);
