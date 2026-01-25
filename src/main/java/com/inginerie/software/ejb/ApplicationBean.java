@@ -148,6 +148,8 @@ public class ApplicationBean {
 
             entityManager.persist(app);
             entityManager.flush();
+            entityManager.refresh(app);
+            entityManager.refresh(app.getStudent());
             return copyApplicationToDto(app);
 
         } catch (Exception ex) {

@@ -29,6 +29,7 @@ public class MessageBean {
         application.getMessages().add(message);
 
         entityManager.persist(message);
+        entityManager.flush();
     }
 
     public List<MessageDto> copyMessagesToDtoList(List<Message> messages) {
