@@ -42,7 +42,14 @@ public class Profile extends HttpServlet {
         String userEmail = request.getUserPrincipal().getName();
         String userIdParam = request.getParameter("id");
 
-        ProfileDto profileDto = profileBean.getProfileDto(userEmail, userIdParam);
+        ProfileDto profileDto = null;
+        try {
+            profileDto = profileBean.getProfileDto(userEmail, userIdParam);
+        } catch (Exception e) {
+            request.getSession().setAttribute("message", "Error: " + e.getMessage());
+            response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
+            return;
+        }
 
         request.setAttribute("profileDto", profileDto);
         request.getRequestDispatcher("/WEB-INF/pages/profile.jsp").forward(request, response);
