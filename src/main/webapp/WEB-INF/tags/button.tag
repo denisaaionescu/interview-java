@@ -30,8 +30,8 @@
 
 <c:set var="cssClass">
     <c:choose>
-        <c:when test="${style == 'accept'}">
-            accept
+        <c:when test="${style == 'approve'}">
+            approve
         </c:when>
         <c:when test="${style == 'reject'}">
             reject

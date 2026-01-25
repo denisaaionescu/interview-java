@@ -16,7 +16,7 @@
                         <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                             <input type="hidden" name="action" value="approve">
                             <input type="hidden" name="positionId" value="${internship.id}">
-                            <t:button text="Accept Position" style="accept"/>
+                            <t:button text="Accept Position" style="approve"/>
                         </form>
                         <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
                             <input type="hidden" name="action" value="reject">

@@ -57,15 +57,10 @@
                         </div>
                         <div class="profile-actions">
                             <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
-                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                <form method="POST" action="${pageContext.request.contextPath}/ApproveRejectProfile" style="display: inline;">
                                     <input type="hidden" name="userId" value="${user.id}">
-                                    <input type="hidden" name="action" value="approve">
-                                    <t:button text="Accept" style="accept"/>
-                                </form>
-                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                    <input type="hidden" name="userId" value="${user.id}">
-                                    <input type="hidden" name="action" value="reject">
-                                    <t:button text="Reject" style="reject"/>
+                                    <t:button name="action" value="approve" text="Approve" style="approve"/>
+                                    <t:button name="action" value="reject" text="Reject" style="reject"/>
                                 </form>
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
