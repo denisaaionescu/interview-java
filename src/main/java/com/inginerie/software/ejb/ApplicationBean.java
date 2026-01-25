@@ -331,4 +331,17 @@ public class ApplicationBean {
         app.setInterviewSummary(interviewSummary);
         entityManager.flush();
     }
+
+    public void updateApplicationGrade(Long applicationId, Integer finalGrade) {
+        if (finalGrade == null) {
+            throw new EJBException("Final grade cannot be null");
+        }
+
+        Application app = entityManager.find(Application.class, applicationId);
+        if (app == null) {
+            throw new EJBException("Application not found with ID: " + applicationId);
+        }
+        app.setFinalGrade(finalGrade);
+        entityManager.flush();
+    }
 }

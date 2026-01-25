@@ -14,8 +14,9 @@
 
         <div class="application-layout">
 
-            <c:set var="currentUser" value="${pageContext.request.remoteUser}" />
-            <c:set var="canSeeChat" value="${currentUser == application.student.email || currentUser == application.company.email}" />
+            <c:set var="currentUser" value="${pageContext.request.remoteUser}"/>
+            <c:set var="canSeeChat"
+                   value="${currentUser == application.student.email || currentUser == application.company.email}"/>
 
             <main class="chat-area">
                 <section class="messages-container">
@@ -77,30 +78,48 @@
                                             </c:if>
 
                                             <c:if test="${application.interviewSummary == null}">
-                                                <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
+                                                <form method="POST"
+                                                      action="${pageContext.request.contextPath}/EditApplication">
                                                     <input type="hidden" name="applicationId" value="${application.id}">
                                                     <label for="interviewSummary" class="item-label">
                                                         Interview Summary
-                                                        <textarea name="interviewSummary" id="interviewSummary" class="dark-textarea"
-                                                                  placeholder="Type interview notes..." required style="resize: none;"></textarea>
+                                                        <textarea name="interviewSummary" id="interviewSummary"
+                                                                  class="dark-textarea"
+                                                                  placeholder="Type interview notes..." required
+                                                                  style="resize: none;"></textarea>
                                                     </label>
-                                                    <s:sidebarButton name="action" type="form-submit" text="Accept" value="Accept"/>
-                                                    <s:sidebarButton name="action" type="form-submit" text="Reject" value="Reject"/>
+                                                    <s:sidebarButton name="action" type="form-submit" text="Accept"
+                                                                     value="Accept"/>
+                                                    <s:sidebarButton name="action" type="form-submit" text="Reject"
+                                                                     value="Reject"/>
                                                 </form>
                                             </c:if>
                                         </c:when>
 
                                         <c:when test="${application.status == 'APPROVED'}">
-                                            <s:sidebarItem label="interview summary" text="${application.interviewSummary}"/>
-                                            <form method="POST" action="${pageContext.request.contextPath}/EditApplication">
-                                                <input type="hidden" name="applicationId" value="${application.id}">
-                                                <label for="finalGrade" class="item-label">
-                                                    Final Grade
-                                                    <input type="number" name="finalGrade" id="finalGrade" class="dark-input"
-                                                           placeholder="Enter grade (1-10)" min="1" max="10">
-                                                </label>
-                                                <s:sidebarButton name="grade" type="form-submit" text="Grade Student"/>
-                                            </form>
+                                            <s:sidebarItem label="interview summary"
+                                                           text="${application.interviewSummary}"/>
+                                            <c:choose>
+                                                <c:when test="${application.finalGrade != null}">
+                                                    <s:sidebarItem label="final grade"
+                                                                   text="${application.finalGrade}"/>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <form method="POST"
+                                                          action="${pageContext.request.contextPath}/GradeStudent">
+                                                        <input type="hidden" name="applicationId"
+                                                               value="${application.id}">
+                                                        <label for="finalGrade" class="item-label">
+                                                            Final Grade
+                                                            <input type="number" name="finalGrade" id="finalGrade"
+                                                                   class="dark-input"
+                                                                   placeholder="Enter grade (1-10)" min="1" max="10">
+                                                        </label>
+                                                        <s:sidebarButton name="grade" type="form-submit"
+                                                                         text="Grade Student"/>
+                                                    </form>
+                                                </c:otherwise>
+                                            </c:choose>
                                         </c:when>
                                     </c:choose>
                                 </c:when>
@@ -132,7 +151,8 @@
                                     label="company name"
                                     href="${pageContext.request.contextPath}/Profile?id=${application.company.id}"
                                     text="${application.company.companyName}"/>
-                            <s:sidebarItem label="company representative" text="${application.company.firstName} ${application.company.lastName}"/>
+                            <s:sidebarItem label="company representative"
+                                           text="${application.company.firstName} ${application.company.lastName}"/>
                             <s:sidebarItem label="representative email" text="${application.company.email}"
                                            href="mailto:${application.company.email}"/>
                         </s:sidebar>
