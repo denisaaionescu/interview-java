@@ -27,6 +27,11 @@ public class ApproveRejectProfile extends HttpServlet {
             Status newStatus = "approve".equals(action) ? Status.APPROVED : Status.REJECTED;
             userBean.updateUserStatus(userId, newStatus);
 
+            String message = newStatus == Status.APPROVED
+                    ? "INFO:Company successfully approved"
+                    : "INFO:Company successfully rejected";
+            request.getSession().setAttribute("message", message);
+
         } catch (Exception e) {
             request.getSession().setAttribute("message", "Error: " + e.getMessage());
         }
