@@ -6,10 +6,7 @@ import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.common.user.UserSessionDto;
-import com.inginerie.software.entities.CompanyProfile;
-import com.inginerie.software.entities.Position;
-import com.inginerie.software.entities.Student;
-import com.inginerie.software.entities.User;
+import com.inginerie.software.entities.*;
 import jakarta.annotation.Nonnull;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -376,6 +373,71 @@ public class UserBean {
                 user.setEmail(newEmail);
                 roleBean.updateRoleEmail(oldEmail, newEmail);
             }
+        }
+    }
+
+    public void deleteUserAccount(Long userId) {
+        LOG.info("Starting FORCE deletion for User ID: " + userId);
+        try {
+            User user = entityManager.find(User.class, userId);
+            if (user == null) return;
+
+            // 1. Curățăm relațiile complexe (Aplicații/Poziții) - la fel ca înainte
+            if (user.getPositions() != null) {
+                for (Position position : user.getPositions()) {
+                    if (position.getApplications() != null) {
+                        for (Application app : position.getApplications()) {
+                            if (app.getStudent() != null) {
+                                app.getStudent().getApplications().remove(app);
+                            }
+                            // Ștergem aplicația explicit ca să nu avem surprize
+                            entityManager.remove(app);
+                        }
+                    }
+                }
+            }
+
+            // 2. Salvăm ID-ul profilului ca să îl putem șterge manual după ce rupem legătura
+            Long companyProfileId = null;
+            if (user.getCompanyProfile() != null) {
+                companyProfileId = user.getCompanyProfile().getId();
+            }
+
+            // 3. Ștergem Rolurile (Critic pentru securitate)
+            entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
+                    .setParameter("email", user.getEmail())
+                    .executeUpdate();
+
+            // --- PASUL MAGIC (FIXUL) ---
+            // Forțăm update-ul în baza de date folosind SQL Nativ.
+            // Asta pune NULL pe coloana company_profile_id IMEDIAT, fără ca JPA să comenteze.
+            entityManager.createNativeQuery("UPDATE users SET company_profile_id = NULL WHERE id = ?")
+                    .setParameter(1, userId)
+                    .executeUpdate();
+
+            // Refresh la obiectul user ca JPA să știe că acum companyProfile este null
+            entityManager.refresh(user);
+            // ---------------------------
+
+            // 4. Acum putem șterge profilul companiei liniștiți (dacă există)
+            if (companyProfileId != null) {
+                CompanyProfile profileToDelete = entityManager.find(CompanyProfile.class, companyProfileId);
+                if (profileToDelete != null) {
+                    entityManager.remove(profileToDelete);
+                }
+            }
+
+            // 5. Ștergem User-ul
+            entityManager.remove(user);
+
+            // Executăm totul
+            entityManager.flush();
+            LOG.info("User and CompanyProfile deleted successfully.");
+
+        } catch (Exception ex) {
+            LOG.severe("CRITICAL ERROR deleting user: " + ex.getMessage());
+            ex.printStackTrace();
+            throw new EJBException(ex);
         }
     }
 }
