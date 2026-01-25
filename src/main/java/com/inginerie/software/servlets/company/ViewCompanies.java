@@ -29,17 +29,18 @@ public class ViewCompanies extends HttpServlet {
 
         String searchValue = request.getParameter("searchValue");
         String page = request.getParameter("page");
-        int currentPage;
-        try {
-            currentPage = Integer.parseInt(page);
 
-            CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue);
+        try {
+            int currentPage = Integer.parseInt(page);
+
+            String userEmail = request.getUserPrincipal().getName();
+            CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue, userEmail);
 
             request.setAttribute("companyListView", companyListView);
             request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);
 
-        } catch (NumberFormatException e) {
-            request.setAttribute("error", "Invalid page number. Showing first page.");
+        } catch (Exception e) {
+            request.getSession().setAttribute("message", "Error: " + e.getMessage());
         }
     }
 

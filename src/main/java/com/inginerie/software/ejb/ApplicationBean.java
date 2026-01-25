@@ -298,19 +298,25 @@ public class ApplicationBean {
         if(newStatus == Status.APPROVED){
             Position position = app.getPosition();
             position.setAvailableSlots(position.getAvailableSlots() -1);
-            entityManager.merge(position);
+
             //unenroll other applications for the same student
-            List<Application> applications = app.getStudent().getApplications();
-            for (Application application : applications) {
-                if(!Objects.equals(application.getId(), app.getId())){
-                    entityManager.remove(application);
-                    entityManager.flush();
+            Student student = app.getStudent();
+            List<Application> applicationsToRemove = new ArrayList<>();
+
+            for (Application application : student.getApplications()) {
+                if (!Objects.equals(application.getId(), app.getId())) {
+                    applicationsToRemove.add(application);
                 }
+            }
+
+            for (Application application : applicationsToRemove) {
+                student.getApplications().remove(application);
+                position.getApplications().remove(application);
+                entityManager.remove(application);
             }
          }
         app.setStatus(newStatus);
         app.setInterviewSummary(interviewSummary);
-        entityManager.merge(app);
         entityManager.flush();
     }
 }
