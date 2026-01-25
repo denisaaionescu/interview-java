@@ -190,7 +190,7 @@ public class PositionBean {
         }
     }
 
-    public List<PositionProfileDto> getFacultyPositions() {
+    public List<PositionProfileDto> getAvailableFacultyPositions() {
         LOG.info("getFacultyPositions");
         try {
             TypedQuery<Position> query = entityManager.createQuery(
@@ -208,7 +208,7 @@ public class PositionBean {
             for (Position p : positions) {
                 LOG.info("Position ID: " + p.getId() + ", Title: " + p.getTitle());
 
-                if (p.getUser().getEmail().equals(deptRepRole.getUserEmail())) {
+                if (p.getUser().getEmail().equals(deptRepRole.getUserEmail()) && p.getAvailableSlots()>0) {
                     departmentPositions.add(new PositionProfileDto(
                             p.getId(),
                             p.getTitle(),
