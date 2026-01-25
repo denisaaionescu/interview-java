@@ -148,6 +148,13 @@ public class ApplicationBean {
 
             entityManager.persist(app);
             entityManager.flush();
+
+            if(status == Status.APPROVED) {
+                updateApplicationStatus(app.getId().toString(), Status.APPROVED, "Assigned by department");
+            }
+
+            entityManager.refresh(app);
+            entityManager.refresh(app.getStudent());
             return copyApplicationToDto(app);
 
         } catch (Exception ex) {
@@ -230,9 +237,14 @@ public class ApplicationBean {
         }
     }
 
-    public void createApplicationWithMessage(Long internshipId, String studentEmail, String messageContent, Part cvPart) {
+    public void createApplicationWithMessage(Long internshipId, String studentIdStr, String messageContent, Part cvPart, Status status) {
 
-        Long studentId = userBean.getUserIdByEmail(studentEmail);
+        Long studentId = null;
+        try {
+            studentId = Long.parseLong(studentIdStr);
+        } catch (NumberFormatException e) {
+            throw new RuntimeException(e);
+        }
 
         // Check if student has already applied to this internship
         if (hasStudentApplied(internshipId, studentId)) {
@@ -246,7 +258,7 @@ public class ApplicationBean {
         }
         // Handle CV file upload
         if (cvPart != null && cvPart.getSize() > 0) {
-            LOG.info("Processing CV upload for user email: " + studentEmail);
+            LOG.info("Processing CV upload for user: " + studentId);
 
             String cvContentType = cvPart.getContentType();
             String fileName = cvPart.getSubmittedFileName();
@@ -261,7 +273,7 @@ public class ApplicationBean {
         }
 
         ApplicationViewDto dto = createApplication(internshipId, studentId, null,
-                null, Status.PENDING, new Date());
+                null, status, new Date());
         messageBean.createMessage(messageContent, studentId, dto.getId());
 
     }

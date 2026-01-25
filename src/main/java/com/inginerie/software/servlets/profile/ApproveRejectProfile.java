@@ -39,6 +39,11 @@ public class ApproveRejectProfile extends HttpServlet {
                 response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
             }
 
+            String message = newStatus == Status.APPROVED
+                    ? "INFO:Company successfully approved"
+                    : "INFO:Company successfully rejected";
+            request.getSession().setAttribute("message", message);
+
         } catch (Exception e) {
             request.getSession().setAttribute("message", "Error: " + e.getMessage());
             response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");

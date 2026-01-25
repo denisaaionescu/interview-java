@@ -21,7 +21,7 @@ public class LogIn extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setAttribute("message", "Username or password incorrect");
+        request.getSession().setAttribute("message", "ERROR:Username or password incorrect");
         request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
     }
 }

@@ -511,6 +511,7 @@ public class StudentBean {
     public Student findStudentByEmail(String email) {
         LOG.info("findStudentByEmail - email: " + email);
         try {
+            entityManager.clear();
             TypedQuery<Student> query = entityManager.createQuery(
                     "SELECT s FROM Student s WHERE s.email = :email", Student.class);
             query.setParameter("email", email);
@@ -530,6 +531,9 @@ public class StudentBean {
                 LOG.warning("Student not found with email: " + email);
                 return null;
             }
+
+            entityManager.refresh(student);
+
             boolean hasInternship = false;
             for (Application app : student.getApplications()) {
                 if (app.getStatus() == Status.APPROVED) {
@@ -554,7 +558,7 @@ public class StudentBean {
                 applications.add(appDto);
             }
 
-            List<PositionProfileDto> departmentPositions = positionBean.getFacultyPositions();
+            List<PositionProfileDto> departmentPositions = positionBean.getAvailableFacultyPositions();
 
             return new StudentProfileDto(
                     student.getId(),

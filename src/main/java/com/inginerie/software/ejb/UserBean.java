@@ -121,12 +121,16 @@ public class UserBean {
                 return null;
             }
 
+            entityManager.refresh(user);
+
             CompanyProfile cp = user.getCompanyProfile();
 
             if (cp == null) {
                 LOG.warning("User with email " + email + " does not have a company profile");
                 return null;
             }
+
+            entityManager.refresh(cp);
 
             return getUserProfileDto(cp, user);
         } catch (Exception ex) {
