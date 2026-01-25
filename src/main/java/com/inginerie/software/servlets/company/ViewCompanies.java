@@ -59,7 +59,7 @@ public class ViewCompanies extends HttpServlet {
                 request.getSession().setAttribute("message", "Unauthorized action! Only Department Representatives or Admins can perform this.");
             }
         }
-        response.sendRedirect(request.getContextPath() + "/ViewCompanies");
+        response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
     }
 }
 

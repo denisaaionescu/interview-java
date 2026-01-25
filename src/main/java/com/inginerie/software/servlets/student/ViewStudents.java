@@ -60,7 +60,7 @@ public class ViewStudents extends HttpServlet {
             }
         }
 
-        response.sendRedirect(request.getContextPath() + "/ViewStudents");
+        response.sendRedirect(request.getContextPath() + "/ViewStudents?page=1");
 
     }
 }

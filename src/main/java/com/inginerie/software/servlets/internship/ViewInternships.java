@@ -83,7 +83,7 @@ public class ViewInternships extends HttpServlet {
                 request.getSession().setAttribute("message", "Error: Unauthorized action.");
             }
         }
-        response.sendRedirect(request.getContextPath() + "/ViewInternships");
+        response.sendRedirect(request.getContextPath() + "/ViewInternships?page=1");
     }
 }
 
