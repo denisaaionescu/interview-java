@@ -12,21 +12,29 @@
             <div class="title-buttons-container">
                 <h1 class="internship-title">${internship.title}</h1>
                 <div class="accept-delete">
+                        <%-- SECȚIUNEA DE APPROVE / REJECT --%>
                     <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && internship.status == 'PENDING'}">
-                        <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                        <form method="POST" action="${pageContext.request.contextPath}/AcceptOrRejectInternship" style="display: inline;">
                             <input type="hidden" name="action" value="approve">
                             <input type="hidden" name="positionId" value="${internship.id}">
                             <t:button text="Accept Position" style="accept"/>
                         </form>
-                        <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;">
+                        <form method="POST" action="${pageContext.request.contextPath}/AcceptOrRejectInternship" style="display: inline;">
                             <input type="hidden" name="action" value="reject">
                             <input type="hidden" name="positionId" value="${internship.id}">
                             <t:button text="Reject Position" style="reject"/>
                         </form>
                     </c:if>
 
+                        <%-- SECȚIUNEA DE DELETE / EDIT --%>
                     <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')) && (internship.status == 'APPROVED' || internship.status == 'REJECTED')}">
-                        <t:button text="Delete Position" href="ViewInternships" icon="minus"/>
+
+                        <form method="POST" action="${pageContext.request.contextPath}/ViewInternship" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this position?');">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="positionId" value="${internship.id}">
+                            <t:button text="Delete Position" style="reject" icon="minus"/>
+                        </form>
+
                         <t:button text="Edit Position"  href="EditInternship?id=${internship.id}"/>
                     </c:if>
                 </div>
@@ -46,14 +54,12 @@
                         <p>${internship.description}</p>
                     </div>
                 </div>
-
                 <div class="content-section">
                     <h2 class="section-title">Requirements</h2>
                     <div class="section-content">
                         <p style="white-space: pre-line;">${internship.requirements}</p>
                     </div>
                 </div>
-
                 <div class="content-section">
                     <h2 class="section-title">Applications</h2>
                     <div class="section-content">
@@ -103,7 +109,6 @@
                     </c:if>
                 </s:sidebar>
             </aside>
-
         </div>
     </div>
 </t:pageTemplateWithMenu>
