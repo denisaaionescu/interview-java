@@ -1,5 +1,6 @@
 package com.inginerie.software.servlets.application;
 
+import com.inginerie.software.common.Status;
 import com.inginerie.software.common.student.StudentProfileDto;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.*;
@@ -53,13 +54,21 @@ public class ApplyInternship extends HttpServlet {
 
         // Get form parameters from multipart request
         Long internshipId = Long.parseLong(request.getParameter("internshipId"));
-        String studentEmail = request.getParameter("email");
+        String studentid = request.getParameter("studentId");
         Part cvPart = request.getPart("cvFile");
 
         String messageContent = request.getParameter("messageContent");
 
+        String receivedStatus = request.getParameter("status");
+        Status status = null;
+        if(receivedStatus !=null && !receivedStatus.equals("")){
+            status = Status.valueOf(receivedStatus);
+        }else {
+            status = Status.PENDING;
+        }
+
         try {
-            applicationBean.createApplicationWithMessage(internshipId, studentEmail, messageContent, cvPart);
+            applicationBean.createApplicationWithMessage(internshipId, studentid, messageContent, cvPart, status);
         } catch (EJBException e) {
             LOG.severe("Error applying for internship: " + e.getMessage());
             request.getSession().setAttribute("message", "Error applying for internship: " + e.getMessage());

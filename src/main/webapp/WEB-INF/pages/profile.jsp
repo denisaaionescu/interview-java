@@ -30,10 +30,12 @@
                         </div>
                         <div class="profile-actions">
                             <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">
-                                <form action="${pageContext.request.contextPath}/Profile" method="post" class="assign-form">
+                                <form action="${pageContext.request.contextPath}/ApplyInternship" method="post" class="assign-form" enctype="multipart/form-data">
                                     <input type="hidden" name="action" value="assign"/>
                                     <input type="hidden" name="studentId" value="${student.id}"/>
-                                    <select name="positionId" class="position-select">
+                                    <input type="hidden" name="messageContent" value="The department representative has assigned you to this internship."/>
+                                    <input type="hidden" name="status" value="APPROVED"/>
+                                    <select name="internshipId" class="position-select">
                                         <c:forEach var="position" items="${student.departmentPositions}">
                                             <option value="${position.id}">${position.title}</option>
                                         </c:forEach>
