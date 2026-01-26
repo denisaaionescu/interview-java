@@ -9,46 +9,44 @@
         <div class="actions-container">
             <t:searchBox placeholder="Search internships by title..." searchValue="${param.searchValue}"/>
 
-                <div class="add-delete-buttons">
-                    <c:if test="${ pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
+            <div class="add-delete-buttons">
+                <c:if test="${ pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
                     <t:button text="Add Internship" icon="plus" href="AddInternship"/>
-                    </c:if>
-                    <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
+                </c:if>
+                <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <form method="POST" action="${pageContext.request.contextPath}/ViewInternships" class="delete-form">
                         <input type="hidden" name="action" value="deleteAll">
                         <t:button text="Delete All Internships" icon="minus"/>
                     </form>
-                </div>
-            </c:if>
+                </c:if>
+            </div>
         </div>
 
-        <form method="POST" action="${pageContext.request.contextPath}/ViewInternships">
-            <div class="table-header">
-                <div class="header-item">Position Title</div>
-                <div class="header-item">Company</div>
-                <div class="header-item">Applications Deadline</div>
-            </div>
+        <div class="table-header">
+            <div class="header-item">Position Title</div>
+            <div class="header-item">Company</div>
+            <div class="header-item">Applications Deadline</div>
+        </div>
 
-            <div class="table-body">
-                <c:forEach var="internship" items="${positionListView.positions}">
-                    <c:set var="isPending" value="${internship.status == 'PENDING'}"/>
-                    <div class="table-row ${internship.status == 'PENDING' ? 'row-pending' : ''}">
-                        <div class="internship-title">
-                            <a href="${pageContext.request.contextPath}/ViewInternship?id=${internship.id}">${internship.title}</a>
-                            <c:if test="${isPending}">
-                                <span class="pending-mini-tag">Pending</span>
-                            </c:if>
-                        </div>
-                        <div class="internship-company">${internship.companyName}</div>
-                        <div class="internship-date">
-                            <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd.MM.yyyy"/>
-                        </div>
+        <div class="table-body">
+            <c:forEach var="internship" items="${positionListView.positions}">
+                <c:set var="isPending" value="${internship.status == 'PENDING'}"/>
+                <div class="table-row ${internship.status == 'PENDING' ? 'row-pending' : ''}">
+                    <div class="internship-title">
+                        <a href="${pageContext.request.contextPath}/ViewInternship?id=${internship.id}">${internship.title}</a>
+                        <c:if test="${isPending}">
+                            <span class="pending-mini-tag">Pending</span>
+                        </c:if>
                     </div>
-                </c:forEach>
-            </div>
-        </form>
-
-        <t:paginationButtons currentPage="${positionListView.pagination.currentPage}"
-                             totalPages="${positionListView.pagination.totalPages}"/>
+                    <div class="internship-company">${internship.companyName}</div>
+                    <div class="internship-date">
+                        <fmt:formatDate value="${internship.applicationDeadline}" pattern="dd.MM.yyyy"/>
+                    </div>
+                </div>
+            </c:forEach>
+        </div>
     </div>
+
+    <t:paginationButtons currentPage="${positionListView.pagination.currentPage}"
+                         totalPages="${positionListView.pagination.totalPages}"/>
 </t:pageTemplateWithMenu>
