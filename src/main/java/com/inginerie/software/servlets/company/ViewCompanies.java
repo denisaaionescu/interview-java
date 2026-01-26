@@ -18,9 +18,6 @@ public class ViewCompanies extends HttpServlet {
     private static final Logger LOG = Logger.getLogger(ViewCompanies.class.getName());
 
     @Inject
-    UserBean userBean;
-
-    @Inject
     CompanyBean companyBean;
 
     @Override

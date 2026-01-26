@@ -8,14 +8,10 @@ import com.inginerie.software.common.pagination.Pagination;
 import com.inginerie.software.common.position.PositionProfileDto;
 import com.inginerie.software.common.student.*;
 import com.inginerie.software.entities.Application;
-import com.inginerie.software.entities.File;
 import com.inginerie.software.entities.Student;
-import com.inginerie.software.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
-import jakarta.ejb.TransactionAttribute;
-import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
@@ -41,16 +37,10 @@ public class StudentBean {
     private EntityManager entityManager;
 
     @Inject
-    private UserBean userBean;
-
-    @Inject
     private FileBean fileBean;
 
     @Inject
     RoleBean roleBean;
-
-    @Inject
-    ApplicationBean applicationBean;
 
     @Inject
     HelperBean helperBean;
@@ -60,167 +50,6 @@ public class StudentBean {
 
     @Inject
     PasswordBean passwordBean;
-
-    public List<StudentProfileDto> findAllStudents() {
-        try {
-            TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s", Student.class);
-            List<Student> students = query.getResultList();
-            return copyStudentsToDto(students);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public List<StudentTableDto> findAllStudentsDetails() {
-        LOG.info("findAllStudentsDetails");
-        try {
-            TypedQuery<Student> query = entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
-            List<Student> students = query.getResultList();
-            return copyStudentsToDetailsDto(students);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public List<StudentTableDto> findAllStudentsDetailsPaginated(int page, int pageSize) {
-        LOG.info("findAllStudentsDetailsPaginated - page: " + page + ", pageSize: " + pageSize);
-        try {
-            TypedQuery<Student> query =
-                    entityManager.createQuery("SELECT s FROM Student s ORDER BY s.lastName", Student.class);
-            query.setFirstResult((page - 1) * pageSize);
-            query.setMaxResults(pageSize);
-            List<Student> students = query.getResultList();
-            return copyStudentsToDetailsDto(students);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public StudentProfileDto findStudentById(Long id) {
-        try {
-            Student student = entityManager.find(Student.class, id);
-            if (student == null) return null;
-
-            return copyStudentToDtoWithApplications(student);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    private List<StudentProfileDto> copyStudentsToDto(List<Student> students) {
-        List<StudentProfileDto> dtos = new ArrayList<>();
-        for (Student student : students) {
-            dtos.add(copyStudentToDto(student));
-        }
-        return dtos;
-    }
-
-    private StudentProfileDto copyStudentToDto(Student student) {
-        // Get profile picture (image files)
-        FileDto pfp = student.getFiles().stream()
-                .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
-                .findFirst()
-                .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
-                .orElse(null);
-
-        // Get CV (non-image files like PDF, DOC, etc.)
-        FileDto cv = student.getFiles().stream()
-                .filter(f -> f.getFileType() != null && !f.getFileType().startsWith("image/"))
-                .findFirst()
-                .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
-                .orElse(null);
-
-        return new StudentProfileDto(
-                student.getId(),
-                student.getFirstName(),
-                student.getLastName(),
-                student.getEmail(),
-                student.getYear(),
-                student.getDescription(),
-                student.getMajor(),
-                pfp,
-                cv,
-                null,
-                null,
-                false
-        );
-    }
-
-    public StudentProfileDto copyStudentToDtoWithApplications(Student student) {
-        // Get profile picture (image files)
-        FileDto pfp = student.getFiles().stream()
-                .filter(f -> f.getFileType() != null && f.getFileType().startsWith("image/"))
-                .findFirst()
-                .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
-                .orElse(null);
-
-        // Get CV (non-image files like PDF, DOC, etc.)
-        FileDto cv = student.getFiles().stream()
-                .filter(f -> f.getFileType() != null && !f.getFileType().startsWith("image/"))
-                .findFirst()
-                .map(f -> new FileDto(f.getId(), f.getFilename(), f.getFileType(), f.getContent()))
-                .orElse(null);
-
-        // Get applications
-        List<ApplicationProfileDto> applications = student.getApplications().stream()
-                .map(app -> {
-                    String companyName = "N/A";
-                    if (app.getPosition() != null && app.getPosition().getUser() != null) {
-                        User user = app.getPosition().getUser();
-                        if (user.getCompanyProfile() != null) {
-                            companyName = user.getCompanyProfile().getName();
-                        }
-                    }
-
-                    return new ApplicationProfileDto(
-                            app.getId(),
-                            app.getApplicationDate(),
-                            app.getStatus(),
-                            companyName,
-                            app.getPosition() != null ? app.getPosition().getTitle() : "N/A"
-                    );
-                })
-                .toList();
-
-        return new StudentProfileDto(
-                student.getId(),
-                student.getFirstName(),
-                student.getLastName(),
-                student.getEmail(),
-                student.getYear(),
-                student.getDescription(),
-                student.getMajor(),
-                pfp,
-                cv,
-                applications,
-                null,
-                false
-        );
-    }
-
-    private List<StudentTableDto> copyStudentsToDetailsDto(List<Student> students) {
-        List<StudentTableDto> dtos = new ArrayList<>();
-        for (Student student : students) {
-            dtos.add(copyStudentToDetailsDto(student));
-        }
-        return dtos;
-    }
-
-    private StudentTableDto copyStudentToDetailsDto(Student student) {
-        // Check if student has any applications with approved status
-        boolean hasInternship = student.getApplications().stream()
-                .anyMatch(app -> app.getStatus() != null &&
-                        app.getStatus() == Status.APPROVED);
-
-        return new StudentTableDto(
-                student.getId(),
-                student.getFirstName(),
-                student.getLastName(),
-                student.getEmail(),
-                student.getMajor(),
-                hasInternship
-        );
-    }
 
     public void createStudent(String firstName, String lastName, String email, String passwordHash,
                               String major, int year) {
@@ -247,91 +76,6 @@ public class StudentBean {
             throw new EJBException(e);
         } catch (Exception ex) {
             throw new EJBException(ex);
-        }
-    }
-
-    public void updateStudent(String firstName, String lastName, String email,
-                              String major, int year, String description,
-                              List<Long> fileIds, List<Long> applicationIds, Long studentId) {
-        try {
-            Student student = entityManager.find(Student.class, studentId);
-            if (student == null) {
-                throw new EJBException("Student not found with ID: " + studentId);
-            }
-
-            student.setFirstName(firstName);
-            student.setLastName(lastName);
-            student.setEmail(email);
-            student.setMajor(major);
-            student.setYear(year);
-            student.setDescription(description);
-
-            if (fileIds != null && !fileIds.isEmpty()) {
-                List<File> files = new ArrayList<>();
-                for (Long fileId : fileIds) {
-                    File file = entityManager.find(File.class, fileId);
-                    if (file != null) {
-                        files.add(file);
-                    }
-                }
-                student.setFiles(files);
-            }
-
-            if (applicationIds != null) {
-                List<Application> apps = new ArrayList<>();
-                for (Long appId : applicationIds) {
-                    Application app = entityManager.find(Application.class, appId);
-                    if (app != null) {
-                        apps.add(app);
-                    }
-                }
-                student.setApplications(apps);
-            }
-
-            entityManager.merge(student);
-
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    @TransactionAttribute(TransactionAttributeType.REQUIRED)
-    public void deleteStudent(Long id) {
-        LOG.info("Deleting student with ID: " + id);
-        try {
-            Student student = entityManager.find(Student.class, id);
-            if (student == null) {
-                LOG.warning("Student not found with ID: " + id);
-                return;
-            }
-
-            // Delete roles associated with this user's email
-            String email = student.getEmail();
-            if (email != null) {
-                entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
-                        .setParameter("email", email)
-                        .executeUpdate();
-            }
-
-            // Clear relationships
-            if (student.getPositions() != null) {
-                student.getPositions().clear();
-            }
-            if (student.getApplications() != null) {
-                student.getApplications().clear();
-            }
-            if (student.getFiles() != null) {
-                student.getFiles().clear();
-            }
-
-            entityManager.flush();
-            entityManager.remove(student);
-            entityManager.flush();
-
-            LOG.info("Successfully deleted student with ID: " + id);
-        } catch (Exception ex) {
-            LOG.severe("Error deleting student with ID " + id + ": " + ex.getMessage());
-            throw new EJBException("Failed to delete student: " + ex.getMessage(), ex);
         }
     }
 
@@ -448,8 +192,6 @@ public class StudentBean {
                 return String.valueOf(cell.getBooleanCellValue());
             case FORMULA:
                 return cell.getCellFormula();
-            case BLANK:
-                return "";
             default:
                 return "";
         }
@@ -487,25 +229,6 @@ public class StudentBean {
             }
         }
         return true;
-    }
-
-
-    public void updateStudentDescription(Long studentId, String description) {
-        LOG.info("updateStudentDescription - studentId: " + studentId);
-        try {
-            Student student = entityManager.find(Student.class, studentId);
-            if (student == null) {
-                throw new EJBException("Student not found with ID: " + studentId);
-            }
-
-            student.setDescription(description);
-            entityManager.merge(student);
-
-            LOG.info("Description updated successfully for student ID: " + studentId);
-        } catch (Exception ex) {
-            LOG.severe("Error updating description: " + ex.getMessage());
-            throw new EJBException(ex);
-        }
     }
 
     public Student findStudentByEmail(String email) {
@@ -608,17 +331,6 @@ public class StudentBean {
             throw new EJBException(ex);
         }
     }
-
-    public int countAllStudents() {
-        try {
-            Long count = entityManager.createQuery("SELECT COUNT(s) FROM Student s", Long.class)
-                    .getSingleResult();
-            return count.intValue();
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
 
     public List<StudentTableDto> getSortedStudentList() {
         List<StudentTableDto> students = new ArrayList<>();
@@ -788,7 +500,7 @@ public class StudentBean {
                 fileBean.uploadStudentCV(studentId, cv.getSubmittedFileName(), cv.getContentType(), cv.getInputStream().readAllBytes());
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new EJBException(e.getMessage());
         }
     }
 

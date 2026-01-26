@@ -17,14 +17,9 @@ import java.io.IOException;
 
 @WebServlet(name = "ViewApplication", value = "/ViewApplication")
 public class ViewApplication extends HttpServlet {
-    @Inject
-    UserBean userBean;
 
     @Inject
     ApplicationBean applicationBean;
-
-    @Inject
-    PositionBean positionBean;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

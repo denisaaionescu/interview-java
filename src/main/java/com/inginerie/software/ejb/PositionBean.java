@@ -39,42 +39,6 @@ public class PositionBean {
     @Inject
     RoleBean roleBean;
 
-    public List<PositionProfileDto> findAllPositions() {
-        try {
-            TypedQuery<Position> query = entityManager.createQuery(
-                    "SELECT p FROM Position p", Position.class);
-            List<Position> positions = query.getResultList();
-            return copyPositionsToDto(positions);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public PositionProfileDto findPositionById(Long id) {
-        try {
-            Position p = entityManager.find(Position.class, id);
-            if (p == null) return null;
-            return new PositionProfileDto(
-                    p.getId(),
-                    p.getTitle(),
-                    null,
-                    p.getStatus()
-            );
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public Position findPositionEntityById(Long id) {
-        LOG.info("findPositionEntityById - id: " + id);
-        try {
-            return entityManager.find(Position.class, id);
-        } catch (Exception ex) {
-            LOG.severe("Error finding position entity by ID " + id + ": " + ex.getMessage());
-            throw new EJBException(ex);
-        }
-    }
-
     public List<PositionProfileDto> copyPositionsToDto(List<Position> positions) {
         List<PositionProfileDto> dtos = new ArrayList<>();
         for (Position p : positions) {
@@ -110,48 +74,6 @@ public class PositionBean {
 
             entityManager.persist(position);
 
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public void updatePosition(Long positionId, Status status, String title, String description,
-                               String requirements, Integer availableSlots, Date applicationDeadline,
-                               List<Long> applicationIds, Long userId) {
-        try {
-            Position position = entityManager.find(Position.class, positionId);
-            if (position == null) {
-                throw new EJBException("Position not found with ID: " + positionId);
-            }
-
-            position.setStatus(status);
-            position.setTitle(title);
-            position.setDescription(description);
-            position.setRequirements(requirements);
-            if (availableSlots != null) {
-                position.setAvailableSlots(availableSlots);
-            }
-            position.setApplicationDeadline(applicationDeadline);
-
-            if (applicationIds != null) {
-                List<Application> apps = new ArrayList<>();
-                for (Long appId : applicationIds) {
-                    Application app = entityManager.find(Application.class, appId);
-                    if (app != null) {
-                        apps.add(app);
-                    }
-                }
-                position.setApplications(apps);
-            }
-
-            if (userId != null) {
-                User user = entityManager.find(User.class, userId);
-                position.setUser(user);
-            } else {
-                position.setUser(null);
-            }
-
-            entityManager.merge(position);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }
@@ -223,81 +145,6 @@ public class PositionBean {
         }
     }
 
-    public PositionProfileDto findPositionByTitle(String title) {
-        try {
-            TypedQuery<Position> query = entityManager.createQuery(
-                    "SELECT p FROM Position p WHERE p.title = :title", Position.class);
-            query.setParameter("title", title);
-            List<Position> positions = query.getResultList();
-            if (positions.isEmpty()) {
-                return null;
-            }
-            Position p = positions.get(0);
-            return new PositionProfileDto(
-                    p.getId(),
-                    p.getTitle(),
-                    null,
-                    p.getStatus()
-            );
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-//        TODO
-//    public List<InternshipDetailsDto> findInternshipsForUser(Long userId, String role) {
-//        try {
-//            List<Object[]> rows;
-//
-//            if ("DEPARTMENT_REPRESENTATIVE".equals(role)) {
-//                rows = entityManager.createQuery("""
-//                            SELECT DISTINCT p, cp.name
-//                            FROM Position p
-//                            JOIN p.applications a
-//                            JOIN a.student s
-//                            JOIN s.companyProfile cp
-//                        """, Object[].class).getResultList();
-//            } else if ("STUDENT".equals(role)) {
-//
-//                rows = entityManager.createQuery("""
-//                                    SELECT DISTINCT p, cp.name
-//                                    FROM Position p
-//                                    JOIN p.applications a
-//                                    JOIN a.student s
-//                                    JOIN s.companyProfile cp
-//                                    WHERE p.status = :status
-//                                """, Object[].class)
-//                        .setParameter("status", Status.APPROVED.name())
-//                        .getResultList();
-//
-//            } else if ("COMPANY_REPRESENTATIVE".equals(role)) {
-//
-//                rows = entityManager.createQuery("""
-//                                    SELECT DISTINCT p, cp.name
-//                                    FROM Position p
-//                                    JOIN p.applications a
-//                                    JOIN a.student s
-//                                    JOIN s.companyProfile cp
-//                                    WHERE cp.id = (
-//                                        SELECT u2.companyProfile.id
-//                                        FROM User u2
-//                                        WHERE u2.id = :uid
-//                                    )
-//                                """, Object[].class)
-//                        .setParameter("uid", userId)
-//                        .getResultList();
-//
-//            } else {
-//                return new ArrayList<>();
-//            }
-//
-//            return copyRowsToInternshipDetails(rows);
-//
-//        } catch (Exception ex) {
-//            throw new EJBException(ex);
-//        }
-//    }
-
-
     private List<PositionTableDto> copyPositionsToDtoDetails(List<Position> positions) {
         List<PositionTableDto> dtos = new ArrayList<>();
         for (Position p : positions) {
@@ -323,21 +170,6 @@ public class PositionBean {
         return dtos;
     }
 
-    public List<PositionTableDto> findAllPositionsDetails() {
-        LOG.info("findAllPositionsDetails");
-        try {
-            TypedQuery<Position> query = entityManager.createQuery(
-                    "SELECT p FROM Position p ORDER BY p.applicationDeadline",
-                    Position.class);
-            List<Position> positions = query.getResultList();
-            return copyPositionsToDtoDetails(positions);
-        } catch (Exception ex) {
-            LOG.severe("Error finding all positions details: " + ex.getMessage());
-            throw new EJBException(ex);
-        }
-    }
-
-    //======================Used in ViewInternship servlet========================//
     public PositionViewDto getViewInternshipDetails(Long positionId, Long currentUserId, String userRole) {
         LOG.info("dagetViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
         try {
@@ -420,11 +252,6 @@ public class PositionBean {
         );
     }
 
-    //==========================================================================//
-
-    /**
-     * Update position status (for approve/reject internships)
-     */
     public void updatePositionStatus(Long positionId, Status status) {
         LOG.info("Updating position status - positionId: " + positionId + ", status: " + status);
         try {
@@ -482,22 +309,6 @@ public class PositionBean {
             throw new EJBException(ex);
         }
         return positions;
-    }
-
-    private int getTotalNumberOfPages(int positionsOnPage, Long companyUserId) {
-        try {
-            TypedQuery<Long> typedQuery = entityManager.createQuery("SELECT COUNT(p) FROM Position p " +
-                    (companyUserId != null ? "WHERE p.user.id = :userId" : ""), Long.class);
-
-            if (companyUserId != null) {
-                typedQuery.setParameter("userId", companyUserId);
-            }
-
-            long count = typedQuery.getSingleResult();
-            return (int) Math.ceil((double) count / positionsOnPage);
-        } catch (Exception e) {
-            return 0;
-        }
     }
 
     public PositionListViewDto getPositionListView(int currentPage, Long companyUserId, String searchValue, String userEmail) {

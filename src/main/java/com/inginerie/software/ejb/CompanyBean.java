@@ -32,24 +32,6 @@ public class CompanyBean {
     @Inject
     RoleBean roleBean;
 
-    public List<CompanyProfileDto> findAllCompanyProfiles() {
-        try {
-            TypedQuery<CompanyProfile> query = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
-            List<CompanyProfile> companies = query.getResultList();
-            return copyCompanyProfilesToDto(companies);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public CompanyProfile findCompanyProfileById(Long id) {
-        try {
-            return entityManager.find(CompanyProfile.class, id);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
     private CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
@@ -58,15 +40,6 @@ public class CompanyBean {
                 cp.getWebsite(),
                 cp.getDescription()
         );
-    }
-
-    private List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
-        List<CompanyProfileDto> dtos = new ArrayList<>();
-
-        for (CompanyProfile cp : companies) {
-            dtos.add(copyCompanyProfileToDto(cp));
-        }
-        return dtos;
     }
 
     public void createCompanyProfile(String name, String domain, String website, String description, Long representativeId) {
@@ -115,18 +88,6 @@ public class CompanyBean {
             throw new EJBException(ex);
         }
     }
-
-
-    public int countAllCompanies() {
-        try {
-            Long count = entityManager.createQuery("SELECT COUNT(c) FROM CompanyProfile c", Long.class)
-                    .getSingleResult();
-            return count.intValue();
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
 
     public List<CompanyTableDto> getSortedCompanyList() {
         LOG.info("getSortedCompanyList");
