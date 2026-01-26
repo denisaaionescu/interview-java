@@ -4,11 +4,11 @@ import com.inginerie.software.common.Status;
 import com.inginerie.software.common.student.StudentProfileDto;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.*;
+import jakarta.annotation.security.DeclareRoles;
 import jakarta.ejb.EJBException;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.annotation.*;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -16,7 +16,9 @@ import jakarta.servlet.http.Part;
 
 import java.io.IOException;
 import java.util.logging.Logger;
-
+@DeclareRoles({"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"STUDENT"}),
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"STUDENT", "DEPARTMENT_REPRESENTATIVE"})})
 @WebServlet(name = "ApplyInternship", value = "/ApplyInternship")
 @MultipartConfig
 public class ApplyInternship extends HttpServlet {

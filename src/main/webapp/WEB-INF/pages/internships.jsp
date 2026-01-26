@@ -8,9 +8,12 @@
     <div class="table-wrapper">
         <div class="actions-container">
             <t:searchBox placeholder="Search internships by title..." searchValue="${param.searchValue}"/>
-            <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
+
                 <div class="add-delete-buttons">
+                    <c:if test="${ pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE')}">
                     <t:button text="Add Internship" icon="plus" href="AddInternship"/>
+                    </c:if>
+                    <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
                     <form method="POST" action="${pageContext.request.contextPath}/ViewInternships" class="delete-form">
                         <input type="hidden" name="action" value="deleteAll">
                         <t:button text="Delete All Internships" icon="minus"/>

@@ -5,8 +5,12 @@ import com.inginerie.software.common.company.CompanyEditProfileDto;
 import com.inginerie.software.ejb.CompanyBean;
 import com.inginerie.software.ejb.RoleBean;
 import com.inginerie.software.ejb.UserBean;
+import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.HttpConstraint;
+import jakarta.servlet.annotation.HttpMethodConstraint;
+import jakarta.servlet.annotation.ServletSecurity;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,7 +18,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-
+@DeclareRoles({"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"}),
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE","ADMIN"})})
 @WebServlet(name = "EditCompanyProfile", value = "/EditCompanyProfile")
 public class EditCompanyProfile extends HttpServlet {
 

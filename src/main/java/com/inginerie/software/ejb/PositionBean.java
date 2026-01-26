@@ -267,6 +267,7 @@ public class PositionBean {
 
             position.setStatus(status);
             entityManager.merge(position);
+            entityManager.flush();
             LOG.info("Successfully updated position " + positionId + " status to " + status);
         } catch (Exception ex) {
             LOG.severe("Error updating position status: " + ex.getMessage());
