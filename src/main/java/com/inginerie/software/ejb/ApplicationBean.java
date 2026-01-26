@@ -202,7 +202,12 @@ public class ApplicationBean {
 
         ApplicationViewDto dto = createApplication(internshipId, studentId, null,
                 null, status, new Date());
-        messageBean.createMessage(messageContent, studentId, dto.getId());
+
+        Long senderId = studentId;
+        if(status.equals(Status.APPROVED)) {
+            senderId = dto.getCompany().getId();
+        }
+        messageBean.createMessage(messageContent, senderId, dto.getId());
 
     }
 
