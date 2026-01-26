@@ -92,7 +92,7 @@ public class EditInternship extends HttpServlet {
                     isCompany
             );
         } catch (Exception ex) {
-            request.setAttribute("message", "Error: " + ex.getMessage());
+            request.getSession().setAttribute("message", "Error: " + ex.getMessage());
         }
         response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + idParam);
     }
