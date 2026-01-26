@@ -281,6 +281,7 @@ public class StudentBean {
                 applications.add(appDto);
             }
 
+
             List<PositionProfileDto> departmentPositions = positionBean.getAvailableFacultyPositions();
 
             return new StudentProfileDto(

@@ -57,7 +57,7 @@ public class PositionBean {
         try {
 
             //final deadline check
-            if(applicationDeadline.after(settingBean.getFinalDeadlineSetting())){
+            if (applicationDeadline.after(settingBean.getFinalDeadlineSetting())) {
                 throw new Exception("Application deadline cannot be before final deadline: " + settingBean.getFinalDeadlineSetting());
             }
             Position position = new Position();
@@ -113,23 +113,26 @@ public class PositionBean {
 
     public List<PositionProfileDto> getAvailableFacultyPositions() {
         LOG.info("getFacultyPositions");
-        try {
-            TypedQuery<Position> query = entityManager.createQuery(
-                    "SELECT p FROM Position p ORDER BY p.applicationDeadline",
-                    Position.class);
-            List<Position> positions = query.getResultList();
 
-            TypedQuery<Role> roleQuery = entityManager.createQuery(
-                    "SELECT r FROM Role r WHERE r.roleName = :roleName", Role.class);
-            roleQuery.setParameter("roleName", "DEPARTMENT_REPRESENTATIVE");
+        List<PositionProfileDto> departmentPositions = null;
+
+        TypedQuery<Position> query = entityManager.createQuery(
+                "SELECT p FROM Position p ORDER BY p.applicationDeadline",
+                Position.class);
+        List<Position> positions = query.getResultList();
+
+        TypedQuery<Role> roleQuery = entityManager.createQuery(
+                "SELECT r FROM Role r WHERE r.roleName = :roleName", Role.class);
+        roleQuery.setParameter("roleName", "DEPARTMENT_REPRESENTATIVE");
+        try {
             Role deptRepRole = roleQuery.getSingleResult();
 
-            List<PositionProfileDto> departmentPositions = new ArrayList<>();
+            departmentPositions = new ArrayList<>();
 
             for (Position p : positions) {
                 LOG.info("Position ID: " + p.getId() + ", Title: " + p.getTitle());
 
-                if (p.getUser().getEmail().equals(deptRepRole.getUserEmail()) && p.getAvailableSlots()>0) {
+                if (p.getUser().getEmail().equals(deptRepRole.getUserEmail()) && p.getAvailableSlots() > 0) {
                     departmentPositions.add(new PositionProfileDto(
                             p.getId(),
                             p.getTitle(),
@@ -138,11 +141,12 @@ public class PositionBean {
                     ));
                 }
             }
-            return departmentPositions;
-        } catch (Exception ex) {
-            LOG.severe("Error finding faculty positions: " + ex.getMessage());
-            throw new EJBException(ex);
+        } catch (Exception e) {
+            LOG.severe("Error processing department positions: " + e.getMessage());
+            departmentPositions = new ArrayList<>();
         }
+        return departmentPositions;
+
     }
 
     private List<PositionTableDto> copyPositionsToDtoDetails(List<Position> positions) {
@@ -336,7 +340,7 @@ public class PositionBean {
         );
     }
 
-    public List<PositionTableDto> filterPositionsByRole (List<PositionTableDto> positions, String userRole) {
+    public List<PositionTableDto> filterPositionsByRole(List<PositionTableDto> positions, String userRole) {
 //      filter by company role is already done in function - getSortedPositionList
         if (userRole.equals("ADMIN") || userRole.equals("DEPARTMENT_REPRESENTATIVE") || userRole.equals("COMPANY_REPRESENTATIVE")) {
             return positions;
