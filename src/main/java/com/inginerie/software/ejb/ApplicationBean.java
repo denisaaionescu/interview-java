@@ -4,7 +4,6 @@ import com.inginerie.software.common.application.ApplicationViewDto;
 import com.inginerie.software.common.application.MessageDto;
 import com.inginerie.software.common.Status;
 import com.inginerie.software.common.company.CompanyApplicationViewDto;
-import com.inginerie.software.common.student.FileDto;
 import com.inginerie.software.common.student.StudentApplicationViewDto;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
@@ -13,7 +12,6 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Part;
 
 import java.io.InputStream;
@@ -31,12 +29,6 @@ public class ApplicationBean {
     EntityManager entityManager;
 
     @Inject
-    UserBean userBean;
-
-    @Inject
-    StudentBean studentBean;
-
-    @Inject
     PositionBean positionBean;
 
     @Inject
@@ -44,16 +36,6 @@ public class ApplicationBean {
 
     @Inject
     FileBean fileBean;
-
-    public List<ApplicationViewDto> findAllApplications() {
-        try {
-            TypedQuery<Application> query = entityManager.createQuery("SELECT a FROM Application a", Application.class);
-            List<Application> applications = query.getResultList();
-            return copyApplicationsToDto(applications);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
 
     public ApplicationViewDto findApplicationById(Long id) {
         try {
@@ -69,7 +51,6 @@ public class ApplicationBean {
         String positionTitle = app.getPosition() != null ? app.getPosition().getTitle() : null;
 
         List<MessageDto> messageDtos = messageBean.copyMessagesToDtoList(app.getMessages());
-//        StudentApplicationViewDto student = fetchStudentForApplication(app.getStudent().getId());
 
         Student student = app.getStudent();
 
@@ -107,14 +88,6 @@ public class ApplicationBean {
                 studentApplicationViewDto,
                 companyApplicationViewDto
         );
-    }
-
-    private List<ApplicationViewDto> copyApplicationsToDto(List<Application> applications) {
-        List<ApplicationViewDto> dtos = new ArrayList<>();
-        for (Application app : applications) {
-            dtos.add(copyApplicationToDto(app));
-        }
-        return dtos;
     }
 
     public ApplicationViewDto createApplication(Long positionId, Long studentId, Integer finalGrade,
@@ -157,51 +130,6 @@ public class ApplicationBean {
             entityManager.refresh(app.getStudent());
             return copyApplicationToDto(app);
 
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public void updateApplication(Long applicationId, Long positionId, Long studentId, Integer finalGrade,
-                                  String interviewSummary, Status status, Date applicationDate,
-                                  List<Long> messageIds) {
-        try {
-            Application app = entityManager.find(Application.class, applicationId);
-            if (app == null) {
-                throw new EJBException("Application not found with ID: " + applicationId);
-            }
-
-            if (positionId != null) {
-                Position position = entityManager.find(Position.class, positionId);
-                if (position == null) {
-                    throw new EJBException("Position not found with ID: " + positionId);
-                }
-                app.setPosition(position);
-            }
-
-            if (studentId != null) {
-                Student student = entityManager.find(Student.class, studentId);
-                if (student == null) {
-                    throw new EJBException("Student not found with ID: " + studentId);
-                }
-                app.setStudent(student);
-            }
-
-            app.setFinalGrade(finalGrade);
-            app.setInterviewSummary(interviewSummary);
-            app.setStatus(status);
-            app.setApplicationDate(applicationDate);
-
-            if (messageIds != null) {
-                List<Message> msgs = new ArrayList<>();
-                for (Long mid : messageIds) {
-                    Message m = entityManager.find(Message.class, mid);
-                    if (m != null) msgs.add(m);
-                }
-                app.setMessages(msgs);
-            }
-
-            entityManager.merge(app);
         } catch (Exception ex) {
             throw new EJBException(ex);
         }

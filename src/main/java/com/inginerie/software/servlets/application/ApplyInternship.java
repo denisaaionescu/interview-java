@@ -20,16 +20,13 @@ import java.util.logging.Logger;
 @WebServlet(name = "ApplyInternship", value = "/ApplyInternship")
 @MultipartConfig
 public class ApplyInternship extends HttpServlet {
-    @Inject
-    UserBean userBean;
+    private static final Logger LOG = Logger.getLogger(ApplyInternship.class.getName());
 
     @Inject
     StudentBean studentBean;
 
     @Inject
     ApplicationBean applicationBean;
-
-    private static final Logger LOG = Logger.getLogger(ApplyInternship.class.getName());
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
