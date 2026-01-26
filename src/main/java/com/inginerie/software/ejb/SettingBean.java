@@ -21,6 +21,7 @@ public class SettingBean {
     // Display deadline dates in ISO-like yyyy-MM-dd format in the UI; storage uses ISO_LOCAL_DATE.
     private static final DateTimeFormatter DISPLAY_DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter STORAGE_DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
+
     @PersistenceContext
     private EntityManager entityManager;
 
