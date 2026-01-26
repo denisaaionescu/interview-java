@@ -102,4 +102,5 @@
             </div>
         </form>
     </div>
+<script src="${pageContext.request.contextPath}/scripts/editStudentProfile.js"></script>
 </t:pageTemplateWithMenu>
