@@ -31,7 +31,8 @@ public class CompanyBean {
 
     @Inject
     RoleBean roleBean;
-
+    @Inject
+    UserBean userBean;
     private CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
