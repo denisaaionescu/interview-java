@@ -50,16 +50,30 @@ public class ViewCompanies extends HttpServlet {
         String action = request.getParameter("action");
 
         if ("deleteAll".equals(action)) {
-            boolean isAuthorized = request.isUserInRole("DEPARTMENT_REPRESENTATIVE") || request.isUserInRole("ADMIN");
+            try {
+                boolean isDep = request.isUserInRole("DEPARTMENT_REPRESENTATIVE");
+                boolean isAdmin = request.isUserInRole("ADMIN");
+                if (isDep) {
+                    companyBean.deleteAllCompanies();
+                    request.getSession().setAttribute("message", "INFO: All companies have been deleted.");
+                }
+                else if (isAdmin) {
+                    companyBean.deleteAllCompanies();
 
-            if (isAuthorized) {
-                companyBean.deleteAllCompanies();
-                request.getSession().setAttribute("message", "All companies and their associated data have been deleted successfully.");
-            } else {
-                request.getSession().setAttribute("message", "Unauthorized action! Only Department Representatives or Admins can perform this.");
+                    String adminEmail = request.getUserPrincipal().getName();
+                    companyBean.deleteAllDepartments(adminEmail);
+
+                    request.getSession().setAttribute("message", "INFO: System reset: All companies and departments deleted.");
+                }
+                else {
+                    request.getSession().setAttribute("message", "ERROR: Unauthorized action.");
+                }
+            } catch (Exception e) {
+                LOG.severe("Delete All Failed: " + e.getMessage());
+                request.getSession().setAttribute("message", "Error: " + e.getMessage());
             }
         }
-        response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
+        response.sendRedirect(request.getContextPath() + "/ViewCompanies");
     }
 }
 
