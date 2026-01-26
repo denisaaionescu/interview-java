@@ -25,8 +25,10 @@ public class EditInternship extends HttpServlet {
 
     @Inject
     PositionBean positionBean;
+
     @Inject
     UserBean userBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String idParam = request.getParameter("id");
@@ -57,6 +59,7 @@ public class EditInternship extends HttpServlet {
         request.setAttribute("internship", dto);
         request.getRequestDispatcher("/WEB-INF/pages/editInternship.jsp").forward(request, response);
     }
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String idParam = request.getParameter("id"); // Aici avem nevoie de hidden input in JSP!
@@ -94,13 +97,9 @@ public class EditInternship extends HttpServlet {
                     currentUserId,
                     isCompany
             );
-
-            response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + idParam);
-
         } catch (Exception ex) {
-            ex.printStackTrace();
-            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Update failed: " + ex.getMessage());
+            request.getSession().setAttribute("message", "Error: " + ex.getMessage());
         }
+        response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + idParam);
     }
-
 }

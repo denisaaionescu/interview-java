@@ -32,24 +32,6 @@ public class CompanyBean {
     @Inject
     RoleBean roleBean;
 
-    public List<CompanyProfileDto> findAllCompanyProfiles() {
-        try {
-            TypedQuery<CompanyProfile> query = entityManager.createQuery("SELECT c FROM CompanyProfile c", CompanyProfile.class);
-            List<CompanyProfile> companies = query.getResultList();
-            return copyCompanyProfilesToDto(companies);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
-    public CompanyProfile findCompanyProfileById(Long id) {
-        try {
-            return entityManager.find(CompanyProfile.class, id);
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
     private CompanyProfileDto copyCompanyProfileToDto(CompanyProfile cp) {
         return new CompanyProfileDto(
                 cp.getId(),
@@ -58,15 +40,6 @@ public class CompanyBean {
                 cp.getWebsite(),
                 cp.getDescription()
         );
-    }
-
-    private List<CompanyProfileDto> copyCompanyProfilesToDto(List<CompanyProfile> companies) {
-        List<CompanyProfileDto> dtos = new ArrayList<>();
-
-        for (CompanyProfile cp : companies) {
-            dtos.add(copyCompanyProfileToDto(cp));
-        }
-        return dtos;
     }
 
     public void createCompanyProfile(String name, String domain, String website, String description, Long representativeId) {
@@ -115,18 +88,6 @@ public class CompanyBean {
             throw new EJBException(ex);
         }
     }
-
-
-    public int countAllCompanies() {
-        try {
-            Long count = entityManager.createQuery("SELECT COUNT(c) FROM CompanyProfile c", Long.class)
-                    .getSingleResult();
-            return count.intValue();
-        } catch (Exception ex) {
-            throw new EJBException(ex);
-        }
-    }
-
 
     public List<CompanyTableDto> getSortedCompanyList() {
         LOG.info("getSortedCompanyList");
@@ -205,18 +166,44 @@ public class CompanyBean {
         return filteredCompanies;
     }
 
-    public void deleteAllCompanies( ) {
-        List<User> companyUsers = entityManager.createQuery(
-                        "SELECT u FROM User u WHERE u.companyProfile IS NOT NULL", User.class)
-                .getResultList();
+    public void deleteAllCompanies() {
+        try {
+            List<Long> companyIds = entityManager.createQuery(
+                            "SELECT u.id FROM User u WHERE u.email IN (" +
+                                    "SELECT r.userEmail FROM Role r WHERE r.roleName = 'COMPANY_REPRESENTATIVE')", Long.class)
+                    .getResultList();
 
-        for (User user : companyUsers) {
-            entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
-                    .setParameter("email", user.getEmail())
-                    .executeUpdate();
+            LOG.info("Found " + companyIds.size() + " companies to delete.");
 
-            entityManager.remove(user);
+            for (Long id : companyIds) {
+                userBean.deleteUserAccount(id);
+            }
+
+            entityManager.flush();
+            LOG.info("All companies deleted successfully.");
+        } catch (Exception ex) {
+            LOG.severe("Error deleting companies: " + ex.getMessage());
+            throw new EJBException(ex);
         }
-        entityManager.flush();
+    }
+
+    public void deleteAllDepartments(String currentAdminEmail) {
+        LOG.info("Starting deleteAllDepartments...");
+        try {
+            List<Long> depIds = entityManager.createQuery(
+                            "SELECT u.id FROM User u WHERE u.email IN " +
+                                    "(SELECT r.userEmail FROM Role r WHERE r.roleName = 'DEPARTMENT_REPRESENTATIVE') " +
+                                    "AND u.email <> :email", Long.class)
+                    .setParameter("email", currentAdminEmail)
+                    .getResultList();
+
+            for (Long id : depIds) {
+                userBean.deleteUserAccount(id);
+            }
+            LOG.info("Deleted " + depIds.size() + " department representatives.");
+        } catch (Exception ex) {
+            LOG.severe("Error deleting departments: " + ex.getMessage());
+            throw new EJBException(ex);
+        }
     }
 }

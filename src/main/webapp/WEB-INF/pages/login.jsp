@@ -22,10 +22,11 @@
             </form>
 
             <div class="company-section">
-                <span style="color: #ccc; font-size: 24px">Are you a company or a department?</span>
-                <a href="${pageContext.request.contextPath}/SignUp">
-                    <button class="btn-link" type="button" style="color: white;">Sign up</button>
-                </a>
+                <span style="color: #ccc; font-size: 24px">Are you a company or a department?
+                    <a href="${pageContext.request.contextPath}/SignUp">
+                        <button class="btn-link" type="button" style="color: white;">Sign up</button>
+                    </a>
+                </span>
             </div>
         </div>
 
