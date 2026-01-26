@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-@DeclareRoles({"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
+@DeclareRoles({"STUDENT", "ADMIN", "COMPANY_REPRESENTATIVE", "DEPARTMENT_REPRESENTATIVE"})
 @WebServlet(name="Login", value="/Login")
 public class LogIn extends HttpServlet {
     @Override
@@ -23,7 +23,7 @@ public class LogIn extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getSession().setAttribute("message", "ERROR:Username or password incorrect");
+        request.getSession().setAttribute("message", "ERROR:Username/password incorrect OR account not activated.");
         request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
     }
 }

@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.util.logging.Logger;
 @DeclareRoles({"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"STUDENT"}),
-        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"STUDENT"})})
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"STUDENT", "DEPARTMENT_REPRESENTATIVE"})})
 @WebServlet(name = "ApplyInternship", value = "/ApplyInternship")
 @MultipartConfig
 public class ApplyInternship extends HttpServlet {
