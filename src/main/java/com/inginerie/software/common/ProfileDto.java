@@ -1,43 +1,28 @@
 package com.inginerie.software.common;
 
-import java.util.List;
+import com.inginerie.software.common.student.StudentProfileDto;
+import com.inginerie.software.common.user.UserProfileDto;
 
 public class ProfileDto {
-    private UserDto user;
-    private List<PositionDetailsDto> positions;
-    private StudentDto student;
+    private final UserProfileDto userProfile;
+    private final StudentProfileDto studentProfile;
+    private final boolean isStudent;
 
-    public ProfileDto(UserDto user, List<PositionDetailsDto> positions) {
-        this.user = user;
-        this.positions = positions;
+    public ProfileDto(UserProfileDto userProfile, StudentProfileDto studentProfile, boolean isStudent) {
+        this.userProfile = userProfile;
+        this.studentProfile = studentProfile;
+        this.isStudent = isStudent;
     }
 
-    public ProfileDto(UserDto user, StudentDto student, List<ApplicationDetailsDto> applications) {
-        this.user = user;
-        this.student = student;
+    public UserProfileDto getUserProfile() {
+        return userProfile;
     }
 
-    public UserDto getUser() {
-        return user;
+    public StudentProfileDto getStudentProfile() {
+        return studentProfile;
     }
 
-    public void setUser(UserDto user) {
-        this.user = user;
-    }
-
-    public StudentDto getStudent() {
-        return student;
-    }
-
-    public void setStudent(StudentDto student) {
-        this.student = student;
-    }
-
-    public List<PositionDetailsDto> getPositions() {
-        return positions;
-    }
-
-    public void setPositions(List<PositionDetailsDto> positions) {
-        this.positions = positions;
+    public boolean getIsStudent() {
+        return isStudent;
     }
 }

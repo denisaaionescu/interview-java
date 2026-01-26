@@ -12,15 +12,16 @@
 
         <form action="${pageContext.request.contextPath}/ApplyInternship" method="POST" enctype="multipart/form-data" class="styled-form">
             <input type="hidden" name="internshipId" value="${internshipId}">
+            <input type="hidden" name="studentId" value="${student.id}">
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" value="${user.firstName} ${user.lastName}" readonly class="readonly-field">
+                    <input type="text" id="name" name="name" value="${student.firstName} ${student.lastName}" readonly class="readonly-field">
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" value="${user.email}" readonly class="readonly-field">
+                    <input type="email" id="email" name="email" value="${student.email}" readonly class="readonly-field">
                 </div>
             </div>
 
@@ -37,7 +38,7 @@
 
             <div class="form-group">
                 <label for="messageContent">About Me</label>
-                <textarea id="messageContent" name="messageContent" rows="4" placeholder="Tell us about yourself, your skills and why you're interested in this position...">${student.description}</textarea>
+                <textarea id="messageContent" name="messageContent" rows="4" placeholder="Tell us about yourself, your skills and why you're interested in this position..." style="resize: none;">${student.description}</textarea>
             </div>
 
             <div class="form-group">
@@ -53,8 +54,8 @@
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" cssClass="cancel-btn" href="ViewInternship?id=${internshipId}"/>
-                <t:button text="Submit Application" cssClass="submit-btn"/>
+                <t:button text="Cancel" href="ViewInternship?id=${internshipId}"/>
+                <t:button text="Submit Application"/>
             </div>
         </form>
     </div>

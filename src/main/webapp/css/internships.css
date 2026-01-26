@@ -62,20 +62,6 @@
 }
 
 .actions-container { margin-bottom: 25px; }
-.search-box { position: relative; max-width: 400px; }
-#internship-search {
-    width: 100%;
-    padding: 12px 20px 12px 45px;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 12px;
-    color: white;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: all 0.3s;
-}
-#internship-search:focus { border-color: #4facfe; outline: none; }
-.search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #555; }
 
 .table-row.row-pending {
     border-left: 4px solid #f1c40f;
@@ -110,17 +96,6 @@
     align-items: center;
     gap: 20px;
     margin-bottom: 25px;
-}
-
-.search-box {
-    flex-grow: 1;
-    max-width: 400px;
-    position: relative;
-}
-
-.search-icon{
-    width: 20px;
-    height: 20px;
 }
 
 .delete-form {

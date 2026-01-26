@@ -23,23 +23,23 @@
                 </div>
                 <div class="form-group">
                     <label for="numberOfSlots">Number of Slots</label>
-                    <input type="number" id="numberOfSlots" name="numberOfSlots" min="1" placeholder="e.g. 3" required>
+                    <input type="number" id="numberOfSlots" name="numberOfSlots" min="1" placeholder="e.g. 3">
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea id="description" name="description" rows="3" placeholder="Tell students about the position..." required></textarea>
+                <textarea id="description" name="description" rows="3" placeholder="Tell students about the position..." required style="resize: none;"></textarea>
             </div>
 
             <div class="form-group">
                 <label for="requirements">Requirements</label>
-                <textarea id="requirements" name="requirements" rows="4" placeholder="List technical skills, languages, etc." required></textarea>
+                <textarea id="requirements" name="requirements" rows="4" placeholder="List technical skills, languages, etc." required style="resize: none;"></textarea>
             </div>
 
             <div class="form-actions">
-                <t:button text="Cancel" cssClass="cancel-btn" href="Internships"/>
-                <t:button text="Publish Internship" cssClass="submit-btn"/>
+                <t:button text="Cancel" href="ViewInternships"/>
+                <t:button text="Publish Internship"/>
             </div>
         </form>
     </div>

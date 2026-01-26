@@ -30,7 +30,7 @@ public class User {
     @Column(name = "last_name")
     private String lastName;
 
-    @OneToOne(orphanRemoval = true)
+    @OneToOne(orphanRemoval = true, cascade = CascadeType.ALL)
     @JoinColumn(name = "company_profile_id")
     private CompanyProfile companyProfile;
 

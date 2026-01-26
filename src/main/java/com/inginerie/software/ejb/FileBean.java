@@ -1,6 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.FileDto;
+import com.inginerie.software.common.student.FileDto;
 import com.inginerie.software.entities.File;
 import com.inginerie.software.entities.Student;
 import com.inginerie.software.entities.User;
@@ -112,92 +112,6 @@ public class FileBean {
             files.add(cv);
 
             LOG.info("CV uploaded successfully for student ID: " + studentId);
-        } catch (Exception ex) {
-            LOG.severe("Error uploading CV: " + ex.getMessage());
-            throw new EJBException(ex);
-        }
-    }
-
-    public void uploadStudentPhotoByEmail(String email, String filename, String fileType, byte[] content) {
-        LOG.info("uploadStudentPhotoByEmail - email: " + email + ", filename: " + filename);
-        try {
-            User user = userBean.findUserByEmail(email);
-            if (user == null) {
-                throw new EJBException("User not found with email: " + email);
-            }
-
-            if (!(user instanceof Student)) {
-                throw new EJBException("User with email " + email + " is not a student");
-            }
-
-            Student student = (Student) user;
-
-            // Remove existing photo if any
-            List<File> files = student.getFiles();
-            File existingPhoto = files.stream()
-                    .filter(file -> file.getFileType() != null && file.getFileType().startsWith("image/"))
-                    .findFirst()
-                    .orElse(null);
-
-            if (existingPhoto != null) {
-                files.remove(existingPhoto);
-                entityManager.remove(existingPhoto);
-            }
-
-            // Create new photo file
-            File photo = new File();
-            photo.setFilename(filename);
-            photo.setFileType(fileType);
-            photo.setContent(content);
-            photo.setStudent(student);
-
-            entityManager.persist(photo);
-            files.add(photo);
-
-            LOG.info("Photo uploaded successfully for student email: " + email);
-        } catch (Exception ex) {
-            LOG.severe("Error uploading photo: " + ex.getMessage());
-            throw new EJBException(ex);
-        }
-    }
-
-    public void uploadStudentCVByEmail(String email, String filename, String fileType, byte[] content) {
-        LOG.info("uploadStudentCVByEmail - email: " + email + ", filename: " + filename);
-        try {
-            User user = userBean.findUserByEmail(email);
-            if (user == null) {
-                throw new EJBException("User not found with email: " + email);
-            }
-
-            if (!(user instanceof Student)) {
-                throw new EJBException("User with email " + email + " is not a student");
-            }
-
-            Student student = (Student) user;
-
-            // Remove existing CV if any
-            List<File> files = student.getFiles();
-            File existingCV = files.stream()
-                    .filter(file -> file.getFileType() != null && !file.getFileType().startsWith("image/"))
-                    .findFirst()
-                    .orElse(null);
-
-            if (existingCV != null) {
-                files.remove(existingCV);
-                entityManager.remove(existingCV);
-            }
-
-            // Create new CV file
-            File cv = new File();
-            cv.setFilename(filename);
-            cv.setFileType(fileType);
-            cv.setContent(content);
-            cv.setStudent(student);
-
-            entityManager.persist(cv);
-            files.add(cv);
-
-            LOG.info("CV uploaded successfully for student email: " + email);
         } catch (Exception ex) {
             LOG.severe("Error uploading CV: " + ex.getMessage());
             throw new EJBException(ex);
@@ -317,48 +231,6 @@ public class FileBean {
             );
         } catch (Exception ex) {
             LOG.severe("Error retrieving CV for student ID: " + studentId + " - " + ex.getMessage());
-            throw new EJBException(ex);
-        }
-    }
-
-    public FileDto findCVByEmail(String email) {
-        LOG.info("findCVByEmail - email: " + email);
-        try {
-            User user = userBean.findUserByEmail(email);
-            if (user == null) {
-                LOG.warning("User not found with email: " + email);
-                return null;
-            }
-
-            if (!(user instanceof Student)) {
-                // Not a student - this is normal for department reps and company reps
-                return null;
-            }
-
-            Student student = (Student) user;
-
-            // Use JPA query to find CV directly
-            File cv = entityManager.createQuery(
-                    "SELECT f FROM File f WHERE f.student.id = :studentId AND f.fileType NOT LIKE 'image/%'", File.class)
-                    .setParameter("studentId", student.getId())
-                    .setMaxResults(1)
-                    .getResultStream()
-                    .findFirst()
-                    .orElse(null);
-
-            if (cv == null) {
-                LOG.info("No CV found for student with email: " + email);
-                return null;
-            }
-
-            return new FileDto(
-                    cv.getId(),
-                    cv.getFilename(),
-                    cv.getFileType(),
-                    cv.getContent()
-            );
-        } catch (Exception ex) {
-            LOG.severe("Error retrieving CV for email: " + email + " - " + ex.getMessage());
             throw new EJBException(ex);
         }
     }

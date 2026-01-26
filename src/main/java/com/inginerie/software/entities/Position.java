@@ -33,7 +33,7 @@ public class Position {
     @Temporal(TemporalType.DATE)
     private Date applicationDeadline;
 
-    @OneToMany(mappedBy = "position", orphanRemoval = true)
+    @OneToMany(mappedBy = "position", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Application> applications = new ArrayList<>();
 
     @ManyToOne
@@ -77,6 +77,9 @@ public class Position {
     }
 
     public void setAvailableSlots(int availableSlots) {
+        if (availableSlots < 0) {
+            throw new IllegalArgumentException("Available slots cannot be negative");
+        }
         this.availableSlots = availableSlots;
     }
 

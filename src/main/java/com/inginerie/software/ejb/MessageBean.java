@@ -1,6 +1,6 @@
 package com.inginerie.software.ejb;
 
-import com.inginerie.software.common.MessageDto;
+import com.inginerie.software.common.application.MessageDto;
 import com.inginerie.software.entities.Application;
 import com.inginerie.software.entities.Message;
 import jakarta.ejb.Stateless;
@@ -19,16 +19,17 @@ public class MessageBean {
     @PersistenceContext
     private EntityManager entityManager;
 
-    public void createMessage(String content, Date sendDate, Long senderId, Long applicationId) {
+    public void createMessage(String content, Long senderId, Long applicationId) {
         Message message = new Message();
         message.setContent(content);
-        message.setSentDate(sendDate);
+        message.setSentDate(new Date());
         message.setSenderId(senderId);
         Application application = entityManager.find(Application.class, applicationId);
         message.setApplication(application);
         application.getMessages().add(message);
 
         entityManager.persist(message);
+        entityManager.flush();
     }
 
     public List<MessageDto> copyMessagesToDtoList(List<Message> messages) {
