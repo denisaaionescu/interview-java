@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.util.Enumeration;
 import java.util.List;
 @DeclareRoles({"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
-@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE","STUDENT"}),
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"ADMIN","DEPARTMENT_REPRESENTATIVE"}),
         httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"ADMIN"})})
 @WebServlet(name = "ViewSettings", value = "/Settings")
 public class ViewSettings extends HttpServlet {

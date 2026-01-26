@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.util.logging.Logger;
 @DeclareRoles({"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"STUDENT", "ADMIN","COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"}),
-        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"DEPARTMENT_REPRESENTATIVE"})})
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"DEPARTMENT_REPRESENTATIVE","COMPANY_REPRESENTATIVE","ADMIN"})})
 @WebServlet(name = "ViewInternship", value = "/ViewInternship")
 public class ViewInternship extends HttpServlet {
 

@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.util.logging.Logger;
 @DeclareRoles({"COMPANY_REPRESENTATIVE","DEPARTMENT_REPRESENTATIVE"})
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"DEPARTMENT_REPRESENTATIVE"}),
-        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"DEPARTMENT_REPRESENTATIVE"})})
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"DEPARTMENT_REPRESENTATIVE","COMPANY_REPRESENTATIVE"})})
 @WebServlet(name = "EditApplication", value = "/EditApplication")
 public class EditApplication extends HttpServlet {
     private static final Logger LOG = Logger.getLogger(EditApplication.class.getName());
