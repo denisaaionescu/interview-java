@@ -89,6 +89,7 @@ public class EditCompanyProfile extends HttpServlet {
                 request.getSession().invalidate();
                 response.sendRedirect(request.getContextPath() + "/Login?message=EmailChanged");
             } else {
+                request.getSession().setAttribute("message", "INFO:Company profile updated successfully.");
                 response.sendRedirect(request.getContextPath() + "/Profile?id=" + userId);
             }
 

@@ -5,6 +5,10 @@ import com.inginerie.software.common.application.ApplicationPositionViewDto;
 import com.inginerie.software.common.company.CompanyPositionViewDto;
 import com.inginerie.software.common.pagination.ItemsPerPage;
 import com.inginerie.software.common.pagination.Pagination;
+import com.inginerie.software.common.position.PositionListViewDto;
+import com.inginerie.software.common.position.PositionProfileDto;
+import com.inginerie.software.common.position.PositionTableDto;
+import com.inginerie.software.common.position.PositionViewDto;
 import com.inginerie.software.common.position.*;
 import com.inginerie.software.entities.*;
 import jakarta.ejb.EJBException;
@@ -31,6 +35,9 @@ public class PositionBean {
 
     @Inject
     SettingBean settingBean;
+
+    @Inject
+    RoleBean roleBean;
 
     public List<PositionProfileDto> findAllPositions() {
         try {
@@ -154,36 +161,35 @@ public class PositionBean {
         LOG.info("Deleting position with ID: " + positionId);
         try {
             Position position = entityManager.find(Position.class, positionId);
+
             if (position != null) {
-                // Step 1: Delete all messages associated with applications of this position
-                int deletedMessages = entityManager.createQuery(
-                                "DELETE FROM Message m WHERE m.application.id IN " +
-                                        "(SELECT a.id FROM Application a WHERE a.position.id = :positionId)")
-                        .setParameter("positionId", positionId)
-                        .executeUpdate();
-                LOG.info("Deleted " + deletedMessages + " messages for position " + positionId);
+                if (position.getUser() != null) {
+                    position.getUser().getPositions().remove(position);
+                }
 
-                // Step 2: Delete all applications associated with this position
-                int deletedApplications = entityManager.createQuery(
-                                "DELETE FROM Application a WHERE a.position.id = :positionId")
-                        .setParameter("positionId", positionId)
-                        .executeUpdate();
-                LOG.info("Deleted " + deletedApplications + " applications for position " + positionId);
+                if (position.getApplications() != null) {
+                    for (Application app : position.getApplications()) {
+                        if (app.getStudent() != null) {
+                            app.getStudent().getApplications().remove(app);
+                        }
+                    }
+                }
 
-                // Step 3: Now delete the position itself
                 entityManager.remove(position);
+
+                entityManager.flush();
+
                 LOG.info("Successfully deleted position " + positionId);
             } else {
                 LOG.warning("Position not found with ID: " + positionId);
             }
         } catch (Exception ex) {
             LOG.severe("Error deleting position " + positionId + ": " + ex.getMessage());
-            ex.printStackTrace();
             throw new EJBException(ex);
         }
     }
 
-    public List<PositionProfileDto> getFacultyPositions() {
+    public List<PositionProfileDto> getAvailableFacultyPositions() {
         LOG.info("getFacultyPositions");
         try {
             TypedQuery<Position> query = entityManager.createQuery(
@@ -201,7 +207,7 @@ public class PositionBean {
             for (Position p : positions) {
                 LOG.info("Position ID: " + p.getId() + ", Title: " + p.getTitle());
 
-                if (p.getUser().getEmail().equals(deptRepRole.getUserEmail())) {
+                if (p.getUser().getEmail().equals(deptRepRole.getUserEmail()) && p.getAvailableSlots()>0) {
                     departmentPositions.add(new PositionProfileDto(
                             p.getId(),
                             p.getTitle(),
@@ -333,7 +339,7 @@ public class PositionBean {
 
     //======================Used in ViewInternship servlet========================//
     public PositionViewDto getViewInternshipDetails(Long positionId, Long currentUserId, String userRole) {
-        LOG.info("getViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
+        LOG.info("dagetViewInternshipDetails - positionId: " + positionId + ", userId: " + currentUserId + ", role: " + userRole);
         try {
             Position position = entityManager.find(Position.class, positionId);
             if (position == null) {
@@ -494,7 +500,7 @@ public class PositionBean {
         }
     }
 
-    public PositionListViewDto getPositionListView(int currentPage, Long companyUserId, String searchValue) {
+    public PositionListViewDto getPositionListView(int currentPage, Long companyUserId, String searchValue, String userEmail) {
 
 //        get
         List<PositionTableDto> positions = getSortedPositionList(companyUserId);
@@ -503,16 +509,40 @@ public class PositionBean {
         List<String> fieldsToSearch = List.of("title");
         List<PositionTableDto> filteredPositions = helperBean.getFilteredList(positions, fieldsToSearch, searchValue);
 
+//        filter by role
+        String userRole = roleBean.getRoleByEmail(userEmail);
+        List<PositionTableDto> positionsFilteredByRole = filterPositionsByRole(filteredPositions, userRole);
+
 //        paginate
-        List<PositionTableDto> paginatedPositions = helperBean.getPaginatedList(filteredPositions, currentPage, ItemsPerPage.POSITIONS_ON_PAGE);
+        List<PositionTableDto> paginatedPositions = helperBean.getPaginatedList(positionsFilteredByRole, currentPage, ItemsPerPage.POSITIONS_ON_PAGE);
 
         return new PositionListViewDto(
                 paginatedPositions,
                 new Pagination(
                         currentPage,
-                        helperBean.calculateTotalPages(filteredPositions.size(), ItemsPerPage.POSITIONS_ON_PAGE)
+                        helperBean.calculateTotalPages(positionsFilteredByRole.size(), ItemsPerPage.POSITIONS_ON_PAGE)
                 )
         );
+    }
+
+    public List<PositionTableDto> filterPositionsByRole (List<PositionTableDto> positions, String userRole) {
+//      filter by company role is already done in function - getSortedPositionList
+        if (userRole.equals("ADMIN") || userRole.equals("DEPARTMENT_REPRESENTATIVE") || userRole.equals("COMPANY_REPRESENTATIVE")) {
+            return positions;
+        }
+
+        List<PositionTableDto> filteredPositions = new ArrayList<>();
+
+        for (PositionTableDto position : positions) {
+//          students can see only approved positions
+            if (userRole.equals("STUDENT")) {
+                if (position.getStatus() == Status.APPROVED) {
+                    filteredPositions.add(position);
+                }
+            }
+        }
+
+        return filteredPositions;
     }
 
     public boolean hasAvailableSlots(Long internshipId) {
@@ -581,6 +611,42 @@ public class PositionBean {
         } catch (SecurityException se) {
             throw new EJBException(se.getMessage());
         } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public void deleteAllPositions(Long currentUserId, boolean isCompany) {
+        try {
+            StringBuilder jpql = new StringBuilder("SELECT p FROM Position p");
+
+            if (isCompany && currentUserId != null) {
+                jpql.append(" WHERE p.user.id = :userId");
+            }
+
+            TypedQuery<Position> query = entityManager.createQuery(jpql.toString(), Position.class);
+
+            if (isCompany && currentUserId != null) {
+                query.setParameter("userId", currentUserId);
+            }
+
+            List<Position> positionsToDelete = query.getResultList();
+
+            for (Position p : positionsToDelete) {
+                // deleted object would be re-saved by cascade without this step
+                if (p.getUser() != null) {
+                    p.getUser().getPositions().remove(p);
+                    p.setUser(null);
+                }
+
+                entityManager.remove(p);
+            }
+
+            entityManager.flush();
+
+            LOG.info("Deleted " + positionsToDelete.size() + " positions" + (isCompany ? " for user " + currentUserId : " (Global Delete)"));
+
+        } catch (Exception ex) {
+            LOG.severe("Error deleting positions: " + ex.getMessage());
             throw new EJBException(ex);
         }
     }

@@ -65,7 +65,6 @@ public class ExportStudentsGrades extends HttpServlet {
             for (int i = 0; i < columns.length; i++) {
                 sheet.autoSizeColumn(i);
             }
-
             workbook.write(out);
             out.flush();
         } catch (Exception e) {

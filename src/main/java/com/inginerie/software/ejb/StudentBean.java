@@ -415,7 +415,7 @@ public class StudentBean {
                 }
             }
 
-        }finally {
+        } finally {
             if (workbook != null) {
                 workbook.close();
             }
@@ -511,6 +511,7 @@ public class StudentBean {
     public Student findStudentByEmail(String email) {
         LOG.info("findStudentByEmail - email: " + email);
         try {
+            entityManager.clear();
             TypedQuery<Student> query = entityManager.createQuery(
                     "SELECT s FROM Student s WHERE s.email = :email", Student.class);
             query.setParameter("email", email);
@@ -530,9 +531,12 @@ public class StudentBean {
                 LOG.warning("Student not found with email: " + email);
                 return null;
             }
+
+            entityManager.refresh(student);
+
             boolean hasInternship = false;
-            for (Application app: student.getApplications()) {
-                if(app.getStatus()==Status.APPROVED){
+            for (Application app : student.getApplications()) {
+                if (app.getStatus() == Status.APPROVED) {
                     hasInternship = true;
                     break;
                 }
@@ -554,7 +558,7 @@ public class StudentBean {
                 applications.add(appDto);
             }
 
-            List<PositionProfileDto> departmentPositions = positionBean.getFacultyPositions();
+            List<PositionProfileDto> departmentPositions = positionBean.getAvailableFacultyPositions();
 
             return new StudentProfileDto(
                     student.getId(),
@@ -672,18 +676,22 @@ public class StudentBean {
         return filteredList;
     }
 
-    public StudentListViewDto getStudentListView(int currentPage, String searchValue, String internshipStatus) {
+    public StudentListViewDto getStudentListView(int currentPage, String searchValue, String internshipStatus, String userEmail) {
 
 //        get all students
         List<StudentTableDto> students = getSortedStudentList();
 
-//        sort
+//        filter
         List<String> fieldsToSearch = List.of("firstName", "lastName", "major");
         List<StudentTableDto> filteredStudents = helperBean.getFilteredList(students, fieldsToSearch, searchValue);
         List<StudentTableDto> filteredStudentsByInternshipStatus = filteredStudentsByInternshipStatus(filteredStudents, internshipStatus);
 
+//        filter by user role
+        String userRole = roleBean.getRoleByEmail(userEmail);
+        List<StudentTableDto> filteredInternshipsByRole = filterStudentsByRole(filteredStudentsByInternshipStatus, userRole);
+
 //        paginate
-        List<StudentTableDto> paginatedStudents = helperBean.getPaginatedList(filteredStudentsByInternshipStatus, currentPage, ItemsPerPage.STUDENTS_ON_PAGE);
+        List<StudentTableDto> paginatedStudents = helperBean.getPaginatedList(filteredInternshipsByRole, currentPage, ItemsPerPage.STUDENTS_ON_PAGE);
 
         return new StudentListViewDto(
                 paginatedStudents,
@@ -693,6 +701,31 @@ public class StudentBean {
                 )
         );
     }
+
+    public List<StudentTableDto> filterStudentsByRole(List<StudentTableDto> students, String userRole) {
+        if (userRole.equals("ADMIN") || userRole.equals("DEPARTMENT_REPRESENTATIVE")) {
+            return students;
+        }
+
+        // a student can't see any other student
+        if (userRole.equals("STUDENT")) {
+            return new ArrayList<>();
+        }
+
+        List<StudentTableDto> filteredList = new ArrayList<>();
+
+        for (StudentTableDto student : students) {
+            // a company can see only unassigned students
+            if (userRole.equals("COMPANY_REPRESENTATIVE")) {
+                if (!student.isHasInternship()) {
+                    filteredList.add(student);
+                }
+            }
+        }
+
+        return filteredList;
+    }
+
     public StudentEditProfileDto getProfileData(String idParam, String userEmail, boolean isStaff) {
         Student student;
 
@@ -757,6 +790,21 @@ public class StudentBean {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void deleteAllStudents() {
+        List<Student> students = entityManager.createQuery(
+                        "SELECT s FROM Student s", Student.class)
+                .getResultList();
+
+        for (Student s : students) {
+            entityManager.createQuery("DELETE FROM Role r WHERE r.userEmail = :email")
+                    .setParameter("email", s.getEmail())
+                    .executeUpdate();
+
+            entityManager.remove(s);
+        }
+        entityManager.flush();
     }
 
 }

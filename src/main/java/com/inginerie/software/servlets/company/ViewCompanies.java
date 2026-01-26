@@ -35,23 +35,37 @@ public class ViewCompanies extends HttpServlet {
 
         String searchValue = request.getParameter("searchValue");
         String page = request.getParameter("page");
-        int currentPage;
-        try {
-            currentPage = Integer.parseInt(page);
 
-            CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue);
+        try {
+            int currentPage = (page != null && !page.isEmpty()) ? Integer.parseInt(page) : 1;
+
+            String userEmail = request.getUserPrincipal().getName();
+            CompanyListViewDto companyListView = companyBean.getCompanyListView(currentPage, searchValue, userEmail);
 
             request.setAttribute("companyListView", companyListView);
             request.getRequestDispatcher("/WEB-INF/pages/companies.jsp").forward(request, response);
 
-        } catch (NumberFormatException e) {
-            request.setAttribute("error", "Invalid page number. Showing first page.");
+        } catch (Exception e) {
+            request.getSession().setAttribute("message", "Error: " + e.getMessage());
         }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        if ("deleteAll".equals(action)) {
+            boolean isAuthorized = request.isUserInRole("DEPARTMENT_REPRESENTATIVE") || request.isUserInRole("ADMIN");
+
+            if (isAuthorized) {
+                companyBean.deleteAllCompanies();
+                request.getSession().setAttribute("message", "All companies and their associated data have been deleted successfully.");
+            } else {
+                request.getSession().setAttribute("message", "Unauthorized action! Only Department Representatives or Admins can perform this.");
+            }
+        }
+        response.sendRedirect(request.getContextPath() + "/ViewCompanies?page=1");
     }
 }
 

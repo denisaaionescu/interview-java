@@ -42,8 +42,9 @@ Where you have to input custom data, see the following screenshots(they are take
 ## Creating security realm
 ___________________________________________________
 
-1. Follow instructions in the security lab. ONLY THOSE FOR TE SECURITY REALM CREATION.
+1. Follow instructions in the security lab. ONLY THOSE FOR THE SECURITY REALM CREATION.
 
 Where you have to input custom data, see the following screenshots(they are taken in the edit view after creating the resources, the creation view might be a bit different)
+>USER TABLE CHANGED TO `approved_users`
 
 ![Security Realm](documentation/images/security-realm.png)

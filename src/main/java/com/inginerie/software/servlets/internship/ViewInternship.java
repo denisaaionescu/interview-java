@@ -39,7 +39,7 @@ public class ViewInternship extends HttpServlet {
         Object message = request.getSession().getAttribute("message");
         if (message != null && !message.toString().isEmpty()) {
             request.setAttribute("message", message.toString());
-            request.getSession().removeAttribute("message");
+//            request.getSession().removeAttribute("message");
         }
 
         String idParam = request.getParameter("id");
@@ -92,25 +92,29 @@ public class ViewInternship extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         String action = request.getParameter("action");
-        String positionId = request.getParameter("positionId");
+        String positionIdStr = request.getParameter("positionId");
 
-        if (action != null && positionId != null) {
+        if ("delete".equals(action) && positionIdStr != null) {
+
             try {
-                Long posId = Long.parseLong(positionId);
-                if (action.equals("approve")) {
-                    positionBean.updatePositionStatus(posId, Status.APPROVED);
-                    request.getSession().setAttribute("message", "Successfully approved the internship.");
-                } else if (action.equals("reject")) {
-                    positionBean.updatePositionStatus(posId, Status.REJECTED);
-                    request.getSession().setAttribute("message", "Successfully rejected the internship.");
-                }
+                Long positionId = Long.parseLong(positionIdStr);
+
+                positionBean.deletePosition(positionId);
+
+                request.getSession().setAttribute("message", "INFO: Internship deleted successfully.");
+
+                response.sendRedirect(request.getContextPath() + "/ViewInternships");
+                return;
+
             } catch (NumberFormatException e) {
                 throw new RuntimeException(e);
+            } catch (Exception e) {
+                request.getSession().setAttribute("message", "ERROR: Error deleting internship: " + e.getMessage());
             }
         }
 
-        response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + positionId);
+        response.sendRedirect(request.getContextPath() + "/ViewInternships");
+
     }
 }

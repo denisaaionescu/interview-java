@@ -42,7 +42,10 @@
                             <input type="file" id="excel-upload" name="excelFile" accept=".xlsx, .xls"
                                    onchange="this.form.submit()" style="display: none;">
                         </form>
-                        <t:button text="Export Grades" icon="export" href="ExportStudentsGrades"/>
+                        <a href="${pageContext.request.contextPath}/ExportStudentsGrades" class="default-btn"
+                           onclick="Swal.fire({title:'Info', text:'Exporting grades...', icon:'info', timer:2000, showConfirmButton:false, customClass:{popup:'glass-popup',title:'glass-title',htmlContainer:'glass-text'}, buttonsStyling:false, background:'transparent', backdrop:'rgba(0,0,0,0.6)'});">
+                            <img src="${pageContext.request.contextPath}/assets/export.png" alt="" class="icon"> Export Grades
+                        </a>
                     </div>
                 </c:if>
             </div>

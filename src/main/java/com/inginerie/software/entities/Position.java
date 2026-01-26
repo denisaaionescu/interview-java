@@ -33,7 +33,7 @@ public class Position {
     @Temporal(TemporalType.DATE)
     private Date applicationDeadline;
 
-    @OneToMany(mappedBy = "position", orphanRemoval = true)
+    @OneToMany(mappedBy = "position", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Application> applications = new ArrayList<>();
 
     @ManyToOne

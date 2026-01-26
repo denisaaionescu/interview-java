@@ -1,5 +1,6 @@
 package com.inginerie.software.servlets.application;
 
+import com.inginerie.software.common.Status;
 import com.inginerie.software.common.student.StudentProfileDto;
 import com.inginerie.software.common.user.UserProfileDto;
 import com.inginerie.software.ejb.*;
@@ -35,15 +36,20 @@ public class ApplyInternship extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        Long internshipId = Long.parseLong(request.getParameter("id"));
-        Long userID = userBean.getUserIdByEmail(request.getUserPrincipal().getName());
+        Long internshipId = null;
+        try {
+            internshipId = Long.parseLong(request.getParameter("id"));
+        } catch (NumberFormatException e) {
+            throw new RuntimeException(e);
+        }
+        StudentProfileDto student = studentBean.getStudentProfileDtoByEmail(request.getUserPrincipal().getName());
 
-        StudentProfileDto student = studentBean.findStudentById(userID);
-//        TODO
-        UserProfileDto user = userBean.findUserById(userID);
+        if (student != null && student.isHasInternship()) {
+            request.getSession().setAttribute("message", "Error: You already have an internship and cannot apply for another one.");
+            response.sendRedirect(request.getContextPath() + "/ViewInternship?id=" + internshipId);
+            return;
+        }
 
-
-        request.setAttribute("user", user);
         request.setAttribute("student", student);
         request.setAttribute("internshipId", internshipId);
         request.getRequestDispatcher("/WEB-INF/pages/applyInternship.jsp").forward(request, response);
@@ -55,13 +61,21 @@ public class ApplyInternship extends HttpServlet {
 
         // Get form parameters from multipart request
         Long internshipId = Long.parseLong(request.getParameter("internshipId"));
-        String studentEmail = request.getParameter("email");
+        String studentid = request.getParameter("studentId");
         Part cvPart = request.getPart("cvFile");
 
         String messageContent = request.getParameter("messageContent");
 
+        String receivedStatus = request.getParameter("status");
+        Status status = null;
+        if(receivedStatus !=null && !receivedStatus.equals("")){
+            status = Status.valueOf(receivedStatus);
+        }else {
+            status = Status.PENDING;
+        }
+
         try {
-            applicationBean.createApplicationWithMessage(internshipId, studentEmail, messageContent, cvPart);
+            applicationBean.createApplicationWithMessage(internshipId, studentid, messageContent, cvPart, status);
         } catch (EJBException e) {
             LOG.severe("Error applying for internship: " + e.getMessage());
             request.getSession().setAttribute("message", "Error applying for internship: " + e.getMessage());

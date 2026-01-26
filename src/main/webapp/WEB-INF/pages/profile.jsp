@@ -30,16 +30,20 @@
                         </div>
                         <div class="profile-actions">
                             <c:if test="${pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE' ) && !student.hasInternship}">
-                                <form action="${pageContext.request.contextPath}/Profile" method="post" class="assign-form">
-                                    <input type="hidden" name="action" value="assign"/>
-                                    <input type="hidden" name="studentId" value="${student.id}"/>
-                                    <select name="positionId" class="position-select">
-                                        <c:forEach var="position" items="${student.departmentPositions}">
-                                            <option value="${position.id}">${position.title}</option>
-                                        </c:forEach>
-                                    </select>
-                                    <t:button text="Assign"/>
-                                </form>
+                                <c:if test="${not empty student.departmentPositions}">
+                                    <form action="${pageContext.request.contextPath}/ApplyInternship" method="post" class="assign-form" enctype="multipart/form-data">
+                                        <input type="hidden" name="action" value="assign"/>
+                                        <input type="hidden" name="studentId" value="${student.id}"/>
+                                        <input type="hidden" name="messageContent" value="The department representative has assigned you to this internship."/>
+                                        <input type="hidden" name="status" value="APPROVED"/>
+                                        <select name="internshipId" class="position-select">
+                                            <c:forEach var="position" items="${student.departmentPositions}">
+                                                <option value="${position.id}">${position.title}</option>
+                                            </c:forEach>
+                                        </select>
+                                        <t:button text="Assign"/>
+                                    </form>
+                                </c:if>
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE') || pageContext.request.isUserInRole('STUDENT')}">
                                 <t:button text="Edit profile" href="EditStudentProfile?id=${student.id}"/>
@@ -57,19 +61,23 @@
                         </div>
                         <div class="profile-actions">
                             <c:if test="${(pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')) && user.status == 'PENDING'}">
-                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
+                                <form method="POST" action="${pageContext.request.contextPath}/ApproveRejectProfile" style="display: inline;">
                                     <input type="hidden" name="userId" value="${user.id}">
-                                    <input type="hidden" name="action" value="approve">
-                                    <t:button text="Accept" style="accept"/>
-                                </form>
-                                <form method="POST" action="${pageContext.request.contextPath}/Profile" style="display: inline;">
-                                    <input type="hidden" name="userId" value="${user.id}">
-                                    <input type="hidden" name="action" value="reject">
-                                    <t:button text="Reject" style="reject"/>
+                                    <t:button name="action" value="approve" text="Approve" style="approve"/>
+                                    <t:button name="action" value="reject" text="Reject" style="reject"/>
                                 </form>
                             </c:if>
                             <c:if test="${pageContext.request.isUserInRole('COMPANY_REPRESENTATIVE') || pageContext.request.isUserInRole('ADMIN') || pageContext.request.isUserInRole('DEPARTMENT_REPRESENTATIVE')}">
-                                <t:button text="Delete" href="Profile?id=${user.id}" icon="minus"/>
+
+                                <form method="POST" action="${pageContext.request.contextPath}/Profile"
+                                      style="display: inline;"
+                                      onsubmit="return confirm('Are you sure you want to delete this profile? All associated data (positions, applications) will be removed.');">
+
+                                    <input type="hidden" name="userId" value="${user.id}">
+                                    <input type="hidden" name="action" value="delete">
+                                    <t:button name="action" value="delete" text="Delete" style="delete"/>
+                                </form>
+
                                 <t:button text="Edit profile" href="EditCompanyProfile?id=${user.id}"/>
                             </c:if>
                         </div>

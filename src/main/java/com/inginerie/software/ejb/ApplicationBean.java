@@ -148,6 +148,13 @@ public class ApplicationBean {
 
             entityManager.persist(app);
             entityManager.flush();
+
+            if(status == Status.APPROVED) {
+                updateApplicationStatus(app.getId().toString(), Status.APPROVED, "Assigned by department");
+            }
+
+            entityManager.refresh(app);
+            entityManager.refresh(app.getStudent());
             return copyApplicationToDto(app);
 
         } catch (Exception ex) {
@@ -230,9 +237,14 @@ public class ApplicationBean {
         }
     }
 
-    public void createApplicationWithMessage(Long internshipId, String studentEmail, String messageContent, Part cvPart) {
+    public void createApplicationWithMessage(Long internshipId, String studentIdStr, String messageContent, Part cvPart, Status status) {
 
-        Long studentId = userBean.getUserIdByEmail(studentEmail);
+        Long studentId = null;
+        try {
+            studentId = Long.parseLong(studentIdStr);
+        } catch (NumberFormatException e) {
+            throw new RuntimeException(e);
+        }
 
         // Check if student has already applied to this internship
         if (hasStudentApplied(internshipId, studentId)) {
@@ -246,7 +258,7 @@ public class ApplicationBean {
         }
         // Handle CV file upload
         if (cvPart != null && cvPart.getSize() > 0) {
-            LOG.info("Processing CV upload for user email: " + studentEmail);
+            LOG.info("Processing CV upload for user: " + studentId);
 
             String cvContentType = cvPart.getContentType();
             String fileName = cvPart.getSubmittedFileName();
@@ -261,7 +273,7 @@ public class ApplicationBean {
         }
 
         ApplicationViewDto dto = createApplication(internshipId, studentId, null,
-                null, Status.PENDING, new Date());
+                null, status, new Date());
         messageBean.createMessage(messageContent, studentId, dto.getId());
 
     }
@@ -298,19 +310,74 @@ public class ApplicationBean {
         if(newStatus == Status.APPROVED){
             Position position = app.getPosition();
             position.setAvailableSlots(position.getAvailableSlots() -1);
-            entityManager.merge(position);
+
             //unenroll other applications for the same student
-            List<Application> applications = app.getStudent().getApplications();
-            for (Application application : applications) {
-                if(!Objects.equals(application.getId(), app.getId())){
-                    entityManager.remove(application);
-                    entityManager.flush();
+            Student student = app.getStudent();
+            List<Application> applicationsToRemove = new ArrayList<>();
+
+            for (Application application : student.getApplications()) {
+                if (!Objects.equals(application.getId(), app.getId())) {
+                    applicationsToRemove.add(application);
                 }
+            }
+
+            for (Application application : applicationsToRemove) {
+                student.getApplications().remove(application);
+                position.getApplications().remove(application);
+                entityManager.remove(application);
             }
          }
         app.setStatus(newStatus);
         app.setInterviewSummary(interviewSummary);
-        entityManager.merge(app);
         entityManager.flush();
+    }
+
+    public void updateApplicationGrade(Long applicationId, Integer finalGrade) {
+        if (finalGrade == null) {
+            throw new EJBException("Final grade cannot be null");
+        }
+
+        Application app = entityManager.find(Application.class, applicationId);
+        if (app == null) {
+            throw new EJBException("Application not found with ID: " + applicationId);
+        }
+        app.setFinalGrade(finalGrade);
+        entityManager.flush();
+    }
+
+    public void handleFinalDeadlineReached() {
+        LOG.info("Final deadline has been reached! Deleting PENDING and REJECTED applications...");
+        try {
+            TypedQuery<Application> query = entityManager.createQuery(
+                    "SELECT a FROM Application a WHERE a.status = :statusPending or a.status = :statusRejected", Application.class);
+            query.setParameter("statusPending", Status.PENDING);
+            query.setParameter("statusRejected", Status.REJECTED);
+            List<Application> pendingApplications = query.getResultList();
+
+            LOG.info("Found " + pendingApplications.size() + " applications to delete");
+
+            for (Application app : pendingApplications) {
+                // Create a copy of the messages list to avoid ConcurrentModificationException
+                List<Message> messagesToDelete = new ArrayList<>(app.getMessages());
+
+                // Clear the association first
+                app.getMessages().clear();
+
+                // Then delete the messages
+                for (Message msg : messagesToDelete) {
+                    entityManager.remove(msg);
+                }
+
+                // Finally, remove the application
+                entityManager.remove(app);
+            }
+
+            entityManager.flush();
+            LOG.info("Successfully deleted " + pendingApplications.size() + " applications and their associated messages");
+        } catch (Exception e) {
+            LOG.severe("Error handling final deadline reached: " + e.getMessage());
+            e.printStackTrace();
+            throw new EJBException(e);
+        }
     }
 }

@@ -23,6 +23,7 @@ public class RoleBean {
         userRole.setUserEmail(userEmail);
         userRole.setRoleName(role);
         entityManager.persist(userRole);
+        entityManager.flush();
     }
 
     public String getRoleByEmail(String userEmail) {

@@ -4,6 +4,7 @@ import com.inginerie.software.common.SettingDto;
 import com.inginerie.software.entities.Setting;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
@@ -22,6 +23,9 @@ public class SettingBean {
     private static final DateTimeFormatter STORAGE_DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
     @PersistenceContext
     private EntityManager entityManager;
+
+    @Inject
+    private DeadlineWatcher deadlineWatcher;
 
     public List<SettingDto> getAllSettingsFormated() {
         LOG.info("Fetching all settings from database.");
@@ -57,6 +61,11 @@ public class SettingBean {
                     .setParameter("key", key)
                     .getSingleResult();
             setting.setSettingValue(storageValue);
+
+            if ("final deadline".equalsIgnoreCase(key)) {
+                LOG.info("Final deadline updated. Resetting deadline watcher trigger.");
+                deadlineWatcher.resetDeadlineTrigger();
+            }
         } catch (Exception e) {
             LOG.warning("Setting with key " + key + " not found for update.");
         }
